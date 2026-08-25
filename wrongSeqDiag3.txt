@@ -1,6 +1,0 @@
-participant ":Editor" as editor
-participant "movie:Movie" as movie
-participant "pendingRev:Review" as review
-
-review->+movie: add(pendingrev)
-movie-->-review:
