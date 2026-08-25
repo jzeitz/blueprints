@@ -1,0 +1,547 @@
+# 1 Getting off the ground
+
+Before we begin our study of object-oriented systems proper, we’ll introduce the command-line toolset we’ll be using to construct our programs. We’ll take each of the most important tools out of our toolbox, lay them out before us on a little mat, and learn what they’re for.
+
+<a id="why-the-command-line" name="why-the-command-line"></a>
+
+## 1.1 Why the command line?
+
+Developing software in a command-line environment (sometimes abbreviated “CLI” for **command-line interface**, as opposed to a “GUI[^1]” or **graphical user interface**) involves typing white text in little black boxes. It requires memorizing and regurgitating a variety of obscure commands. It demands exact adherence to an inconsistent syntax, and exacts heavy penalties for mistakes, all while providing only a very crude and clunky-looking interface.
+
+It’s natural to wonder why we would want to do this. After all, aren’t computer systems immeasurably more sophisticated now? If even end users run fancy, graphical, forgiving apps, shouldn’t computer scientists expect even easier-to-use and sexier-looking stuff?
+
+It may seem so, and in terms of the *power* the tools provide, we’ll discover that indeed software developers are aptly equipped. But in some ways it’s a false expectation to assume that our toolset would be as *easy* to operate as that of an everyday user. After all, which is easier: to drive a car, or to be a mechanic? Even though I enjoy cruise control and auto-adjusting seats, I don’t find it strange at all to learn that mechanics still use socket wrenches to adjust piston assemblies.
+
+Much of what makes a CLI so powerful is its expressiveness. A driver can press any of the three or four cruise control functions the manufacturer provided. But a mechanic can take any of hundreds of tools, tweak dozens of different parts, and combine these adjustments in uncountable ways. That’s the kind of flexibility the command line provides.
+
+The difference between a CLI and a GUI is that with the latter, the user can essentially do *only what the tool designer anticipated she would want to do.* There’s no way she can express something that isn’t one of the tailor-made menu options.
+
+When you use the command line, think of it as composing sentences, word by word. A GUI comes with a repertoire of standard sentences you can choose from. That makes it easy to do standard things, and hard to make silly mistakes. But a CLI, being inherently language-based, is immeasurably more flexible. You can write any (legal, grammatically correct) sentence you choose, even one the designers of the CLI never thought of, and even one that you didn’t know you’d want to type until a moment ago. The bits and pieces can be combined in a myriad of ways, just as nouns and verbs can.
+
+There are other reasons as well that many developers live on the command line. Among them are[^2]:
+
+- **Speed.** It turns out to be way, way faster to type commands – in combination with the various shortcuts and recall/edit operations – than it is to sift through menu options and such with a mouse. Trust me.
+
+- **Remote access.** When you’re running programs on your own device, it’s possible to do it with a GUI. But computer scientists very often have to connect over the network to distant machines in order to tell them what to do. Every time you need to configure a web server, for instance, or update a publicly-accessible database, or run a time-consuming job on a parallel cluster, or correct the data on your mobile device, you need a way to issue commands to another machine through a very low-bandwidth channel. Opening a command line “shell” to that remote device is by far the most common and effective way to do this.
+
+- **Scriptability.** There’s just no good way to automate a sequence of GUI operations. To explain to someone else how to accomplish something, you have to painfully walk them through each operation (“go to the Start menu and find Accessories, then in the Math menu choose Calculator...when it comes up, right-click in the background and enable Advanced Options...”) which is tedious and error-prone. It’d be nice if you could just send them a custom command which would do all that. As a matter of fact, it would be nice if *you* could make a custom command which would do all that, so that you could execute it many times without rehashing the same rigmarole. You’ll find that CLIs are eminently automatable in this way. You can create custom commands called “scripts” that are combinations of other interacting commands, and in this way you become master of your whole world.
+
+- **Consistency.** Graphical user interfaces are more different from each other than CLIs are. Partly this is because nearly any CLI you’re likely to use is Unix/Linux-based[^3], and hence they all “speak the same language.” It’s great to be able to log on to different laptops, web servers, your phone, your Kindle, or a Raspberry Pi and get the same prompt that understands the same stuff.
+
+- **Stability.** CLIs rarely change. When they do, it’s very very rarely in a non-backwards-compatible way. By contrast, every time a new graphical user interface is released, you have to go through a period of hunting around and finding out where everything is. With Unix/Linux, you can literally run commands that were written last century and they will likely still work as is.
+
+There’s always a few students who, despite the above benefits, resist learning this material at first. I get it. It’s like learning a new language, and the immense effort to understand an alien world sure doesn’t feel like it’s going to pay off any time soon. All I can say is that if you’re not convinced it’s worth it, for now just think of it as something you have to master “just because your professor and the industry says so.” My hope is that by the end of this course, you’re pleasantly surprised by seeing some payoff for your hard work.
+
+<a id="the-filesystem" name="the-filesystem"></a>
+
+[^1]: Commonly pronounced “gooey.”
+
+[^2]: Thanks to Ian Finlayson for capturing much of this list.
+
+[^3]: For our purposes, you can consider the terms “Unix” and “Linux” exact synonyms. The Mac OS X command line (available through the “Terminal” app) is Unix-based, too. Windows machines aren’t, but programs like “Cygwin” can be downloaded for free and provide a Linux-like command-line veneer over the operating system.
+
+## 1.2 The filesystem
+
+Okay. The backdrop for all our use of the Linux command-line interface is the **filesystem**.[^4] Any general-purpose computer, no matter its architecture or OS, has an area of permanent storage for user data. Interestingly, and conveniently, all computers organize their filesystems in pretty much the same way: as a **tree** of **files** and **directories**. (Windows/Mac users will be familiar with the term “**folder**,” which *means exactly the same thing as “directory.”*) In what follows, we’ll be using a different syntax (text instead of visual icons) to work with what is conceptually the same organizational structure you’re used to on your own computer.
+
+<a id="files-and-directories" name="files-and-directories"></a>
+
+[^4]: Often, not always, written as a single word as I have it here.
+
+### 1.2.1 Files and directories
+
+A file is simply any named chunk of stuff on your disk. Images, .mp3 tunes, Word docs, and (importantly) plain text files are all in this category. On Windows, you’re used to each of these files having a filesystem “extension” designating its type: “`.docx`” means a Word doc, and “`.jpg`” means an image file, for example. This is sort of true with Linux, although the rules are a bit looser. Not all files have extensions at all, and when they do, it’s more a signal that they’re intended to be treated a certain way than it is a hard-and-fast requirement.
+
+The most important files you’ll work with in this class will have a `.java` extension. These are your Java **source files**. You’ll also work with other various supporting files to make all the tools work correctly. It’s important to realize that *a file is fundamentally just some data, which can theoretically be opened and dealt with by any program*. When we say that `HamletPaper.docx` “*is*” a Word doc, what we really mean is that its data is formatted in a certain way that the Microsoft Word application expects to see, so it can render it on the screen for editing. But it is possible to open that same `HamletPaper.docx` file with other programs and manipulate its contents. This may seem sketchy, but it is actually a force for good.
+
+In particular, you’ll be tempted this semester to think of a `.java` file as “a `vim` file,” in the same way that you may think of an `.xls` file as “an Excel file.” I hope to break you of this habit, as you learn to see a file as text or data that is actually independent of what kind of program might be used to open and manipulate it.
+
+A directory is a container for files *and also other directories*. That last italicized phrase is what gives rise to the overall tree structure of the filesystem, as discussed in the following section.
+
+By the way, every file and directory *in a particular directory* must have a unique name. You can’t have a file called “`DireStraits.mp3`” and another one also called “`DireStraits.mp3`” sitting there in the same folder: it’s a name collision. However, it’s perfectly permissible to have two files with the same name in different directories. This is kind of like how there isn’t more than one “Stephen” in my immediate family (that would be confusing[^5]), but there are of course many “Stephens” in the world.
+
+<a id="the-filesystem-tree" name="the-filesystem-tree"></a>
+
+[^5]: With apologies to boxing legend George Foreman, who named all four of his children “George.” That practice is not filesystem-compatible.
+
+### 1.2.2 The filesystem tree
+
+The files and directories in a filesystem form a nested, hierarchical structure called a **tree** (see Fig. [1.1](#fig-tree)). I have drawn two kinds of nodes in this tree: directories (yellow ovals) and files (blue boxes). As expected, some of the directories have arrows coming out of them, but none of the files do. The elements that a directory is pointing to are the contents it contains: *e.g.*, the left-most “`america`” directory contains another directory (“`nation`”) and also the file `A.txt`. We use the term **parent directory** to mean the directory immediately above an entry in the filesystem; the left-most `A.txt` file’s parent directory is the `america` directory we just spoke of.
+
+<figure id="fig-tree">
+  <a id="fig-tree" name="fig-tree"></a>
+  <p><img src="https://github.com/jzeitz/blueprints/raw/main/tree.png" alt="The Linux filesystem, in pictorial form." width="720" /></p>
+  <figcaption><strong>Figure 1.1: </strong>The Linux filesystem, in pictorial form.</figcaption>
+</figure>
+<p>&nbsp;</p>
+
+In order to keep you on your toes, I’ve given several entries in this example filesystem the same name: in addition to a couple different `america`s, we’ve got several `states`, multiple different `A.txt`s, etc. In no case, however, are the duplicately-named entries in the same directory. (Convince yourself of that fact.)
+
+<a id="only-one-surprise" name="only-one-surprise"></a>
+
+#### Only one surprise
+
+So far this is pretty easy. And it won’t get much harder. But here’s the one thing you have to get used to: with a CLI, *we won’t ever actually see that filesystem picture visually.* It’s there, but we don’t explicitly view it in graphical form. Instead, there will be a textual way of referring to every file and directory. It’s straightforward, but can be a bit of a shock to those coming from point-and-click systems like Windows.
+
+<a id="the-current-or-working-directory" name="the-current-or-working-directory"></a>
+
+### 1.2.3 The “current” (or “working”) directory
+
+One vital concept to grasp is that every time we issue a command or run a program in Linux, we are doing so *within the context of a particular directory*. Conceptually, we think of being “in” a certain directory at any point in time. We call this directory “the **current directory**” or “the **working directory**”, and we’ll learn commands to find out what it is and to change it to something else.
+
+Which one we’re “in” has a crucial impact on what happens when we execute a command. For instance, if our current directory is the far-left `america` directory, and we issue a command that does something to “`A.txt`”, it would act on the left-most `A.txt` file, since it’s the one within the current directory. But if our current directory were `unitedstates`, “`A.txt`” would instead mean the far-right blue node.
+
+I’ve found that failure to understand the “current directory” concept is one of the most common trouble spots for beginning Linux programmers.
+
+<a id="the-root-directory" name="the-root-directory"></a>
+
+#### The root directory
+
+Okay, back to the filesystem as a whole. At the top of the tree is the **root directory**, which has no parents. (This is often disorienting to non-computer-scientists, since in the real world you may have noticed that trees actually grow *up*, not down. But in computer science, we always draw trees growing down from the root.)
+
+The root directory is the anchor point of the entire filesystem: it ultimately contains everything under it. It also has a very strange name: “`/`”, pronounced “slash.” (This is a “forward slash,” by the way, to the left of your right-most Shift key, not a “backslash.” Oddly, most Windows systems use a backslash “`\`” for this instead.) Stay awake, because this “`/`” character will shortly mean something very different as well.
+
+<a id="paths" name="paths"></a>
+
+#### Paths
+
+It should be apparent to you that as a consequence of this nested tree structure, you can “reach” every element from the root directory by traversing from arrow to arrow. Furthermore, you can do so in only one way. For instance, the `B.java` file can be reached from the root by going from “`/`” to `unitedstates` to `B.java`. And that’s the *only* way to get there. You can reach `loveLetter.txt` by going from “`/`” through `united`, `states`, and `america`, in that order. This is true for every file and directory.
+
+What this means is that every entry has a unique **path**, and we can express it in text as well as in a diagram. Take the `B.java` file for example. Its path is:
+
+`/unitedstates/B.java`
+
+Look very carefully at that string as we dissect it. The most important thing to grasp is that the two slash (“`/`”) characters *each mean something different*. The first one means “the root directory, which is called slash.” But the second one is merely a separator, delimiting the `unitedstates` from the `B.java`. So this path means “start at the *root* directory, go down to its `unitedstates` entry (which itself is a directory), and there you have the `B.java` file.”
+
+Similarly, the path to `loveLetter.txt` is:
+
+`/united/states/america/loveLetter.txt`
+
+(Note that the slash between `united` and `states` makes all the difference in the world: if it weren’t there, we’d be starting our descent through the right-most `unitedstates` directory as before.)
+
+These paths are called **absolute paths** because they *start with a slash*. This means that they give the complete, start-from-the-top position of a particular file or directory. It’s kind of like referring to a building by its complete address, including city, state, zip code, country, and planet. Often we want a short-hand way of referring to an entry without specifying its entire absolute path. To do so, we use a **relative path**.
+
+A relative path is relative *to the current directory*. And it does ***not*** begin with a slash. Instead, it gives directory names, separated by slashes, indicating where to start descending from the *current* directory.
+
+For example, let’s say the current directory was “`/states`”. And suppose I used this relative path:
+
+`united/states/mysteryNovel.txt`
+
+(Note carefully that it has *no* initial slash!) This relative path would start at the *current* directory (`/states`) and from there traverse down to `united`, `states`, and then finally `mysteryNovel.txt`. Obviously, where you end up is critically dependent on where you start – on what the current directory is.
+
+To test your understanding, realize that in this case where the current directory is `/states`, there is no such file called . In fact, even doesn’t exist. However, if we changed the current directory to be the root (“`/`”), suddenly the relative path would be legit.
+
+<a id="linux-a-b-cs" name="linux-a-b-cs"></a>
+
+## 1.3 Linux A-B-C’s
+
+With the filesystem always hovering in the background, let’s introduce the first basic Linux commands to work with the files and directories. These commands are so basic that they’re like the alphabet of speaking any Linux sentence. Using them should eventually be as familiar and effortless to you as clicking the mouse.
+
+In all that follows, I will precede anything you are to type on the Linux command line with a dollar sign **prompt**:
+
+```
+$
+```
+
+To execute a command, you do *not* type the prompt itself: it’s just there to indicate “now is an appropriate time and place to enter a Linux command.” Just type the stuff after it.
+
+Also, depending on your system and configuration, your prompt may look different or have other information in it. One common setting, for instance, is for the current directory to always appear as the prompt. (I personally hate that, since it makes different commands start at different horizontal locations as I work, plus it consumes a lot of space.) No matter what, though, just mentally substitute “the dollar sign” for “whatever your Linux prompt is.”
+
+1.  **`pwd`**
+
+    Your first command stands for “**p**rint **w**orking **d**irectory,” and simply tells you what the current directory is at any point in time. For example:
+
+    ```
+    $ pwd
+    /united/states
+    ```
+
+    tells you that you’re currently “in” the `states` directory, which is contained within the `united` directory, which is contained within the root directory.
+
+    **Tip:** get in the habit of typing `pwd` a *lot*, especially at first. Get ingrained in your brain the question “where am I in the filesystem right now?” because it matters, yet is not in your face except when you type this command.
+
+    <div class="center">
+
+    (1,0)300
+
+    </div>
+
+2.  **`cd`**
+
+    `cd` stands for “**c**hange **d**irectory” and is how you move to another place. You give it an **argument** (kind of like passing a parameter to a function call in a programming language, although we don’t use parentheses or commas here) which is where you want to go:
+
+    ```
+    $ cd  /america/nation
+    ```
+
+    Here, I’ve specified an absolute path. If I now execute `pwd`, I see that it worked:
+
+    ```
+    $ pwd
+    /america/nation
+    ```
+
+    More common is to specify a relative path. If we first go back to our original location:
+
+    ```
+    $ cd  /united/states
+    $ pwd
+    /united/states
+    ```
+
+    we can then say “go *from here* into the `america` directory”:
+
+    ```
+    $ cd  america
+    $ pwd
+    /united/states/america
+    ```
+
+    I can’t overestimate how important it is to notice that in the previous `cd` command, I did *not* include a slash before `america`. If I had, it would have been an absolute path, and I would have gone to a completely different part of the filesystem:
+
+    ```
+    $ cd  /america
+    $ pwd
+    /america
+    ```
+
+    <a id="special-directory-shortcuts" name="special-directory-shortcuts"></a>
+
+    #### “Special” directory shortcuts
+
+    This is a good time to mention that when you are specifying paths, there are three very common shortcuts that you’ll want to know about.
+
+    - The current directory: **`.`**
+
+      A plain-ol’ dot (period) is used to mean “the current directory.” There’s no obvious uses for this yet, but believe me, it comes up *all* the time, so just memorize it. A useless example for now:
+
+      ```
+      $ pwd
+      /united/states
+      $ cd  ./america
+      $ pwd
+      /united/states/america
+      ```
+
+      So “`./america`” is another way of saying “`america`”. (Told you this example was useless.)
+
+    - The parent directory: **`..`**
+
+      More immediately useful is the double-dot, which means “the parent of the current directory.” If we’re currently in and want to go to `/united`, one way to do it is:
+
+      ```
+      $ cd  ..
+      $ pwd
+      /united
+      ```
+
+      We can also join this with additional relative path stuff to move around the hierarchy in various ways:
+
+      ```
+      $ pwd
+      /states/united
+      $ cd  ../usa
+      $ pwd
+      /states/usa
+      ```
+
+      Here we went to a “sibling” directory by “going up one, and then down to a different child.”
+
+    - The home directory:
+
+      A shortcut for “the home directory” (which means “the current directory when you first log in”) is a tilde. It’s commonly used in conjunction with other relative path stuff, like the last double-dot example, above.
+
+      Your home directory will probably be something like `/home/joeschmo` (which you can verify by just typing `pwd` when you first log in). Suppose it is. Then, you can use the tilde:
+
+      ```
+      $ pwd
+      /somewhere/else/in/the/filesystem
+      $ cd  ~/shortStories/scifi
+      $ pwd
+      /home/joeschmo/shortStories/scifi
+      ```
+
+      to go to any of your subdirectories.
+
+    <div class="center">
+
+    (1,0)300
+
+    </div>
+
+3.  **`ls`**
+
+    While `pwd` tells you what the current directory is, the `ls` command (which sort of stands for “**l**i**s**t”) gives you its contents. If I type it while in the `/america` directory, for instance, it tells me:
+
+    ```
+    $ ls
+    nation   A.txt
+    ```
+
+    These are the two entries from Figure [1.1](#fig-tree).
+
+    A few gotchas to be aware of. First, there’s no way from that listing to tell that `nation` is a directory whereas `A.txt` is a file. If you want to see that, you need to add the “`-l`” option (a minus sign followed by the lower-case letter “ell”):
+
+    ```
+    $ ls  -l
+    -rw-r--r-- 1 kyloren   sithlords   17 Sep  5 16:21 A.txt
+    drwxr-xr-x 2 kyloren   sithlords 4096 Sep  5 16:21 nation
+    ```
+
+    Lots of clutter here. The key points:
+
+    The “`-l`” stands for “**l**ong file listing.” Most Linux commands have a bevy of different options you can specify when you execute them, most often beginning with a minus sign.
+
+    Another important one for the `ls` command is “`-a`” which stands for “**a**ll files, please.” If that sounds like a strange option, that’s because it is. It turns out that `ls` by default doesn’t show you all the files; in particular, *it omits those whose names start with a dot (.).* Why? There are reasons. The only time this will be relevant to you soon is if you want to work with your `.bashrc` file.[^6] You’d have to type “`ls -a`” in your home directory to actually see it in the listing.
+
+    <div class="center">
+
+    (1,0)300
+
+    </div>
+
+    |  |  |
+    |:---|:---|
+    |  | The above three commands – `pwd`, `cd`, and `ls` – go together like Luke, Han, and Leia. Get in the habit of using them literally every minute you’re working on the Linux command line. |
+
+    <div class="center">
+
+    (1,0)300
+
+    </div>
+
+4.  **`mkdir`**
+
+    To create a directory in the first place, use the `mkdir` command and give it the name:
+
+    ```
+    $ mkdir  evilplans
+    ```
+
+    This new `evilplans` directory will be created inside the current directory.
+
+    Note carefully that *making a directory does not automatically put you in it!* Lots of beginners mistakenly think this will happen, but you can see that it does not:
+
+    ```
+    $ pwd
+    /home/kyloren
+    $ mkdir  evilplans
+    $ pwd
+    /home/kyloren
+    ```
+
+    You have to `cd` as a separate step if you want to now be *in* `evilplans`:
+
+    ```
+    $ cd  evilplans
+    $ pwd
+    /home/kyloren/evilplans
+    ```
+
+    A useful option to `mkdir` is the “`-p`” option which means “make all **p**arent directories as necessary.” This lets us create a deeply-nested structure all in one fell swoop:
+
+    ```
+    $ mkdir  -p  find/luke/skywalker/now
+    $ cd  find/luke/skywalker/now
+    $ pwd
+    /home/kyloren/find/luke/skywalker/now
+    ```
+
+    <div class="center">
+
+    (1,0)300
+
+    </div>
+
+5.  **`cp`**
+
+    To make a copy of a file, use `cp` and give it *two* arguments, a source and a destination. If I type:
+
+    ```
+    $ cp  A.txt  Q.txt
+    ```
+
+    I will now have two exact copies of the file which can be independently modified:
+
+    ```
+    $ ls
+    nation   A.txt   Q.txt
+    ```
+
+    I can also use this to make a (same-named) copy of a file to a different location, by providing a directory as the second argument:
+
+    ```
+    $ cp  A.txt  /states/usa
+    $ cd  /states/usa
+    $ ls
+    A.txt
+    ```
+
+    <div class="center">
+
+    (1,0)300
+
+    </div>
+
+6.  **`mv`**
+
+    `mv` has pretty much the same effect as `cp`, except that it does not retain the original copy. This command can be used to rename a file (“`$ mv oldfilename newfilename`”) as well as to change a file’s location.
+
+    <div class="center">
+
+    (1,0)300
+
+    </div>
+
+7.  **`vim`** (and `vimtutor`)
+
+    It’s really ludicrous to include this command in amongst all the others, when its ins-and-outs could (and do) occupy entire textbooks in their own right. `vim` is a text editor program with a zillion amazing features which you will use this semester to write your programs. The normal way of creating a file, in fact, will be this:
+
+    ```
+    $ vim  notesOnTheResistance.txt
+    ```
+
+    or this:
+
+    ```
+    $ vim  DestroyGalacticRepublic.java
+    ```
+
+    after which you will do loooooooooooots of other stuff way beyond the scope of this book. That stuff will be cryptic and agonizing at first, but will eventually become second-nature and give you the tremendous text editing power you need to be a truly efficient software developer. It’s kind of like learning to use the Force for the first time.
+
+    For now, I’ll make this (strong) suggestion: to learn `vim` for the first time, type this command (all one word) at the command line:
+
+    ```
+    $ vimtutor
+    ```
+
+    Grab a Coke, and spend 30-40 minutes patiently reading and following the instructions. This tutorial is quite good, and will teach you the very basics of getting a file created and edited with this incredible tool.
+
+    <div class="center">
+
+    (1,0)300
+
+    </div>
+
+8.  **`git`** <a id="introduceGit" name="introduceGit"></a>
+
+    `git` is another one that doesn’t really fit in this list, since it’s much more than just “a command.” For now, though, all you need to understand is that it’s a **version control system** that allows you to track and manage the changes you make to your software over time.
+
+    Up until now, you’ve been dealing with a paradigm like “the IDE always has the most recent copy of my code, and that’s the only version of it that exists.” You’ll need much more flexibility than that when you work on large systems.
+
+    Here’s all you need to know at present, though:
+
+    We’ll talk much more about `git` later. For now, just know that it exists, and type the above commands verbatim when prompted.
+
+    <div class="center">
+
+    (1,0)300
+
+    </div>
+
+9.  **`javac`** and **`java`**
+
+    Now, finally to some programming stuff. On your Linux system, the Java **compiler** (*i.e.*, the program that converts your source code into the form the computer needs to run it) is called `javac`, and the **virtual machine** (the interpreter that runs your compiled code) is called `java`. Both of these are part of the **JDK**, or “Java Development Kit,” that you install in order to program in Java.[^7]
+
+    To compile, you give `javac` all the Java files that are part of your program:
+
+    ```
+    $ javac  DestroyGalacticRepublic.java  Bombs.java  SinisterPlans.java
+    ```
+
+    which will either produce a `.class` file for each `.java` file, or compiler errors for you to read. Finally, to run it, you give `java` the name of *the class that contains your `main()` method*:
+
+    ```
+    $ java  DestroyGalacticRepublic
+    ```
+
+    (Notice we don’t include “`.java`” or “`.class`” here, and notice we don’t mention every Java class, only the one that has the `main()`.)
+
+<a id="the-quickest-path-through-the-woods" name="the-quickest-path-through-the-woods"></a>
+
+[^6]: If, in your *home* directory, you create a file with `vim` called literally `.bashrc` (pronounced “dot-bash-arr-see”) then whatever Linux commands it contains will be executed automatically every time you log in. Once you get proficient with Linux, it’s very handy to put shortcuts, aliases, and various preferences in it.
+
+[^7]: Just to confuse you, the JDK has sometimes been called the “Java SDK” (“Java Software Development Kit”) and the “J2SE” (“Java 2 Standard Edition”) in the past, and you’ll likely run across those acronyms as well. To confuse you even more, the software you need to simply *run* a Java program (as opposed to writing your own) is called the “JRE” – Java Runtime Environment. Finally, to confuse you yet further, Java version numbers were originally all “one-dot-something” (like “Java 1.3”) but in 2004 they ditched the “one-dot” and started naming the versions after the second number alone. (So, the successor to “Java 1.4” was “Java 5.”) This book assumes you’re on Java 17 or later, by the way.
+
+## 1.4 The quickest path through the woods
+
+Whew. That was a lot. It’s kind of like moving to another country: every little thing, all at once, seems different.
+
+All I can do is promise you it will get easier as you get used to that new country. And there will be parts of it you will like – maybe you’ll even like it better than the point-and-click country you grew up in.
+
+In the meantime, let’s pull together all the steps to get a “Hello World” Java program running on the Linux command line.
+
+1.  Log on to your Linux system (for instance, the UMW server or your Google Cloud instance), however you do that.
+
+2.  Create a directory to hold your project:
+
+    ```
+    $ mkdir  myFirstProgram
+    ```
+
+3.  And make sure to actually go there:
+
+    ```
+    $ cd  myFirstProgram
+    ```
+
+4.  Create a git repo to manage this project:
+
+    ```
+    $ git  init  .
+    ```
+
+    (and of course don’t forget that pesky dot at the end.)
+
+5.  Now create a Java file:
+
+    ```
+    $ vim  HelloWorld.java
+    ```
+
+    **(You are now in `vim`. Everything you learned during your `vimtutor` session, and everything you can get from a zillion different “vim cheat sheets” on the Internet, is relevant now. Good luck.)**
+
+6.  Give it these contents:
+
+    <div class="samepage">
+
+    ```
+    class HelloWorld {
+        public static void main(String args[]) {
+            System.out.println("yo sup dawg");
+        }
+    }
+    ```
+
+    </div>
+
+7.  Save your file and exit `vim`.
+
+8.  Now compile it:
+
+    ```
+    $ javac  HelloWorld.java
+    ```
+
+9.  And, since it gave you no errors, run it:
+
+    ```
+    $ java  HelloWorld
+    ```
+
+10. Finally, add the file to your repo:
+
+    ```
+    $ git  add  HelloWorld.java
+    ```
+
+11. and commit it:
+
+    ```
+    $ git  commit  -a  -m  "Finished chapter 1!"
+    ```
+
+It’s a big bright world ahead of us. Go take a break and I’ll see you next chapter.
+
+<a id="ch-encapsulation" name="ch-encapsulation"></a>
+
