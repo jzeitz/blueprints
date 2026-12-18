@@ -1,0 +1,13 @@
+{%- comment -%}
+  "On this page" box for a chapter. Usage: {% include toc.html html=content %}
+{%- endcomment -%}
+{%- capture toc_items -%}{% include heading-items.html html=include.html href="" %}{%- endcapture -%}
+{%- assign toc_items = toc_items | strip -%}
+{%- if toc_items != "" -%}
+<nav class="page-toc" data-pagefind-ignore aria-labelledby="page-toc-heading">
+  <details open>
+    <summary id="page-toc-heading">On this page</summary>
+    <ul>{{ toc_items }}</ul>
+  </details>
+</nav>
+{%- endif -%}

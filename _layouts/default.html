@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang | default: 'en-US' }}">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+{% seo %}
+    <link rel="stylesheet" href="{{ '/assets/css/style.css?v=' | append: site.github.build_revision | relative_url }}">
+    <link rel="stylesheet" href="{{ '/pagefind/pagefind-component-ui.css' | relative_url }}">
+    <script src="{{ '/pagefind/pagefind-component-ui.js' | relative_url }}" type="module"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="container-lg px-3 my-5 markdown-body">
+      <header class="site-header">
+        <a href="{{ '/' | relative_url }}">{{ site.title }}</a>
+        <div class="site-search">
+          <pagefind-config bundle-path="{{ '/pagefind/' | relative_url }}" base-url="{{ '/' | relative_url }}"></pagefind-config>
+          <pagefind-modal-trigger></pagefind-modal-trigger>
+          <pagefind-modal></pagefind-modal>
+        </div>
+      </header>
+      {% include chapter-nav.html label="Chapters" %}
+      {%- comment -%}
+        Accessibility fixes for kramdown's output: footnote roles that axe flags as
+        disallowed/deprecated, and scrollable code blocks that keyboard users can't reach.
+      {%- endcomment -%}
+      {%- assign body = content
+        | replace: ' role="doc-noteref"', ''
+        | replace: ' role="doc-endnote"', ''
+        | replace: '<pre class="highlight">', '<pre class="highlight" tabindex="0">' -%}
+      {%- comment -%} Only chapter text is indexed for search; the home page and navigation are not. {%- endcomment -%}
+      <main id="main" tabindex="-1"{% if page.url != "/" %} data-pagefind-body{% endif %}>
+        {%- if page.url != "/" and body contains "</h1>" -%}
+          {%- assign parts = body | split: "</h1>" -%}
+          {{ parts | first }}</h1>
+          {% include toc.html html=body %}
+          {{ body | remove_first: parts[0] | remove_first: "</h1>" }}
+        {%- else -%}
+          {%- comment -%} jekyll-relative-links skips the README-as-index page, so fix its chapter links here. {%- endcomment -%}
+          {{ body | replace: '.md">', '.html">' }}
+        {%- endif -%}
+      </main>
+      {% include chapter-nav.html label="Chapters, end of page" %}
+    </div>
+  </body>
+</html>

@@ -1,0 +1,29 @@
+{%- comment -%}
+  Outputs <li> items (h2, with nested h3) linking to the headings in rendered HTML.
+  Params: html (rendered page HTML), href (optional page URL to prefix the #anchors with).
+  Usage: {% include heading-items.html html=content href="" %}
+{%- endcomment -%}
+{%- assign hi_pieces = include.html | split: '<h' -%}
+{%- assign hi_open_li = false -%}
+{%- assign hi_in_sub = false -%}
+{%- for piece in hi_pieces offset: 1 -%}
+  {%- assign hi_level = piece | slice: 0 -%}
+  {%- assign hi_tag = piece | slice: 1, 5 -%}
+  {%- unless hi_tag == ' id="' -%}{%- continue -%}{%- endunless -%}
+  {%- unless hi_level == '2' or hi_level == '3' -%}{%- continue -%}{%- endunless -%}
+  {%- assign hi_id = piece | split: 'id="' | slice: 1 | first | split: '"' | first -%}
+  {%- assign hi_open = hi_level | append: ' id="' | append: hi_id | append: '">' -%}
+  {%- assign hi_text = piece | split: '</h' | first | remove_first: hi_open | strip_html | strip -%}
+  {%- if hi_level == '2' -%}
+    {%- if hi_in_sub -%}</ul>{%- assign hi_in_sub = false -%}{%- endif -%}
+    {%- if hi_open_li -%}</li>{%- endif -%}
+    <li><a href="{{ include.href }}#{{ hi_id }}">{{ hi_text }}</a>
+    {%- assign hi_open_li = true -%}
+  {%- else -%}
+    {%- unless hi_open_li -%}<li>{%- assign hi_open_li = true -%}{%- endunless -%}
+    {%- unless hi_in_sub -%}<ul>{%- assign hi_in_sub = true -%}{%- endunless -%}
+    <li><a href="{{ include.href }}#{{ hi_id }}">{{ hi_text }}</a></li>
+  {%- endif -%}
+{%- endfor -%}
+{%- if hi_in_sub -%}</ul>{%- endif -%}
+{%- if hi_open_li -%}</li>{%- endif -%}

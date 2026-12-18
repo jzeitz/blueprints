@@ -1,0 +1,39 @@
+{%- comment -%}
+  Previous / next links. Chapters are the pages whose filename starts with a digit,
+  ordered by filename; the README (site home) comes before chapter 1.
+{%- endcomment -%}
+{%- include chapters.html -%}
+{%- assign prev = nil -%}
+{%- assign next = nil -%}
+{%- assign is_home = false -%}
+{%- if page.url == "/" -%}
+  {%- assign is_home = true -%}
+  {%- assign next = chapters | first -%}
+{%- else -%}
+  {%- for p in chapters -%}
+    {%- if p.url == page.url -%}
+      {%- assign i_prev = forloop.index0 | minus: 1 -%}
+      {%- if forloop.first -%}{%- assign prev = "home" -%}{%- else -%}{%- assign prev = chapters[i_prev] -%}{%- endif -%}
+      {%- unless forloop.last -%}{%- assign next = chapters[forloop.index] -%}{%- endunless -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endif -%}
+{%- if prev or next -%}
+<nav class="chapter-nav" aria-label="{{ include.label | default: 'Chapter' }}">
+  <ul>
+    {%- if prev and prev != "home" -%}
+    <li class="chapter-nav-prev">
+        <a href="{{ prev.url | relative_url }}" rel="prev"><span class="chapter-nav-dir"><span aria-hidden="true">←</span> Previous</span> {{ prev.title }}</a>
+    </li>
+    {%- endif -%}
+    {%- unless is_home -%}
+    <li class="chapter-nav-home"><a href="{{ '/' | relative_url }}">Contents</a></li>
+    {%- endunless -%}
+    {%- if next -%}
+    <li class="chapter-nav-next">
+        <a href="{{ next.url | relative_url }}" rel="next"><span class="chapter-nav-dir">Next <span aria-hidden="true">→</span></span> {{ next.title }}</a>
+    </li>
+    {%- endif -%}
+  </ul>
+</nav>
+{%- endif -%}

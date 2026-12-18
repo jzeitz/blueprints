@@ -1,0 +1,24 @@
+---
+layout: default
+---
+{%- comment -%}
+  Site home page. The title/version/author come from README.md (everything above its
+  "Table of Contents" heading); the contents below are generated from each chapter's headings.
+{%- endcomment -%}
+{%- capture readme -%}{% include_relative README.md %}{%- endcapture -%}
+{%- assign intro = readme | split: "## Table of Contents" | first -%}
+{{ intro | markdownify }}
+<h2 id="contents">Contents</h2>
+{%- include chapters.html -%}
+<ol class="book-toc">
+{%- for ch in chapters -%}
+  {%- assign ch_html = ch.content | markdownify -%}
+  {%- assign ch_href = ch.url | relative_url -%}
+  {%- capture ch_items -%}{% include heading-items.html html=ch_html href=ch_href %}{%- endcapture -%}
+  {%- assign ch_items = ch_items | strip -%}
+  <li>
+    <a class="book-toc-chapter" href="{{ ch.url | relative_url }}">{{ ch.title }}</a>
+    {%- if ch_items != "" -%}<ul>{{ ch_items }}</ul>{%- endif -%}
+  </li>
+{%- endfor -%}
+</ol>
