@@ -67,3 +67,6 @@
   --pf-text: #1f2328;
   --pf-border: #d0d7de;
 }
+
+/* The theme's grey blockquote text is too faint over inline code backgrounds. */
+.markdown-body blockquote { color: #424a53; }

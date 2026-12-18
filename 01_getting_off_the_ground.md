@@ -160,12 +160,6 @@ Also, depending on your system and configuration, your prompt may look different
 
     **Tip:** get in the habit of typing `pwd` a *lot*, especially at first. Get ingrained in your brain the question “where am I in the filesystem right now?” because it matters, yet is not in your face except when you type this command.
 
-    <div class="center">
-
-    (1,0)300
-
-    </div>
-
 2.  **`cd`**
 
     `cd` stands for “**c**hange **d**irectory” and is how you move to another place. You give it an **argument** (kind of like passing a parameter to a function call in a programming language, although we don’t use parentheses or commas here) which is where you want to go:
@@ -263,12 +257,6 @@ Also, depending on your system and configuration, your prompt may look different
 
       to go to any of your subdirectories.
 
-    <div class="center">
-
-    (1,0)300
-
-    </div>
-
 3.  **`ls`**
 
     While `pwd` tells you what the current directory is, the `ls` command (which sort of stands for “**l**i**s**t”) gives you its contents. If I type it while in the `/america` directory, for instance, it tells me:
@@ -294,21 +282,7 @@ Also, depending on your system and configuration, your prompt may look different
 
     Another important one for the `ls` command is “`-a`” which stands for “**a**ll files, please.” If that sounds like a strange option, that’s because it is. It turns out that `ls` by default doesn’t show you all the files; in particular, *it omits those whose names start with a dot (.).* Why? There are reasons. The only time this will be relevant to you soon is if you want to work with your `.bashrc` file.[^6] You’d have to type “`ls -a`” in your home directory to actually see it in the listing.
 
-    <div class="center">
-
-    (1,0)300
-
-    </div>
-
-    |  |  |
-    |:---|:---|
-    |  | The above three commands – `pwd`, `cd`, and `ls` – go together like Luke, Han, and Leia. Get in the habit of using them literally every minute you’re working on the Linux command line. |
-
-    <div class="center">
-
-    (1,0)300
-
-    </div>
+    > The above three commands – `pwd`, `cd`, and `ls` – go together like Luke, Han, and Leia. Get in the habit of using them literally every minute you’re working on the Linux command line.
 
 4.  **`mkdir`**
 
@@ -347,12 +321,6 @@ Also, depending on your system and configuration, your prompt may look different
     /home/kyloren/find/luke/skywalker/now
     ```
 
-    <div class="center">
-
-    (1,0)300
-
-    </div>
-
 5.  **`cp`**
 
     To make a copy of a file, use `cp` and give it *two* arguments, a source and a destination. If I type:
@@ -377,21 +345,9 @@ Also, depending on your system and configuration, your prompt may look different
     A.txt
     ```
 
-    <div class="center">
-
-    (1,0)300
-
-    </div>
-
 6.  **`mv`**
 
     `mv` has pretty much the same effect as `cp`, except that it does not retain the original copy. This command can be used to rename a file (“`$ mv oldfilename newfilename`”) as well as to change a file’s location.
-
-    <div class="center">
-
-    (1,0)300
-
-    </div>
 
 7.  **`vim`** (and `vimtutor`)
 
@@ -417,12 +373,6 @@ Also, depending on your system and configuration, your prompt may look different
 
     Grab a Coke, and spend 30-40 minutes patiently reading and following the instructions. This tutorial is quite good, and will teach you the very basics of getting a file created and edited with this incredible tool.
 
-    <div class="center">
-
-    (1,0)300
-
-    </div>
-
 8.  **`git`** <a id="introduceGit" name="introduceGit"></a>
 
     `git` is another one that doesn’t really fit in this list, since it’s much more than just “a command.” For now, though, all you need to understand is that it’s a **version control system** that allows you to track and manage the changes you make to your software over time.
@@ -432,12 +382,6 @@ Also, depending on your system and configuration, your prompt may look different
     Here’s all you need to know at present, though:
 
     We’ll talk much more about `git` later. For now, just know that it exists, and type the above commands verbatim when prompted.
-
-    <div class="center">
-
-    (1,0)300
-
-    </div>
 
 9.  **`javac`** and **`java`**
 
