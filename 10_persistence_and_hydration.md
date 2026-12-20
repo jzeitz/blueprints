@@ -22,7 +22,7 @@ I’ve learned the hard way that when you persist objects, you want to store the
 
 <a id="using-a-database" name="using-a-database"></a>
 
-[^38]: All objects that are saved and restored in this way must be from classes that are declared to “implement” the `java.io.Serializable` “interface.” We’ll talk about implementing interfaces in Section [12.4](#sec-interfaces).
+[^38]: All objects that are saved and restored in this way must be from classes that are declared to “implement” the `java.io.Serializable` “interface.” We’ll talk about implementing interfaces in Section [12.4](12_inheritance_2_of_2.md#sec-interfaces).
 
 ## 10.2 Using a database
 
@@ -52,13 +52,8 @@ For simplicity, I’m only going to show the parts of the program that are relat
 
 The key idea is this. Each class whose objects we want to save needs two things:
 
-<div class="compactitem">
-
-For persistence, a `.persist()` method that writes the object out to the `PrintWriter`[^39] passed.
-
-For hydration, a constructor that takes a `Scanner`[^40] and creates a new object based on the information queued up on that `Scanner`.
-
-</div>
+- For persistence, a `.persist()` method that writes the object out to the `PrintWriter`[^39] passed.
+- For hydration, a constructor that takes a `Scanner`[^40] and creates a new object based on the information queued up on that `Scanner`.
 
 Let’s do the `Resort` class first. The key question is: what do we want the persisted form of a `Resort` object to look like? Any way of writing all the necessary information in a way that we can unambiguously get it back will do. I vote for this:
 
@@ -75,28 +70,19 @@ Dogs and cats welcome too!
 
 The textual representation of a `Resort` consists of the following parts:
 
-<div class="compactenum">
-
-A single line of text giving the resort’s name.
-
-A single line of text giving the resort’s telephone number.
-
-A single line of text with a digit from 1 to 5, followed by a space and the String “`stars`” (or “`star`”).
-
-A single line of text with dollar signs, the number of which indicates the expense of the resort (on a scale of \$ to \$\$\$\$).
-
-One or more lines of text giving a description of the resort.
-
-A line containing only a period. <a id="item-delimiter" name="item-delimiter"></a>
-
-</div>
+1. A single line of text giving the resort’s name.
+2. A single line of text giving the resort’s telephone number.
+3. A single line of text with a digit from 1 to 5, followed by a space and the String “`stars`” (or “`star`”).
+4. A single line of text with dollar signs, the number of which indicates the expense of the resort (on a scale of \$ to \$\$\$\$).
+5. One or more lines of text giving a description of the resort.
+6. A line containing only a period. <a id="item-delimiter" name="item-delimiter"></a>
 
 As you’ll remember from your previous programming courses, that last item (#[\[item:delimiter\]](#item-delimiter)) is called a **delimiter** since it “delimits” (marks the end of) the resort entry.
 
 Now, for the Java class. Figure [10.1](#fig-resort1) *almost* has what we want. Look at it carefully.
 
-<figure id="fig:resort1">
-<pre data-fontsize="\footnotesize" data-samepage="true" data-frame="single"><code>class Resort {
+<figure id="fig-resort1">
+<pre tabindex="0"><code>class Resort {
   private String name, desc, phone;
   private int rating, cost;
 
@@ -127,10 +113,8 @@ Now, for the Java class. Figure [10.1](#fig-resort1) *almost* has what we want.
       pw.println(&quot;.&quot;);
   }
 }</code></pre>
-<figcaption>Our first cut at the <code>Resort</code> class.</figcaption>
+<figcaption><strong>Figure 10.1: </strong>Our first cut at the <code>Resort</code> class.</figcaption>
 </figure>
-
-<a id="resort-hydration" name="resort-hydration"></a>
 
 [^39]: `PrintWriter` is a class in `java.io` that has `.println()` methods for various data types. I like it for that reason. Otherwise, it’s essentially the same as any other kind of `Writer`, like a `FileWriter`.
 
@@ -144,19 +128,11 @@ So when a client calls “`new Resort(someScanner)`”, they’re saying “this
 
 The constructor proceeds to do just that. It reads the name, phone number, rating, cost, and description, in that order, ending when it reaches (and reads past) the period (“`.`”) delimiter. I’ll let you glance through the code and see if you agree with my implementation here. There are a few interesting nuances, like:
 
-<div class="compactitem">
-
-When reading the rating (“`4 stars`”) we call `.nextInt()` to read the number part, and then `.nextLine()` to read past and discard the rest of the line.
-
-When reading the cost (“`$$$$`”) we take the length of the string (the number of dollar signs) and store that number.
-
-When reading the possibly-multi-line description, we continually keep a lookout for the delimiter. As long as the lines we read are *not* the period on a line by itself, we append them to the end of our `desc` inst var, along with the newline character (“`\n`”) that `.nextLine()` discards.
-
-</div>
+- When reading the rating (“`4 stars`”) we call `.nextInt()` to read the number part, and then `.nextLine()` to read past and discard the rest of the line.
+- When reading the cost (“`$$$$`”) we take the length of the string (the number of dollar signs) and store that number.
+- When reading the possibly-multi-line description, we continually keep a lookout for the delimiter. As long as the lines we read are *not* the period on a line by itself, we append them to the end of our `desc` inst var, along with the newline character (“`\n`”) that `.nextLine()` discards.
 
 All just fiddly stuff.
-
-<a id="resort-persistence" name="resort-persistence"></a>
 
 #### `Resort`: persistence
 
@@ -164,19 +140,11 @@ The inverse process of our constructor is our `.persist()` method, which works s
 
 Just a few things of note here:
 
-<div class="compactitem">
-
-If you haven’t seen the wacky syntax on the “`this.rating`” lines, it’s worth knowing. It’s called a “conditional expression” or a “question-mark-colon operator” and is a compact way of sticking a short `if`/`else` onto one line. It means “if the boolean expression before the question mark is true, replace this whole expression with the thing before the colon; otherwise, replace it with the thing after the colon.” Less than legible to beginners, but a nice shortcut for experts.
-
-A simple `for` loop converts the integer `cost` into a string of dollar signs. We also have an explicit `.println()` after that loop so that we include the line feed after those dollar signs.
-
-We explicitly write the delimiter (“`.`”) at the end of the description, so that when read back by the hydration process, the constructor knows where the description stops.
-
-</div>
+- If you haven’t seen the wacky syntax on the “`this.rating`” lines, it’s worth knowing. It’s called a “conditional expression” or a “question-mark-colon operator” and is a compact way of sticking a short `if`/`else` onto one line. It means “if the boolean expression before the question mark is true, replace this whole expression with the thing before the colon; otherwise, replace it with the thing after the colon.” Less than legible to beginners, but a nice shortcut for experts.
+- A simple `for` loop converts the integer `cost` into a string of dollar signs. We also have an explicit `.println()` after that loop so that we include the line feed after those dollar signs.
+- We explicitly write the delimiter (“`.`”) at the end of the description, so that when read back by the hydration process, the constructor knows where the description stops.
 
 Clearly the persistence and hydration code for a class need to be kept in lock-step with each other. Adding a new field to the former, for instance, necessitates us reading that field in the latter.
-
-<a id="detecting-the-end-of-a-sequence" name="detecting-the-end-of-a-sequence"></a>
 
 #### Detecting the end of a sequence
 
@@ -186,7 +154,7 @@ Let’s zoom out a second and appreciate the context in which the `Resort` const
 
 This in turn means that our code in `ReservationSystem` is going to be calling “`new Resort(aScanner)`” *in a loop* to hydrate all the objects. This will work great until the point at which we hit the end of the list. What then?
 
-In that case, the `Resort` constructor can’t be allowed to finish, because *it doesn’t make sense for an object to be constructed at all*. So what should the constructor do in that case? Throw an `Exception`, of course, as we learned in Chapter [5](#ch-exceptions). This indicates to the client that the instantiation *failed* – there is no `Resort` object to be constructed, and the client should do what’s appropriate in that event (in this case, simply stop reading from the file).
+In that case, the `Resort` constructor can’t be allowed to finish, because *it doesn’t make sense for an object to be constructed at all*. So what should the constructor do in that case? Throw an `Exception`, of course, as we learned in Chapter [5](05_exceptions.md). This indicates to the client that the instantiation *failed* – there is no `Resort` object to be constructed, and the client should do what’s appropriate in that event (in this case, simply stop reading from the file).
 
 The exception we throw can either be a “plain old `Exception`,” or a special type of exception that we create for this purpose. The latter approach requires the technique of *inheritance*, which we won’t cover until the next chapter. But I’ll give you a preview. By simply creating a one-line `NoMoreResortsException.java` file:
 
@@ -200,8 +168,8 @@ The only other question is: how does the constructor know when it’s reached th
 
 Figure [10.2](#fig-modifiedResort) has the modified `Resort` constructor. It’s exactly the same except that after reading what it supposes is the resort’s name, the constructor sanity-checks that against the string “`--END-`”. If they’re equal, it realizes that it didn’t read a resort’s name after all, but instead *it hit the end of the list.* In response, it abandons the rest of the constructor, *refuses to instantiate an object*, and throws the exception back to the caller.
 
-<figure id="fig:modifiedResort">
-<pre data-fontsize="\footnotesize" data-samepage="true" data-frame="single"><code>Resort(Scanner s) throws NoMoreResortsException {
+<figure id="fig-modifiedResort">
+<pre tabindex="0"><code>Resort(Scanner s) throws NoMoreResortsException {
         this.name = s.nextLine();
         if (this.name.equals(&quot;-END-&quot;)) {
             throw new NoMoreResortsException();
@@ -217,33 +185,22 @@ Figure [10.2](#fig-modifiedResort) has the modified `Resort` constructor. It’
             next = s.nextLine();
         }
     }</code></pre>
-<figcaption>The modified <code>Resort</code> constructor.</figcaption>
+<figcaption><strong>Figure 10.2: </strong>The modified <code>Resort</code> constructor.</figcaption>
 </figure>
-
-<a id="reservationsystem-hydration" name="reservationsystem-hydration"></a>
 
 #### `ReservationSystem`: hydration
 
 And now, what does our overarching “read and write the whole file” code look like? Again, it depends on the structure of the file itself. Let’s say it’s formatted as in Figure [10.3](#fig-wholeFile). This file is comprised of the following parts:
 
-<div class="compactenum">
+1. A line with the resort chain name.
+2. The year this data is applicable to, followed by some other text (“` season`”).
+3. Another line of preamble (the hyphens), which we just have to read past.
+4. A sequence of resort entries, each of which is delimited with a period.
+5. The line “`-END-`” to indicate the end of the sequence.
+6. A copyright notice, which we just have to read past.
 
-A line with the resort chain name.
-
-The year this data is applicable to, followed by some other text (“` season`”).
-
-Another line of preamble (the hyphens), which we just have to read past.
-
-A sequence of resort entries, each of which is delimited with a period.
-
-The line “`-END-`” to indicate the end of the sequence.
-
-A copyright notice, which we just have to read past.
-
-</div>
-
-<figure id="fig:wholeFile">
-<pre data-fontsize="\scriptsize" data-samepage="true" data-frame="lines"><code>Holiday Inn resorts
+<figure id="fig-wholeFile">
+<pre tabindex="0"><code>Holiday Inn resorts
 2019 season
 -------------------------
 Westword Spa and Surf
@@ -270,13 +227,13 @@ for the budget (but hygiene-conscious) traveler.
 .   
 -END- 
 Copyright (C) 2019</code></pre>
-<figcaption>The file format for our resort reservation system.</figcaption>
+<figcaption><strong>Figure 10.3: </strong>The file format for our resort reservation system.</figcaption>
 </figure>
 
-Given this structure, our `ReservationSystem`’s constructor should work as in Figure [10.4](#fig-reservationSysClass) (p. ). Check out that `try`/`catch`/`while` loop construct very carefully. It’s short, but it’s also a doozy. Inside the body of the `try` block, we have what appears to be an *infinite* loop: after all, `while(true)` means “forever.” So we instantiate a `Resort` object and add it to our `ArrayList`, do it again, do it again, do it again...
+Given this structure, our `ReservationSystem`’s constructor should work as in Figure [10.4](#fig-reservationSysClass). Check out that `try`/`catch`/`while` loop construct very carefully. It’s short, but it’s also a doozy. Inside the body of the `try` block, we have what appears to be an *infinite* loop: after all, `while(true)` means “forever.” So we instantiate a `Resort` object and add it to our `ArrayList`, do it again, do it again, do it again...
 
-<figure id="fig:reservationSysClass">
-<pre data-fontsize="\footnotesize" data-samepage="true" data-frame="single"><code>public class ReservationSystem {
+<figure id="fig-reservationSysClass">
+<pre tabindex="0"><code>public class ReservationSystem {
     private int year;
     private String chainName;
     private ArrayList&lt;Resort&gt; resorts;
@@ -301,7 +258,7 @@ Given this structure, our `ReservationSystem`’s constructor should work as in 
         s.nextLine();    // Read past copyright
     }
 }</code></pre>
-<figcaption>The <code>ReservationSystem</code> class’s constructor.</figcaption>
+<figcaption><strong>Figure 10.4: </strong>The <code>ReservationSystem</code> class’s constructor.</figcaption>
 </figure>
 
 But it’s not really infinite and here’s why: eventually, the `Resort` constructor is going to discover that there aren’t any more resort entries in the file. When we ask it to hydrate the fourth `Resort` from Figure [10.3](#fig-wholeFile), the constructor won’t return: instead, it’ll throw a `NoMoreResortsException`. When that happens, we pop out of the `try` block and into the `catch` block, *which is outside the body of the loop*. So we’re officially done with the loop at that point, and carry on to read the copyright information at the end and we’re done.
@@ -310,25 +267,14 @@ And what does the `catch` block do? *Nothing.* That may seem pretty weird, but a
 
 To be crystal clear, here’s what happens in the `try`/`while` construct when we read Figure [10.3](#fig-wholeFile):
 
-<div class="compactenum">
-
-It hydrates a `Resort` object, and adds it to the `resorts` `ArrayList`.
-
-It hydrates a `Resort` object, and adds it to the `resorts` `ArrayList`.
-
-It hydrates a `Resort` object, and adds it to the `resorts` `ArrayList`.
-
-It tries to hydrate a `Resort` object...but catches the exception instead, pops out of the `try` block (and therefore also the `while` loop) entirely, and goes to the `catch` block.
-
-The catch block does nothing.
-
-It carries on reading the rest of the file.
-
-</div>
+1. It hydrates a `Resort` object, and adds it to the `resorts` `ArrayList`.
+2. It hydrates a `Resort` object, and adds it to the `resorts` `ArrayList`.
+3. It hydrates a `Resort` object, and adds it to the `resorts` `ArrayList`.
+4. It tries to hydrate a `Resort` object...but catches the exception instead, pops out of the `try` block (and therefore also the `while` loop) entirely, and goes to the `catch` block.
+5. The catch block does nothing.
+6. It carries on reading the rest of the file.
 
 Note carefully that *no exception is thrown from the constructor of the `ReservationSystem` class in this case!* Rather, the exceptions thrown by the *`Resort`* constructor are caught and dealt with by the `ReservationSystem` constructor. The only time the `ReservationSystem` constructor would throw an `Exception` is if something went wrong when trying to read the file (in which case an `Exception`, rather than a `NoMoreResortsException`, would be generated).
-
-<a id="reservationsystem-persistence" name="reservationsystem-persistence"></a>
 
 #### `ReservationSystem`: persistence
 
@@ -348,6 +294,3 @@ void persist(PrintWriter pw) {
 ```
 
 It’s quite simple. The main part is simply calling the `.persist()` method on each `Resort` object, so that they can persist themselves. The stuff before and after is just for the boilerplate.
-
-<a id="ch-inheritance" name="ch-inheritance"></a>
-

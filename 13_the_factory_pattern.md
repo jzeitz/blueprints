@@ -58,10 +58,10 @@ That was all great, but one thing we didn’t address was “how do those object
 
 The answer is the Factory pattern. With it, we turn over control of the actual instantiation to the factory class, rather than burdening the client code with it.
 
-Suppose that our simulator is more sophisticated than the original toy example from Chapter [4](#ch-memoryMatters). Different positions have different kinds of stats: pitchers (with “`koDominance`”) are completely different than position players (who have `numHits` and `numAtBats` instead). It might make sense to use an inheritance hierarchy here with subclasses of `Ballplayer`, as shown in Figure [13.1](#ballplayerInheritance).
+Suppose that our simulator is more sophisticated than the original toy example from Chapter [4](04_memory_matters.md). Different positions have different kinds of stats: pitchers (with “`koDominance`”) are completely different than position players (who have `numHits` and `numAtBats` instead). It might make sense to use an inheritance hierarchy here with subclasses of `Ballplayer`, as shown in Figure [13.1](#ballplayerInheritance).
 
 <figure id="ballplayerInheritance">
-<pre data-fontsize="\scriptsize" data-samepage="true" data-frame="single"><code>class Ballplayer {
+<pre tabindex="0"><code>class Ballplayer {
     protected String name;
     private int uni;
     private int salary;
@@ -93,7 +93,7 @@ class PositionPlayer extends Ballplayer {
         return this.numHits * 100000 - this.numAtBats * 1000;
     }
 }</code></pre>
-<figcaption>A small inheritance hierarchy for baseball players.</figcaption>
+<figcaption><strong>Figure 13.1: </strong>A small inheritance hierarchy for baseball players.</figcaption>
 </figure>
 
 Our factory can now instantiate *the right kind* of `Ballplayer` when it is asked to:
@@ -123,9 +123,8 @@ In games and simulations, it’s common to instantiate objects according to some
 Imagine a fantasy-genre videogame in which the player acts as a swordsman or Valkyrie and wanders through dungeon levels looking for monsters to slay. We might have a `MonsterFactory` class to generate monsters as they are encountered. Maybe on the first (and easiest) level of the game, half of the monsters we create are `Goblin`s and the other half are `TempleGuard`s. And both of these have “easy” statistics – *i.e.*, low values for `hitPoints`, `armorClass`, and `speed`. When the player gets to level two, however, not only will the stats of these basic creatures get buffed, but now an occasional `Vampire` will enter the mix.
 
 <figure id="fig-monsterFactory">
-  <a id="fig-monsterFactory" name="fig-monsterFactory"></a>
   <p><img src="https://github.com/jzeitz/blueprints/raw/main/monsterFactory.svg" alt="The factory pattern in a randomly-generated setting." width="800" /></p>
-  <figcaption><strong>Figure 1: </strong>The factory pattern in a randomly-generated setting.</figcaption>
+  <figcaption><strong>Figure 13.2: </strong>The factory pattern in a randomly-generated setting.</figcaption>
 </figure>
 <p>&nbsp;</p>
 
@@ -144,8 +143,8 @@ int currLevel = MonsterFactory.instance().getLevel();
 
 and away we go.
 
-<figure id="fig:monsterFactoryCode">
-<pre data-fontsize="\footnotesize" data-samepage="true" data-frame="single"><code>class MonsterFactory {
+<figure id="fig-monsterFactoryCode">
+<pre tabindex="0"><code>class MonsterFactory {
     private int level;
     private java.util.Random rng;
     
@@ -182,7 +181,7 @@ and away we go.
         return m;
     }
 }</code></pre>
-<figcaption>A factory to generate baddies randomly, based on the game’s level. (Recall the <code>java.util.Random</code> class from Section <a href="#Random">[Random]</a> on p. .)</figcaption>
+<figcaption><strong>Figure 13.3: </strong>A factory to generate baddies randomly, based on the game’s level. (Recall the <code>java.util.Random</code> class from <a href="04_memory_matters.html#Random">Chapter 4</a>.)</figcaption>
 </figure>
 
 Hopefully you’re getting the gist, here: if the instantiation process for an object is a bit complex, it makes sense to separate it into its own class. This way, you don’t have to duplicate the logic in separate places, and you don’t have to clutter your client code with a giant `switch` or `if-else` construct right in the middle of instantiating and using an object.

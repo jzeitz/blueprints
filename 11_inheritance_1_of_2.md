@@ -12,16 +12,15 @@ Curiously, when I was a young’un taking object-oriented programming in college
 
 As you know, the Java API contains a class called `ArrayList`. The class diagram below shows an abbreviated version of it. Already there’s one possibly unfamiliar element to you here: the literal word “`Object`”. It might seem odd to learn that there is a *class* called *`Object`*, but that is indeed the case. And in fact this very class will come back later in the chapter and play a major role in Java’s version of inheritance. For now, just consider that we are working with the *non*-generic `ArrayList` type – *i.e.* the user will not declare “`ArrayList<String>`” but plain-ol’ “`ArrayList`” – so that the things that can be stored in it are “*any* type of `Object`.” That’s why we’re using the most general possible word here as the argument of `.add()`, `.remove()`, *etc.*
 
-<div class="wrapfigure">
+<figure id="fig-abbrArrayList">
+  <p><img src="https://github.com/jzeitz/blueprints/raw/main/arrayList.svg" alt="UML class diagram of an abbreviated ArrayList class." width="320" /></p>
+  <figcaption><strong>Figure 11.1: </strong>An abbreviated <code>ArrayList</code> class.</figcaption>
+</figure>
 
-r5.5cm <img src="arrayList.svg" style="width:50.0%" alt="image" />
+Now suppose we were writing a program that needed to manage a bunch of list-like data, and that `ArrayList` was just the ticket...except that it was missing one or more important features. For example, maybe in addition to inserting, removing, counting, *etc.*, we also needed the ability to *count the number of unique elements* in a list. The client code we’d like to be able to write is in Figure [11.2](#fig-dreamCountUnique).
 
-</div>
-
-Now suppose we were writing a program that needed to manage a bunch of list-like data, and that `ArrayList` was just the ticket...except that it was missing one or more important features. For example, maybe in addition to inserting, removing, counting, *etc.*, we also needed the ability to *count the number of unique elements* in a list. The client code we’d like to be able to write is in Figure [11.1](#fig-dreamCountUnique).
-
-<figure id="fig:dreamCountUnique">
-<pre data-fontsize="\footnotesize" data-samepage="true" data-frame="single"><code>public static void main(String args[]) {
+<figure id="fig-dreamCountUnique">
+<pre tabindex="0"><code>public static void main(String args[]) {
    ArrayList n = new ArrayList();
    n.add(&quot;Harry&quot;);
    n.add(&quot;Ron&quot;);
@@ -36,28 +35,26 @@ Now suppose we were writing a program that needed to manage a bunch of list-like
    // *We want this to print 4, but no such method:
    System.out.println(n.countUnique());
 }</code></pre>
-<figcaption>Some client code we’d <em>like</em> to be able to write in our hypothetical program.</figcaption>
+<figcaption><strong>Figure 11.2: </strong>Some client code we’d <em>like</em> to be able to write in our hypothetical program.</figcaption>
 </figure>
 
 This client code already works except for the last line, which of course contains a method we just made up. It’s sad that `ArrayList` meets all our needs except this one teensy one.
 
-Several ways to get around this limitation come to mind. We could use a **has-a** association between `ArrayList` and a new class of our devising, “`CountUniqueArrayList`.” Each `CountUniqueArrayList` would have an `ArrayList` “under the hood” which it would use to actually store the data. Figure [11.2](#fig-countUnique1) gives the idea.
+Several ways to get around this limitation come to mind. We could use a **has-a** association between `ArrayList` and a new class of our devising, “`CountUniqueArrayList`.” Each `CountUniqueArrayList` would have an `ArrayList` “under the hood” which it would use to actually store the data. Figure [11.3](#fig-countUnique1) gives the idea.
 
 <figure id="fig-countUnique1">
-  <a id="fig-countUnique1" name="fig-countUnique1"></a>
   <p><img src="https://github.com/jzeitz/blueprints/raw/main/countUnique1.svg" alt="A first approach to enhancing a regular ArrayList....." width="720" /></p>
-  <figcaption><strong>Figure 11.2: </strong>A first approach to enhancing a regular <code>ArrayList</code>.....</figcaption>
+  <figcaption><strong>Figure 11.3: </strong>A first approach to enhancing a regular <code>ArrayList</code>.....</figcaption>
 </figure>
 <p>&nbsp;</p>
 
 <figure id="fig-countUnique2">
-  <a id="fig-countUnique2" name="fig-countUnique2"></a>
   <p><img src="https://github.com/jzeitz/blueprints/raw/main/countUnique2.svg" alt=".....but this necessitates duplicating all the original methods." width="720" /></p>
-  <figcaption><strong>Figure 11.3: </strong>.....but this necessitates duplicating all the original methods.</figcaption>
+  <figcaption><strong>Figure 11.4: </strong>.....but this necessitates duplicating all the original methods.</figcaption>
 </figure>
 <p>&nbsp;</p>
 
-After writing the `.countUnique()` code, the last line of Figure [11.1](#fig-dreamCountUnique) would work like a charm. Trouble is...the other lines wouldn’t work anymore. $`\frownie`$  Obviously we have to be able to do “normal” `ArrayList` things with our class as well as calling our new special method. So we’d have to duplicate all the other `ArrayList` methods on our new class, and have them “pass through” the arguments to the underlying `ArrayList` that it holds. The result is the unwieldy, repetitive monstrosity in Figure [11.3](#fig-countUnique2), which is obviously not a good solution. Here’s what each of our “pass-through” methods would look like:
+After writing the `.countUnique()` code, the last line of Figure [11.2](#fig-dreamCountUnique) would work like a charm. Trouble is...the other lines wouldn’t work anymore. ☹  Obviously we have to be able to do “normal” `ArrayList` things with our class as well as calling our new special method. So we’d have to duplicate all the other `ArrayList` methods on our new class, and have them “pass through” the arguments to the underlying `ArrayList` that it holds. The result is the unwieldy, repetitive monstrosity in Figure [11.4](#fig-countUnique2), which is obviously not a good solution. Here’s what each of our “pass-through” methods would look like:
 
 ```
 public class CountUniqueArrayList {
@@ -78,29 +75,23 @@ At the very least, this is clumsy, duplicative, and error-prone. But it could be
 <a id="page-inheritanceArrows" name="page-inheritanceArrows"></a>
 
 <figure id="fig-inheritanceArrows">
-  <a id="fig-inheritanceArrows" name="fig-inheritanceArrows"></a>
-  <p><img src="https://github.com/jzeitz/blueprints/raw/main/inheritanceArrows.svg" alt="Diagrammatic elements for inheritance. (Compare with Figure 6.2, p. .)" width="560" /></p>
-  <figcaption><strong>Figure 11.4: </strong>Diagrammatic elements for inheritance. (Compare with Figure <a
-href="#fig-assocArrows">6.2</a>, p. .)</figcaption>
+  <p><img src="https://github.com/jzeitz/blueprints/raw/main/inheritanceArrows.svg" alt="Diagrammatic elements for inheritance. (Compare with Figure 6.2.)" width="560" /></p>
+  <figcaption><strong>Figure 11.5: </strong>Diagrammatic elements for inheritance. (Compare with Figure <a
+href="06_uml_class_diagrams.html#fig-assocArrows">6.2</a>.)</figcaption>
 </figure>
 <p>&nbsp;</p>
 
-The solution is to use inheritance. *Instead of “**has-a**,” an inheritance association means “**is-a**.”* (See Figure [11.4](#fig-inheritanceArrows).) Instead of each `CountUniqueArrayList` *having* an `ArrayList`, we’re declaring that a `CountUniqueArrayList` in fact ***is*** an `ArrayList`. This gives it all the rights and privileges of any `ArrayList` including all of its methods and instance variables. All the code in Figure [11.1](#fig-dreamCountUnique) *instantly just flat works*. The UML equivalent is shown in Figure [11.5](#fig-countUnique3). Note carefully that we use an open-triangle arrowhead to designate inheritance, and that there are no other navigability, multiplicity, or role indicators.
+The solution is to use inheritance. *Instead of “**has-a**,” an inheritance association means “**is-a**.”* (See Figure [11.5](#fig-inheritanceArrows).) Instead of each `CountUniqueArrayList` *having* an `ArrayList`, we’re declaring that a `CountUniqueArrayList` in fact ***is*** an `ArrayList`. This gives it all the rights and privileges of any `ArrayList` including all of its methods and instance variables. All the code in Figure [11.2](#fig-dreamCountUnique) *instantly just flat works*. The UML equivalent is shown in Figure [11.6](#fig-countUnique3). Note carefully that we use an open-triangle arrowhead to designate inheritance, and that there are no other navigability, multiplicity, or role indicators.
 
 <figure id="fig-countUnique3">
-  <a id="fig-countUnique3" name="fig-countUnique3"></a>
   <p><img src="https://github.com/jzeitz/blueprints/raw/main/countUnique3.svg" alt="Bottom-up inheritance in action. (Note the open-triangle arrowhead.)" width="800" /></p>
-  <figcaption><strong>Figure 11.5: </strong>Bottom-up inheritance in action. (Note the open-triangle arrowhead.)</figcaption>
+  <figcaption><strong>Figure 11.6: </strong>Bottom-up inheritance in action. (Note the open-triangle arrowhead.)</figcaption>
 </figure>
 <p>&nbsp;</p>
 
 This may seem like cheating. Surely if we want to call a method on an object, we’re entitled to see that method in the UML diagram for that object’s class? Clearly, `.add()`, `.get()`, and `.size()` do not appear in `CountUniqueArrayList`’s box. But the magic of inheritance makes it work anyway. The rule is that you can call a method on an object if that method is defined on the object’s class...or on any **superclass**. `ArrayList` is said to be the “superclass” of `CountUniqueArrayList`. And that brings us to a slew of equivalent terminology.
 
-<div class="samepage">
-
 All of these expressions mean exactly the same thing:
-
-<div class="center">
 
 A is-a B\
 A inherits from B\
@@ -112,10 +103,6 @@ B generalizes A\
 B is the superclass of A\
 B is the supertype of A\
 B is the base class of A\
-
-</div>
-
-</div>
 
 You know something’s an important concept when there are a zillion equivalent terms for it. And so it is with inheritance.
 
@@ -129,17 +116,14 @@ By the way, if you have sharp eyes, you’ll have noticed I said “or *any* sup
 
 You might wonder how this magic works behind the scenes. It’s actually pretty simple. When we instantiate a `CountUniqueArrayList`, we not only allocate memory for all the `CountUniqueArrayList`-specific parts (if any), but also for its superclass parts.
 
-Let’s take a different example so that we know what the “parts” actually are.[^41] Figure [11.6](#fig-studentClass) shows two classes in an inheritance relationship: a `Student` **is-a** `Person`. While a `Person` in general has a `name` and and `age`, the special type of person called a “`Student`” also has an `eagleOneID` and a `gpa`.
+Let’s take a different example so that we know what the “parts” actually are.[^41] Figure [11.7](#fig-studentClass) shows two classes in an inheritance relationship: a `Student` **is-a** `Person`. While a `Person` in general has a `name` and and `age`, the special type of person called a “`Student`” also has an `eagleOneID` and a `gpa`.
 
 <figure id="fig-studentClass">
-  <a id="fig-studentClass" name="fig-studentClass"></a>
   <p><img src="https://github.com/jzeitz/blueprints/raw/main/studentClass.svg" alt="A Student is a special kind of Person, but a genuine Person nonetheless." width="720" /></p>
-  <figcaption><strong>Figure 11.6: </strong>A <code>Student</code> is a special kind of <code>Person</code>, but a
+  <figcaption><strong>Figure 11.7: </strong>A <code>Student</code> is a special kind of <code>Person</code>, but a
 genuine <code>Person</code> nonetheless.</figcaption>
 </figure>
 <p>&nbsp;</p>
-
-<div class="samepage">
 
 Now when we instantiate each of these classes:
 
@@ -157,14 +141,11 @@ public static void main(String args[]) {
     }
 ```
 
-</div>
-
-the objects of each type look like Figure [11.7](#fig-studentObject). See how the `Student` object has *both* the required `Student` and `Person` instance variables, since it is both a `Student` and a `Person`. To Java, the fact that the `Person` “stuff” is in a separate little chamber inside the `Student` box is just a detail.
+the objects of each type look like Figure [11.8](#fig-studentObject). See how the `Student` object has *both* the required `Student` and `Person` instance variables, since it is both a `Student` and a `Person`. To Java, the fact that the `Person` “stuff” is in a separate little chamber inside the `Student` box is just a detail.
 
 <figure id="fig-studentObject">
-  <a id="fig-studentObject" name="fig-studentObject"></a>
   <p><img src="https://github.com/jzeitz/blueprints/raw/main/studentObject.svg" alt="A Student, and an ordinary Person, in the heap." width="720" /></p>
-  <figcaption><strong>Figure 11.7: </strong>A <code>Student</code>, and an ordinary <code>Person</code>, in the
+  <figcaption><strong>Figure 11.8: </strong>A <code>Student</code>, and an ordinary <code>Person</code>, in the
 heap.</figcaption>
 </figure>
 <p>&nbsp;</p>
@@ -181,12 +162,11 @@ The conventional term for this, “implementation inheritance,” comes from the
 
 Now top-down inheritance is where the real action is.
 
-Let’s go back to our `ArrayList` example, and this time I’m going to write a different subclass, called “`SortedArrayList`.” Figure [11.8](#fig-sortedAL) shows this arrangement. The open-triangle arrow and the word “is-a” are just the same. The one thing that might strike you as odd, though, is that the methods on the subclass are *also all on the superclass*. Hey, we already had an `.add()`, an `.insert()`, and a `.set()`: what good is our new class that just duplicates this? As it turns out, a *lot*.
+Let’s go back to our `ArrayList` example, and this time I’m going to write a different subclass, called “`SortedArrayList`.” Figure [11.9](#fig-sortedAL) shows this arrangement. The open-triangle arrow and the word “is-a” are just the same. The one thing that might strike you as odd, though, is that the methods on the subclass are *also all on the superclass*. Hey, we already had an `.add()`, an `.insert()`, and a `.set()`: what good is our new class that just duplicates this? As it turns out, a *lot*.
 
 <figure id="fig-sortedAL">
-  <a id="fig-sortedAL" name="fig-sortedAL"></a>
   <p><img src="https://github.com/jzeitz/blueprints/raw/main/sortedAL.svg" alt="Top-down inheritance in action." width="720" /></p>
-  <figcaption><strong>Figure 11.8: </strong>Top-down inheritance in action.</figcaption>
+  <figcaption><strong>Figure 11.9: </strong>Top-down inheritance in action.</figcaption>
 </figure>
 <p>&nbsp;</p>
 
@@ -196,21 +176,21 @@ It’s easy to imagine a program that would need this feature. Perhaps it needs 
 
 Now if you think it through, you’ll realize this is a different kind of situation than we had with `CountUniqueArrayList`. Previously, we had a *new feature* we wanted to add to an existing class – an `ArrayList` could do many things, but not count its number of distinct elements, and so we tacked that feature on to the top of it. But now, we don’t want a new feature so much as *different behavior for the original features.* We don’t want to add any new methods, but have *the existing methods act differently.* And thus is the essence of top-down inheritance.
 
-Before we see it in action, let’s think about the implementation. You’ll notice that in Figure [11.8](#fig-sortedAL) only *some* of the methods appear in the subclass. These are called **overridden** methods: we say that `SortedArrayList`’s `.add()` “overrides” the base class’s `.add()`. Now can you figure out why those particular three methods are the ones we chose to override?
+Before we see it in action, let’s think about the implementation. You’ll notice that in Figure [11.9](#fig-sortedAL) only *some* of the methods appear in the subclass. These are called **overridden** methods: we say that `SortedArrayList`’s `.add()` “overrides” the base class’s `.add()`. Now can you figure out why those particular three methods are the ones we chose to override?
 
 If you’re sharp, you’ll realize that those three methods are the only ones which, if we called the ordinary `ArrayList` version, would threaten to jeopardize the sorted nature of the list:
 
-- If we have a sorted list, and `.add()` an item to it, our new expanded list might be unsorted if `.add()` just tacks the new item on to the end. Hence, <u>**we must override `.add()`**</u> with a version that adds the new element *in the correct place*.
+- If we have a sorted list, and `.add()` an item to it, our new expanded list might be unsorted if `.add()` just tacks the new item on to the end. Hence, <u><strong>we must override <code>.add()</code></strong></u> with a version that adds the new element *in the correct place*.
 
 - If I have a sorted list, and `.remove()` an element from it, the shorter list will still be sorted. So the superclass’s `.remove()` doesn’t mess anything up, and we can stick with it. No need to add a version to `SortedArrayList` at all.
 
 - Whether the list’s elements are sorted or not, `.size()` acts the same for Pete’s sake, so we hardly need to override that one.
 
-- On the other hand, if we `.insert()` an element at a specific location, we’ll mostly likely disturb the ordered-ness, so <u>**we must override `.insert()`**</u> as well, so that it puts the new element only where it truly belongs.
+- On the other hand, if we `.insert()` an element at a specific location, we’ll mostly likely disturb the ordered-ness, so <u><strong>we must override <code>.insert()</code></strong></u> as well, so that it puts the new element only where it truly belongs.
 
 - The `.get()` method is an easy call: retrieving element \#9 out of a list doesn’t have any different behavior if the elements are sorted or not, so we leave that one out.
 
-- Lastly, though, <u>**we must override `.set()`**</u> since changing one element’s value could throw the ordered-ness out of kilter, requiring resorting.
+- Lastly, though, <u><strong>we must override <code>.set()</code></strong></u> since changing one element’s value could throw the ordered-ness out of kilter, requiring resorting.
 
 If you followed all that, you’ll realize that the choice of which methods to override in the subclass wasn’t an arbitrary one. It was dictated directly by the behavior we wanted our subclass to guarantee and preserve. Methods whose default implementations (in the superclass) wouldn’t work for our new type (in this case, those that threatened to jeopardize the order) must be replaced with versions appropriate to the subclass.
 
@@ -219,8 +199,6 @@ The word “override” is a good one, and it conveys almost exactly what it mea
 <a id="test-your-intuition" name="test-your-intuition"></a>
 
 ### 11.2.1 Test your intuition
-
-<div class="samepage">
 
 Okay, now to drill the concept all the way home. I want to ask you a question. Before reading on, consider the code below and ask yourself “what will its output be?” (Commit to an answer before you continue.)
 
@@ -242,8 +220,6 @@ public static void main(String args[]) {
       al.set(0,"Hulk");
   }
 ```
-
-</div>
 
 To figure this out, we first observe that the code is instantiating our *new* special kind of `ArrayList`: a `SortedArrayList`. Therefore, we know that when `sal.add()` is called, *it’s our new `.add()`* that will get executed. (Later in `main()`, we call `sal.size()`, and this will of course trigger the ordinary `.size()` since we didn’t override that method.)
 
@@ -307,11 +283,7 @@ What I mean is that programmers (even experienced ones, sadly) sometimes fail to
 
 Although there are shades of grey, the basic rule for knowing when inheritance is appropriate can actually be boiled down to a single principle:
 
-<div class="center">
-
  **Remember that “is-a” means “is-a.”**  
-
-</div>
 
 The time *not* to use inheritance is when you see some code that you want to reuse, but you really *don’t* have a conceptual “subtype” in mind.
 
@@ -324,6 +296,3 @@ Well, there are two problems. One is conceptual: could one possibly claim that a
 The other problem is practical: as these two nonsensically-joined classes evolve, more pressure builds in the system that exposes the design flaw. When a data entry mistake is corrected, for example, changing a `Runner`’s name from `"Stanly"` to `"Stanley"`, only one of Stanley’s performances will have its `name` corrected; the other independent copies for his other performances remain out of date. Even worse, suppose the need arises for different (legitimate) subtypes of `Runner`: `AmateurRunner` and `CompetitiveRunner`, say. Now the `Performance` class is really in a bind: it only inherits from the more general type, and would have to proliferate itself awkwardly (“`AmateurPerformance`” and “`CompetitivePerformance`”) just to stay in sync.
 
 The lesson here is that your object-oriented model should strive to faithfully reflect conceptual reality; it should not use design features in gimmicky ways to achieve short-term programming wins. Always ask yourself “does this choice of classes really make *sense*?” as your guiding question.
-
-<a id="ch-inheritance2" name="ch-inheritance2"></a>
-

@@ -12,12 +12,11 @@ UML class diagrams contain a number of elements, each of which has a very specif
 
 ## 6.1 Classes
 
-Unlike memory diagrams, which depict objects, class diagrams contain classes (duh). We’ve already seen what a single class looks like in section [3.2](#sec-UMLclasses) (*e.g.*, the left side of Figure [3.1](#fig-classObject).) Most class diagrams contain many such classes. Recall that each class has three compartments, containing the class’s name, its inst vars, and its methods, in that order.
+Unlike memory diagrams, which depict objects, class diagrams contain classes (duh). We’ve already seen what a single class looks like in section [3.2](03_classes_and_objects.md#sec-UMLclasses) (*e.g.*, the left side of Figure [3.1](03_classes_and_objects.md#fig-classObject).) Most class diagrams contain many such classes. Recall that each class has three compartments, containing the class’s name, its inst vars, and its methods, in that order.
 
 By the way, one flexible (yet slightly annoying IMO) aspect of UML is that it allows **varying levels of detail**. In other words, on a particular diagram, you may or may not want to show all the instance variables and methods, because it may or may not be relevant to the purpose of that particular diagram. Similarly, you may or may not want to show all the aspects of each inst var or method; perhaps it’s too early in the design process to completely specify all the parameters and return types, for example. To illustrate, all three pictures in Figure [6.1](#fig-graceful) are legit ways of representing the `Car` class. We can include as much or as little detail as we please.
 
 <figure id="fig-graceful">
-  <a id="fig-graceful" name="fig-graceful"></a>
   <p><img src="https://github.com/jzeitz/blueprints/raw/main/graceful.svg" alt="Three equally valid ways to draw the Car class on a class diagram, depending on how much detail it makes sense to include." width="800" /></p>
   <figcaption><strong>Figure 6.1: </strong>Three equally valid ways to draw the <code>Car</code> class on a class
 diagram, depending on how much detail it makes sense to include.</figcaption>
@@ -33,7 +32,6 @@ The reason I find this annoying, by the way, is that it’s ambiguous. If you se
 Perhaps the most important bits of information on a class diagram are the **association**s between classes. An association means that two classes collaborate together in some way to achieve some larger purpose. It is indicated on a class diagram by a line connecting the two classes. Different types of lines represent different kinds of relationships between the classes. It’s important not to mix them up, because if you do, you’re dictating something incorrect to the programming team about how the classes are intended to work.
 
 <figure id="fig-assocArrows">
-  <a id="fig-assocArrows" name="fig-assocArrows"></a>
   <p><img src="https://github.com/jzeitz/blueprints/raw/main/assocArrows.svg" alt="Diagrammatic elements for different association types." width="560" /></p>
   <figcaption><strong>Figure 6.2: </strong>Diagrammatic elements for different association types.</figcaption>
 </figure>
@@ -47,38 +45,30 @@ Figure [6.2](#fig-assocArrows) shows some of the UML association arrows and the
 
 A dependency between classes `A` and `B` can be thought of in a couple of ways:
 
-<div class="compactitem">
+- One or more methods of the `A` class will *call methods on* a `B` object.
+- The `A` class *is dependent on the interface of* the `B` class.
 
-One or more methods of the `A` class will *call methods on* a `B` object.
-
-The `A` class *is dependent on the interface of* the `B` class.
-
-</div>
-
-The word **interface** – like stack, heap, dynamic, static, and many other computer science words – has multiple meanings. We’ve seen one usage already, in Figure [2.4](#fig-mostImportant) (p. ). We’ll talk about the Java `interface` keyword later in the book. For now, when I say interface I mean *those aspects of a class that a user of that type of object can see.* This boils down to: the methods you can call on it, together with their argument lists and return types. Specifically, the interface does *not* include the method implementations (the bodies of the methods), nor the instance variables.
+The word **interface** – like stack, heap, dynamic, static, and many other computer science words – has multiple meanings. We’ve seen one usage already, in Figure [2.4](02_the_software_crisis_and_encapsulation.md#fig-mostImportant). We’ll talk about the Java `interface` keyword later in the book. For now, when I say interface I mean *those aspects of a class that a user of that type of object can see.* This boils down to: the methods you can call on it, together with their argument lists and return types. Specifically, the interface does *not* include the method implementations (the bodies of the methods), nor the instance variables.
 
 If you think about it, you’ll realize why the above two bullet points are actually equivalent. Suppose some class `A` method has this line of code in it: “`String s = B.scissorKick(15)`”. Then clearly the code in the `A.java` file is *dependent* on the fact that class `B` has a `.scissorKick()` method, and that it takes an integer, and returns a `String`. If any of that ever changed in the `B.java` file, then class `A` would be impacted.
 
 <figure id="fig-dependencyExamples">
-  <a id="fig-dependencyExamples" name="fig-dependencyExamples"></a>
   <p><img src="https://github.com/jzeitz/blueprints/raw/main/dependencyAssoc.svg" alt="Examples of dependency associations." width="720" /></p>
   <figcaption><strong>Figure 6.3: </strong>Examples of dependency associations.</figcaption>
 </figure>
 <p>&nbsp;</p>
 
-<a id="stereotype" name="stereotype"></a> The strange-looking words adjacent to the dependency arrows in Figure [6.2](#fig-assocArrows) go by the even stranger-sounding term **stereotypes**. A stereotype in UML is an extra bit of information that enhances part of a diagram (an association arrow, as here, or sometimes a class, method, or other element) by making its meaning more precise. Stereotypes are usually displayed enclosed by double-wakkas (“$`\ll`$...$`\gg`$”).
+<a id="stereotype" name="stereotype"></a> The strange-looking words adjacent to the dependency arrows in Figure [6.2](#fig-assocArrows) go by the even stranger-sounding term **stereotypes**. A stereotype in UML is an extra bit of information that enhances part of a diagram (an association arrow, as here, or sometimes a class, method, or other element) by making its meaning more precise. Stereotypes are usually displayed enclosed by double-wakkas (“«...»”).
 
-In the case of dependency associations, the stereotype “$`\ll`$uses$`\gg`$” means pretty much what a dependency always means: that the designer intends class `A` to “use” (*i.e.*, get its hands on, and call method(s) on) object(s) of class `B`. The “$`\ll`$instantiates$`\gg`$” stereotype goes a bit further, and implies that some method of `A` will *instantiate* `B` objects in addition to merely calling methods on them.
+In the case of dependency associations, the stereotype “«uses»” means pretty much what a dependency always means: that the designer intends class `A` to “use” (*i.e.*, get its hands on, and call method(s) on) object(s) of class `B`. The “«instantiates»” stereotype goes a bit further, and implies that some method of `A` will *instantiate* `B` objects in addition to merely calling methods on them.
 
-The examples in Figure [6.3](#fig-dependencyExamples) are from a Dungeons & Dragons type combat simulator. A `Battle` object represents a fight between adventurers and monsters. While simulating this fight, a `Battle` will make use of one or more `Die` (singular of “dice”) objects to roll random numbers that determine the outcome. This is a “$`\ll`$uses$`\gg`$” association, since `Battle`’s code now depends on `Die`’s interface not changing.
+The examples in Figure [6.3](#fig-dependencyExamples) are from a Dungeons & Dragons type combat simulator. A `Battle` object represents a fight between adventurers and monsters. While simulating this fight, a `Battle` will make use of one or more `Die` (singular of “dice”) objects to roll random numbers that determine the outcome. This is a “«uses»” association, since `Battle`’s code now depends on `Die`’s interface not changing.
 
-Elsewhere in the program, wizards sometimes cast ranged spells, like fireballs or lightning bolts, to damage distant enemies. So in the simulator, a `Wizard` object might instantiate a `RangedSpell` object to carry out this attack. Since somewhere in the `Wizard` class’s code there will be a “`new RangedSpell()`” line, we say that `Wizard` $`\ll`$instantiates$`\gg`$ `RangedSpell`.
-
-<a id="dependencies-in-code" name="dependencies-in-code"></a>
+Elsewhere in the program, wizards sometimes cast ranged spells, like fireballs or lightning bolts, to damage distant enemies. So in the simulator, a `Wizard` object might instantiate a `RangedSpell` object to carry out this attack. Since somewhere in the `Wizard` class’s code there will be a “`new RangedSpell()`” line, we say that `Wizard` «instantiates» `RangedSpell`.
 
 #### Dependencies in code
 
-Now what would we expect to see in the code that would reflect this kind of association? In the “$`\ll`$uses$`\gg`$” case, we expect to see one or more methods of the `A` class (`Battle`, in our example) making method calls on `B` (`Die`) objects. Perhaps something like this:
+Now what would we expect to see in the code that would reflect this kind of association? In the “«uses»” case, we expect to see one or more methods of the `A` class (`Battle`, in our example) making method calls on `B` (`Die`) objects. Perhaps something like this:
 
 ```
 class Battle {
@@ -95,7 +85,7 @@ class Battle {
 
 The design diagram doesn’t specify exactly which `Die` method(s) will be called where, just that method calls are expected. This communicates something important to the programmer.
 
-For “$`\ll`$instantiates$`\gg`$”, we’d expect to see the phrase “`new B()`” (“`new RangedSpell()`,” in our example) somewhere in some method of the `A` class (`Wizard`, in our example):
+For “«instantiates»”, we’d expect to see the phrase “`new B()`” (“`new RangedSpell()`,” in our example) somewhere in some method of the `A` class (`Wizard`, in our example):
 
 ```
 class Wizard {
@@ -125,7 +115,6 @@ Now in some cases, the “has-a” verbiage makes perfect sense. If our Domino�
 For example, in the same application it would be quite sensible to say that “every `Pizza` has-a `DeliveryCar`.” But obviously the delivery car isn’t “inside” the pizza in the same physical way that the toppings are inside it. So what does it mean then?
 
 <figure id="fig-wrongRightHasA">
-  <a id="fig-wrongRightHasA" name="fig-wrongRightHasA"></a>
   <p><img src="https://github.com/jzeitz/blueprints/raw/main/wrongRightHasA.svg" alt="The wrong, and right, way to visualize a “has-a” association in Java." width="800" /></p>
   <figcaption><strong>Figure 6.4: </strong>The wrong, and right, way to visualize a “has-a” association in Java.</figcaption>
 </figure>
@@ -136,7 +125,6 @@ The key is making sure you have the right mental model. Figure [6.4](#fig-wrong
 Another reason that the correct mental model of “has-a” is important is that it is possible, and even common, for the association to go *both ways*. We use the term **navigability** for the question “which direction does the arrow go – from `A` to `B`, from `B` to `A`, or both?” When it goes both ways, we call it a **bidirectional** association.
 
 <figure id="fig-bidirectional">
-  <a id="fig-bidirectional" name="fig-bidirectional"></a>
   <p><img src="https://github.com/jzeitz/blueprints/raw/main/bidirectional.svg" alt="A bidirectional “has-a,” depicted on a class diagram (left) and a memory diagram." width="800" /></p>
   <figcaption><strong>Figure 6.5: </strong>A bidirectional “has-a,” depicted on a class diagram (left) and a memory
 diagram.</figcaption>
@@ -146,7 +134,6 @@ diagram.</figcaption>
 An example is the left-hand side of Figure [6.5](#fig-bidirectional). Here, our `Driver` class and our `DeliveryCar` class each know about the other, and in fact each hold on to an instance variable of the other type. If we viewed this `A`-having-an-instance-variable-of-type-`B` thing as the `A` object *enclosing* the `B`, we’d blow a fuse. `A` would contain `B`, which would contain `A`, which would contain `B`, which... That way madness lies. But notice that nothing paradoxical happens at all in the corresponding memory diagram on the right-hand side of the figure. Each object points to the other, so that a `Driver` object knows which `DeliveryCar` he/she is driving, and a `DeliveryCar` also knows which `Driver` is driving it. No biggie.
 
 <figure id="fig-wrongHasA">
-  <a id="fig-wrongHasA" name="fig-wrongHasA"></a>
   <p><img src="https://github.com/jzeitz/blueprints/raw/main/wrongHasA.svg" alt="One incorrect way to model an instance variable. The “has-a” arrow already indicates that every Pizza has-a Topping: the extraneous topping entry in the Pizza class’s second box is redundant and incorrect." width="800" /></p>
   <figcaption><strong>Figure 6.6: </strong>One incorrect way to model an instance variable. The “has-a” arrow
 <em>already</em> indicates that every <code>Pizza</code> has-a
@@ -156,8 +143,6 @@ An example is the left-hand side of Figure [6.5](#fig-bidirectional). Here, our
 <p>&nbsp;</p>
 
 Note, by the way, that the has-a arrow implies the existence of the inst var *all by itself*. The class diagram should *not* contain a duplicate copy of the inst var in its second compartment. That would be redundant, and is considered an error (see Figure [6.6](#fig-wrongHasA)).
-
-<a id="has-a-associations-in-code" name="has-a-associations-in-code"></a>
 
 [^28]: Or perhaps a **collection** of `B` objects rather than a single `B` object, as we’ll see later in the chapter.
 
@@ -214,7 +199,6 @@ Continuing on towards the “stronger” end of the association continuum, an **
 This is frequently misinterpreted, so let me expand on that. The “exclusivity” thing is a statement about *objects*, not classes. If `A` aggregates `B`, that does *not* mean that no other class can have an instance variable of type `B`. Rather, it means that if a particular `B` object is pointed to by an `A` object, no *other* `A` object also points to that `B`.
 
 <figure id="fig-aggregationAssoc">
-  <a id="fig-aggregationAssoc" name="fig-aggregationAssoc"></a>
   <p><img src="https://github.com/jzeitz/blueprints/raw/main/aggregationAssoc.svg" alt="Examples of aggregation associations." width="800" /></p>
   <figcaption><strong>Figure 6.7: </strong>Examples of aggregation associations.</figcaption>
 </figure>
@@ -225,8 +209,6 @@ Examples appear in Figure [6.7](#fig-aggregationAssoc). Note carefully: the dia
 In the first example, for a Banner-like college enrollment management system, each `Professor` will teach some number of `Section`s in a given semester. If Professor Jones is assigned to teach section 03 of BIOL 121, then no *other* professor is also assigned to that section. That’s what the white diamond communicates.
 
 In the second example, from a Facebook-like social networking site, users can arrange their `Photo`s into `Album`s. As indicated on this diagram, a given `Photo` is *not* intended to simultaneously belong to more than one `Album`. (If we wanted to relax that constraint, and permit photos to belong to multiple albums at once, we would get rid of our white diamond and use a plain-old “has-a” arrow instead.)
-
-<a id="aggregations-in-code" name="aggregations-in-code"></a>
 
 #### Aggregations in code
 
@@ -239,7 +221,6 @@ Aggregation is intended to imply some sort of collection or ownership relationsh
 The last association type we’ll cover, and the most tightly-binding between classes, is called **composition**. It’s a lot like aggregation (even the diamond syntax is the same, except it’s black) but with one difference. With composition, not only does an `A` object have exclusive ownership over its `B` object(s), but there’s a **lifespan dependency** as well: if the `A` ever disappears, its constituent `B`(s) should also cease to exist.
 
 <figure id="fig-compositionAssoc">
-  <a id="fig-compositionAssoc" name="fig-compositionAssoc"></a>
   <p><img src="https://github.com/jzeitz/blueprints/raw/main/compositionAssoc.svg" alt="Examples of composition associations." width="800" /></p>
   <figcaption><strong>Figure 6.8: </strong>Examples of composition associations.</figcaption>
 </figure>
@@ -248,8 +229,6 @@ The last association type we’ll cover, and the most tightly-binding between cl
 Consider the examples in Figure [6.8](#fig-compositionAssoc). In this social networking site, every `User` has a `Profile`. That `User` is the *only* one with that particular profile (hence this is at least aggregation) and what’s more, *the `Profile` has no meaningful existence without its `User`.* If the user ever deletes their account, it wouldn’t make sense to have a disembodied `Profile` object lying around, so it should automatically disappear as well. This lifespan connection is really the only difference between the white diamond and the black.
 
 On the right-hand side is an example from some kind of email reader application (like Outlook, gmail, or Thunderbird). A user can compose an `Email` with some text and a list of recipients, and then add `Attachment`s to it to send images, documents, code, *etc.* But what if the user decides to abandon the message before sending it? The `Email` object should go away, but its `Attachment`s should too. Hence this is another example of composition.
-
-<a id="compositions-in-code" name="compositions-in-code"></a>
 
 #### Compositions in code
 
@@ -261,8 +240,6 @@ Just as with aggregations, there’s no simple Java keyword that magically maps 
 
 As if all this weren’t enough, there are also a couple more syntactic things to learn about UML associations. An **annotation** is another mark on part of a diagram that gives more detail about how it is to be understood or implemented. We’ve already seen two examples of this: the stereotypes we included next to dependency lines are a type of annotation, as are the arrowheads to indicate navigability. We’ll learn two more in this section.
 
-<a id="multiplicity" name="multiplicity"></a>
-
 #### Multiplicity
 
 The **multiplicity** of an association indicates *how many* objects are involved in each concrete relationship. It’s important to realize that even though multiplicity is shown on a class diagram, it’s really a statement about *objects*.
@@ -270,23 +247,20 @@ The **multiplicity** of an association indicates *how many* objects are involved
 Let’s start with the left-most example in Figure [6.9](#fig-multiplicity). There we have two classes from a DMV software system, connected with a “has-a” association between `Driver` and `License`, navigable both ways. Note the numeral “**1**” annotation both sides of the arrow. This indicates that *every `Driver` “goes with” just one `License` object*, and *every `License` also goes with just one `Driver`.* This is called a **one-to-one association**, sensibly enough.
 
 <figure id="fig-multiplicity">
-  <a id="fig-multiplicity" name="fig-multiplicity"></a>
   <p><img src="https://github.com/jzeitz/blueprints/raw/main/multiplicity.svg" alt="Association annotations indicating multiplicity." width="800" /></p>
   <figcaption><strong>Figure 6.9: </strong>Association annotations indicating multiplicity.</figcaption>
 </figure>
 <p>&nbsp;</p>
 
-In the center example, on the other hand, we have a “$`\star`$” on the side of the arrow that connects to `Weapon`. In UML, the symbol “$`\star`$” means **zero or more**. So here’s how we interpret this **one-to-many association**: every `Adventurer` has zero or more weapons, while every `Weapon` is possessed by just one `Adventurer`. Note that since the direction is only navigable in one direction, this indicates that although an `Adventurer` is aware of which `Weapon`s she owns, the `Weapon` objects are *not* aware of which `Adventurer` owns them. This knowledge (or lack thereof) is perfectly okay, and does not invalidate the meaning of the **1** or the $`\star`$ in the slightest.
+In the center example, on the other hand, we have a “`*`” on the side of the arrow that connects to `Weapon`. In UML, the symbol “`*`” means **zero or more**. So here’s how we interpret this **one-to-many association**: every `Adventurer` has zero or more weapons, while every `Weapon` is possessed by just one `Adventurer`. Note that since the direction is only navigable in one direction, this indicates that although an `Adventurer` is aware of which `Weapon`s she owns, the `Weapon` objects are *not* aware of which `Adventurer` owns them. This knowledge (or lack thereof) is perfectly okay, and does not invalidate the meaning of the **1** or the `*` in the slightest.
 
 Finally, on the right side, we have a **many-to-many association** between `Tran­script` and `Course`. This says that every `Transcript` object is associated with potentially multiple `Course` objects, while each `Course` object appears on more than one `Transcript`. In terms of navigability, `Transcript`s maintain a record of which `Course`s they contain, but `Course` objects don’t know which `Transcript`s they appear on (if any).
 
-You’ll occasionally see more elaborate multiplicity notations on class diagrams. The notation “**0..$`\star`$**” means “zero or more”...which is of course exactly what plain old “$`\star`$” means. The only reason for a designer to write “**0..$`\star`$**” is for emphasis: she is stressing to the coding team that an object of the first type may well have *zero* objects of the second type at any given time; this is a real possibility. In contrast, if she writes “**1..$`\star`$**” that means “one or more,” which signals the coder “by the way, every object of the first type should *always* be assigned to at least one object of the second type; you should keep that in mind as you code.” Even more rarely, you’ll see multiplicities like “**5**” (“each object of type A is associated with exactly five objects of type B”), or “**3..8**” (“each object of type A is associated with anywhere from three to eight objects of type B”), *etc.* These are uncommon, especially since as we’ll see in the next section, there really isn’t any way to code those constraints explicitly in a language like Java.
-
-<a id="multiplicity-in-code" name="multiplicity-in-code"></a>
+You’ll occasionally see more elaborate multiplicity notations on class diagrams. The notation “**0..\***” means “zero or more”...which is of course exactly what plain old “`*`” means. The only reason for a designer to write “**0..\***” is for emphasis: she is stressing to the coding team that an object of the first type may well have *zero* objects of the second type at any given time; this is a real possibility. In contrast, if she writes “**1..\***” that means “one or more,” which signals the coder “by the way, every object of the first type should *always* be assigned to at least one object of the second type; you should keep that in mind as you code.” Even more rarely, you’ll see multiplicities like “**5**” (“each object of type A is associated with exactly five objects of type B”), or “**3..8**” (“each object of type A is associated with anywhere from three to eight objects of type B”), *etc.* These are uncommon, especially since as we’ll see in the next section, there really isn’t any way to code those constraints explicitly in a language like Java.
 
 #### Multiplicity in code
 
-So what does all this look like in code? Well, first remember that inst vars are only used in the direction(s) along which the association is navigable. For Figure [6.9](#fig-multiplicity), this means that only `Driver`, `License`, `Adventurer`, and `Transcript` will have inst vars related to these associations; `Weapon` and `Course` will not. Furthermore, if the multiplicity is a **1**, the inst var will be of the type the arrow is pointing to; if it’s a $`\star`$, it will be *some collection* of that type. Which sort of collection is used – an array, an `ArrayList`, a `Hashtable`[^29], a `Set`, *etc.* – is normally up to the programmer, and is decided based on the run-time performance features of that collection type.
+So what does all this look like in code? Well, first remember that inst vars are only used in the direction(s) along which the association is navigable. For Figure [6.9](#fig-multiplicity), this means that only `Driver`, `License`, `Adventurer`, and `Transcript` will have inst vars related to these associations; `Weapon` and `Course` will not. Furthermore, if the multiplicity is a **1**, the inst var will be of the type the arrow is pointing to; if it’s a `*`, it will be *some collection* of that type. Which sort of collection is used – an array, an `ArrayList`, a `Hashtable`[^29], a `Set`, *etc.* – is normally up to the programmer, and is decided based on the run-time performance features of that collection type.
 
 So here’s some code we might reasonably expect to see from our three examples:
 
@@ -306,16 +280,13 @@ class License {
 
 Here the programmer of the `Adventurer` class has chosen to use an `ArrayList` to hold each adventurer’s weapons, while the `Transcript` author decided on a simple array. In terms of being faithful to the design, neither choice is right or wrong.
 
-<a id="roles" name="roles"></a>
-
-[^29]: See section [8.5](#sec-hashtable) (p. ) if you’re unfamiliar with the `Hashtable` data type.
+[^29]: See section [8.5](08_java_odds_n_ends.md#sec-hashtable) if you’re unfamiliar with the `Hashtable` data type.
 
 #### Roles
 
 Our last type of association annotation has to do with **roles**. Sometimes, a design will be specific not only about the *existence* of the association between two classes, and about which-knows-about-which, and about how-many-are-involved, but also the intended *meaning* of the relationship. In other words, it may specify what role each of the object types is expected to play with respect to the other. This may sound a bit abstract, but some examples will make it clearer.
 
 <figure id="fig-roles">
-  <a id="fig-roles" name="fig-roles"></a>
   <p><img src="https://github.com/jzeitz/blueprints/raw/main/roles.svg" alt="Association annotations indicating roles." width="800" /></p>
   <figcaption><strong>Figure 6.10: </strong>Association annotations indicating roles.</figcaption>
 </figure>
@@ -330,8 +301,6 @@ Moving to the right side of the diagram, we have an interesting situation involv
 And what do those relations mean, you ask? The role name tells us: one of the users “follows” the other in the X sense. In this diagram, we have role names on both sides of the arrow, although that’s probably not strictly necessary. What is interesting here is the navigability of the association: according to the design, a `TwitterUser` object is aware of what other `TwitterUser`s follow him/her, but not which `TwitterUser`s he/she follows. If the design team decided they needed to track that separately, they’d need another arrowhead on the top side of the line.
 
 Finally, the bottom example illustrates two *different* associations between the same two classes. This can happen as well. In this case, there are two distinct roles that `Professor`s play with respect to `Student`s: as their instructors (each student has several) and as their advisor (each student has one). The role names are imperative here, since otherwise the programming team would be lost as to why there are two relationships and what each one is supposed to mean.
-
-<a id="roles-in-code" name="roles-in-code"></a>
 
 [^30]: Twitter is the former name of the social networking site that Elon Musk renamed “X.”
 
@@ -353,7 +322,7 @@ since those names were handed to us on a silver platter in the design diagram.
 
 ## 6.3 Visibility
 
-The other parts of UML class diagrams that we’ll annotate with extra information will indicate the level of **visibility** that the designer intends the various inst vars, methods, and even classes to possess. Visibility has to do with promoting **encapsulation**, the most important of all OO principles as we learned in Chapter [2](#ch-encapsulation).
+The other parts of UML class diagrams that we’ll annotate with extra information will indicate the level of **visibility** that the designer intends the various inst vars, methods, and even classes to possess. Visibility has to do with promoting **encapsulation**, the most important of all OO principles as we learned in Chapter [2](02_the_software_crisis_and_encapsulation.md).
 
 This is one area where our UML diagrams, ostensibly programming-language-neutral, will betray a very Java-ish flavor. That’s because in Java, there are four specific visibility levels for methods and inst vars (two for classes), each with a precise meaning, and we’ll have UML syntax to indicate each. The complete list can be found in the tables in Figures [6.11](#fig-visibilityLevels) and [6.12](#fig-visibilityLevelsClasses). In both tables, the visibility levels are listed in order from most restrictive to least restrictive.
 
@@ -363,19 +332,11 @@ This is one area where our UML diagrams, ostensibly programming-language-neutral
 
 Now’s as good a time as any to mention the notion of Java “packages.” This was a language innovation intended to provide an organizational mechanism: related classes can be grouped together into a construct called a **package**. This really isn’t much more than being able to store `.java` files in different directories to keep them organized, except for one thing: the language itself is aware of which Java classes are members of which packages, and can enforce visibility based on that notion, as we’ll see below. For now, here’s the basics about packages:
 
-<div class="compactenum">
-
-Package names can be a single word (like “`combat`”) or a dot-separated sequence of words (like “”).
-
-The dot-separated-sequence variety is kinda sorta meant to convey a hierarchy, from general to specific. In the previous example – from the *Halo* videogame created by Gearbox Software – “`combat`” is a subset of “`simulator`,” which is part of the “`halo`” program designed at “`gearbox.com`”. (Since “`com`” is more general than “`gearbox`” – just like “`edu`” is more general than “`umw`” – many package names begin with a domain name written in reverse order like this.)
-
-However, even though it looks like a hierarchy, *Java has no notion of subpackages.* In other words, although the “” package looks like it would be a “subpackage” of “,” in actual fact it is not. It’s just a naming convention, and there’s no way (for example) to “import everything from on down.”
-
-Every class is in one (and only one) package. This must be specified in *both* of two ways: (1) the first (non-comment) line of the file must be a **package declaration** like “`package` ”, and (2) the `.java` file itself must be physically in a directory called “.”[^31]
-
-If a class has no `package` statement, then it is considered to be in “the default package,” which just means “the package with no name.”
-
-</div>
+1. Package names can be a single word (like “`combat`”) or a dot-separated sequence of words (like “`com.gearbox.halo.simulator.combat`”).
+2. The dot-separated-sequence variety is kinda sorta meant to convey a hierarchy, from general to specific. In the previous example – from the *Halo* videogame created by Gearbox Software – “`combat`” is a subset of “`simulator`,” which is part of the “`halo`” program designed at “`gearbox.com`”. (Since “`com`” is more general than “`gearbox`” – just like “`edu`” is more general than “`umw`” – many package names begin with a domain name written in reverse order like this.)
+3. However, even though it looks like a hierarchy, *Java has no notion of subpackages.* In other words, although the “`com.gearbox.halo.simulator`” package looks like it would be a “subpackage” of “`com.gearbox.halo`,” in actual fact it is not. It’s just a naming convention, and there’s no way (for example) to “import everything from `com.gearbox.halo` on down.”
+4. Every class is in one (and only one) package. This must be specified in *both* of two ways: (1) the first (non-comment) line of the file must be a **package declaration** like “`package com.gearbox.halo.simulator.combat`”, and (2) the `.java` file itself must be physically in a directory called “`com/gearbox/halo/simulator/combat`.”[^31]
+5. If a class has no `package` statement, then it is considered to be in “the default package,” which just means “the package with no name.”
 
 <a id="visibility-levels" name="visibility-levels"></a>
 
@@ -385,7 +346,7 @@ If a class has no `package` statement, then it is considered to be in “the def
 
 Okay, back to visibility. Let’s look at the syntax and the operational implications of the different visibility levels in Figures [6.11](#fig-visibilityLevels) (for methods and inst vars) and [6.12](#fig-visibilityLevelsClasses) (for classes themselves).
 
-<figure id="fig:visibilityLevels">
+<figure id="fig-visibilityLevels">
 <table>
 <tbody>
 <tr>
@@ -414,16 +375,16 @@ Okay, back to visibility. Let’s look at the syntax and the operational implica
 </tr>
 </tbody>
 </table>
-<figcaption>The four Java visibility levels for <em>methods and inst vars</em>.</figcaption>
+<figcaption><strong>Figure 6.11: </strong>The four Java visibility levels for <em>methods and inst vars</em>.</figcaption>
 </figure>
 <section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
 <hr />
 <ol>
-<li id="fn1"><p>A “subclass” has to do with the topic of <strong>inheritance</strong> in OO, which we will cover in gory detail in Chapters <a href="#ch-inheritance">11</a> and <a href="#ch-inheritance2">12</a>. For now, I just want to make the table complete.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn1"><p>A “subclass” has to do with the topic of <strong>inheritance</strong> in OO, which we will cover in gory detail in Chapters <a href="11_inheritance_1_of_2.html">11</a> and <a href="12_inheritance_2_of_2.html">12</a>. For now, I just want to make the table complete.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 </ol>
 </section>
 
-<figure id="fig:visibilityLevelsClasses">
+<figure id="fig-visibilityLevelsClasses">
 <table>
 <tbody>
 <tr>
@@ -440,7 +401,7 @@ Okay, back to visibility. Let’s look at the syntax and the operational implica
 </tr>
 </tbody>
 </table>
-<figcaption>The two Java visibility levels for <em>classes</em>.</figcaption>
+<figcaption><strong>Figure 6.12: </strong>The two Java visibility levels for <em>classes</em>.</figcaption>
 </figure>
 
 Now it’s important to understand that unlike multiplicity, visibility modifiers make a statement about *classes*, not *objects*. Also, crucially, visibility is about the very *existence* of the method, inst var, or class, not its *value.* This is very commonly misconstrued, so let me clarify with an example.
@@ -448,7 +409,6 @@ Now it’s important to understand that unlike multiplicity, visibility modifier
 Suppose a class diagram included the class in Figure [6.13](#fig-visAboutClasses). Here, for the first time, we see visibility modifiers in action. In particular, the `numHits` and `numAtBats` inst vars are both marked as private, while the `isBetterThan()` method is public.
 
 <figure id="fig-visAboutClasses">
-  <a id="fig-visAboutClasses" name="fig-visAboutClasses"></a>
   <p><img src="https://github.com/jzeitz/blueprints/raw/main/visAboutClasses.svg" alt="A class whose components bear visibility annotations." width="640" /></p>
   <figcaption><strong>Figure 6.13: </strong>A class whose components bear visibility annotations.</figcaption>
 </figure>
@@ -527,8 +487,6 @@ class Team {
 }
 ```
 
-<div class="samepage">
-
 When we try to compile it, the `println()` statement inside the `for` loop barfs with:
 
     Team.java:25: error: numHits has private access in Ballplayer
@@ -539,8 +497,6 @@ When we try to compile it, the `println()` statement inside the `for` loop barfs
                    ^
 
 as we would expect. It’s because the offending code is a `Team` method, not a `Ballplayer` method, and therefore cannot refer to any of `Ballplayer`’s private components (inst vars or methods).
-
-</div>
 
 The same mechanic is at play with methods as it is with inst vars: no code in a class can *call* a method unless it has visibility to that method, as specified in the rightmost column of Figure [6.11](#fig-visibilityLevels).
 
@@ -562,7 +518,7 @@ Lastly, a word about package-level visibility. There may be design decisions you
 
 <a id="class-visibility" name="class-visibility"></a>
 
-[^33]: Or possibly `protected`, if you intend to inherit from the class. See Chapter [12](#ch-inheritance2).
+[^33]: Or possibly `protected`, if you intend to inherit from the class. See Chapter [12](12_inheritance_2_of_2.md).
 
 ### 6.3.4 Class visibility
 
@@ -577,7 +533,6 @@ Non-public classes thus play the same sort of role as private helper methods do:
 All right, let’s close this chapter with a small but still full-blown class diagram that illustrates most of the above features. See if you can interpret all of Figure [6.14](#fig-fullClassDiag) correctly.
 
 <figure id="fig-fullClassDiag">
-  <a id="fig-fullClassDiag" name="fig-fullClassDiag"></a>
   <p><img src="https://github.com/jzeitz/blueprints/raw/main/fullClassDiag.svg" alt="A full-blown class diagram. (The color is not part of UML; I only colored certain elements so I could refer to them in the text.)" width="840" /></p>
   <figcaption><strong>Figure 6.14: </strong>A full-blown class diagram. (The color is not part of UML; I only
 colored certain elements so I could refer to them in the text.)</figcaption>
@@ -586,19 +541,19 @@ colored certain elements so I could refer to them in the text.)</figcaption>
 
 Here’s an incomplete list of things we know from the diagram. Each item’s color corresponds to an item in Figure [6.14](#fig-fullClassDiag):
 
-1.  <span style="color: darkgreen">The `Ballplayer` class is public, and thus can be used by any class in any other package. The `Simulator` class isn’t, though, and can only be referenced by classes in the same package.</span>
+1.  <span class="swatch" style="background: #009900" aria-hidden="true"></span>**Green:** The `Ballplayer` class is public, and thus can be used by any class in any other package. The `Simulator` class isn’t, though, and can only be referenced by classes in the same package.
 
-2.  <span style="color: BurntOrange">Although anyone can use a `Team` object, only classes in this package can instantiate one. (And to do so, you must specify a city and a mascot.)</span>
+2.  <span class="swatch" style="background: #ff6600" aria-hidden="true"></span>**Orange:** Although anyone can use a `Team` object, only classes in this package can instantiate one. (And to do so, you must specify a city and a mascot.)
 
-3.  <span style="color: Turquoise">Any method that gets its hands on a `Ballplayer` can find out his/her age. But only methods of the `Ballplayer` class itself can change his/her age.</span>
+3.  <span class="swatch" style="background: #00ccff" aria-hidden="true"></span>**Light blue:** Any method that gets its hands on a `Ballplayer` can find out his/her age. But only methods of the `Ballplayer` class itself can change his/her age.
 
-4.  <span style="color: Red">Every `Team` object will have a private instance variable[^34] called `roster` which holds a collection (perhaps an `ArrayList`) of `Ballplayer` objects. Each of those `Ballplayer`s belongs to only a single `Team` object, but is not aware of which `Team` object that is (*i.e.*, `Ballplayer` objects don’t have an inst var of type `Team`)</span>.
+4.  <span class="swatch" style="background: #ff0000" aria-hidden="true"></span>**Red:** Every `Team` object will have a private instance variable[^34] called `roster` which holds a collection (perhaps an `ArrayList`) of `Ballplayer` objects. Each of those `Ballplayer`s belongs to only a single `Team` object, but is not aware of which `Team` object that is (*i.e.*, `Ballplayer` objects don’t have an inst var of type `Team`).
 
-5.  <span style="color: darkblue">There is a single integer variable `numTeams` which is shared among all objects of type `Team`. It is not visible to any other class.</span>
+5.  <span class="swatch" style="background: #0000ff" aria-hidden="true"></span>**Blue:** There is a single integer variable `numTeams` which is shared among all objects of type `Team`. It is not visible to any other class.
 
-6.  <span style="color: Purple">Somewhere in the static `main()` method of the `Simulator` class we would expect to find code like this: “`new Ballplayer(` `someName, someAge)`”.</span>
+6.  <span class="swatch" style="background: #9900ff" aria-hidden="true"></span>**Purple:** Somewhere in the static `main()` method of the `Simulator` class we would expect to find code like this: “`new Ballplayer(` `someName, someAge)`”.
 
-7.  <span style="color: Brown">A `Simulator` holds on to some number of `Team` objects, probably in an instance variable, and each of those `Team`s belong only to it.</span>
+7.  <span class="swatch" style="background: #661900" aria-hidden="true"></span>**Brown:** A `Simulator` holds on to some number of `Team` objects, probably in an instance variable, and each of those `Team`s belong only to it.
 
 Did you pick all those things out? If so, you can read a blueprint, and I foresee many beautiful buildings in your future!
 

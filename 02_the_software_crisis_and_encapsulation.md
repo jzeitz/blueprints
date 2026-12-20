@@ -29,16 +29,15 @@ So building complex stuff quickly, and turning on a dime when necessary, ought t
 I’ve never seen any hard data quantifying the budget overruns and delays that software projects faced in the 1970’s, but it’s possible to sketch it conceptually. Take a look at Figure [2.1](#fig-complexityCurve). This is my attempt to show the main dynamic at work.
 
 <figure id="fig-complexityCurve">
-  <a id="fig-complexityCurve" name="fig-complexityCurve"></a>
   <p><img src="https://github.com/jzeitz/blueprints/raw/main/complexityCurve.png" alt="The software crisis quantified: how long it took to complete a program of various sizes. (Conceptual.)" width="720" /></p>
   <figcaption><strong>Figure 2.1: </strong>The software crisis quantified: how long it took to complete a program
 of various sizes. (Conceptual.)</figcaption>
 </figure>
 <p>&nbsp;</p>
 
-On the $`x`$-axis is some measure of the *complexity* of a proposed computer program. Now complexity is devilishly difficult to quantify – League of Legends is more complex than Angry Birds, but by how much? Twice as complex? Ten times? A hundred times? I’ll have a better answer to that in a few paragraphs, but for now, as a proxy we’ll just use the *size* of the program, measured in **lines of code**[^9] (“LOC” or “KLOC.”[^10])
+On the *x*-axis is some measure of the *complexity* of a proposed computer program. Now complexity is devilishly difficult to quantify – League of Legends is more complex than Angry Birds, but by how much? Twice as complex? Ten times? A hundred times? I’ll have a better answer to that in a few paragraphs, but for now, as a proxy we’ll just use the *size* of the program, measured in **lines of code**[^9] (“LOC” or “KLOC.”[^10])
 
-On the $`y`$-axis is the corresponding amount of time it would take a programming team of a certain size to design, build (code), debug, and test the program.[^11] As with the $`x`$-axis, we’re making all kinds of simplifying assumptions here: we’re not worrying about exactly how many developers there are, how much experience they each have, what language they’re writing in, *etc.* That’s okay. The point of this exercise is simply to recognize the nature of the curve, showing how these two fuzzy variables were related in the ’70’s.
+On the *y*-axis is the corresponding amount of time it would take a programming team of a certain size to design, build (code), debug, and test the program.[^11] As with the *x*-axis, we’re making all kinds of simplifying assumptions here: we’re not worrying about exactly how many developers there are, how much experience they each have, what language they’re writing in, *etc.* That’s okay. The point of this exercise is simply to recognize the nature of the curve, showing how these two fuzzy variables were related in the ’70’s.
 
 And a daunting curve it is, too. And very counterintuitive to project managers. One would assume that if a 4,000-line program took the development team a couple of months to release, an 8,000-line program would take about twice that long. After all, it’s twice as many lines, right?
 
@@ -85,7 +84,6 @@ This may seem like a good change, since it prevents code like that in chunk B fr
 Now why do I bring all this up? Because it turns out that the *length* of a program was not the cause of the software crisis. Instead, it was *the number of dependencies* programs had. That turns out to be a different, and more salient, measure of a program’s complexity.
 
 <figure id="fig-dependencies">
-  <a id="fig-dependencies" name="fig-dependencies"></a>
   <p><img src="https://github.com/jzeitz/blueprints/raw/main/fig-dependencies-combined.png" alt="Two programs, each with 35 code chunks. On the left, there are 230 dependencies. On the right, there are only 83. The right program is properly encapsulated and modular, whereas the left one is neither." /></p>
   <figcaption><strong>Figure 2.2: </strong>Two programs, each with 35 code chunks. On the left, there are 230
 dependencies. On the right, there are only 83. The right program is
@@ -105,7 +103,6 @@ Now look back at the left-hand graph. Choose one of the circles at random, and i
 The situation is obviously much easier with the right-hand program. Again, choose a circle at random, and then ask yourself how onerous it is to change it. If you choose one of the many circles that are “hiding” behind their gatekeeper, the possible damage is minuscule: only three or four other circles might be affected. If you have to change a gatekeeper, the news is worse, but still far better than it was with the left-hand program. Just count how many dependencies there are for even the most densely connected circle of the modular program – there ain’t many.
 
 <figure id="fig-dependencyGrowth">
-  <a id="fig-dependencyGrowth" name="fig-dependencyGrowth"></a>
   <table><tbody>
     <tr>
       <td><img src="https://github.com/jzeitz/blueprints/raw/main/dependencies3.png" alt="" width="248" /></td>
@@ -123,7 +120,7 @@ sizes.</figcaption>
 </figure>
 <p>&nbsp;</p>
 
-Figure [2.3](#fig-dependencyGrowth) quantifies this further, and in fact finally gives us the insight we need to understand the cause of the curve in Figure [2.1](#fig-complexityCurve) (on p. ). If you’ve taken a Discrete Math class, you may remember that the number of possible edges in a graph goes up as the *square* of the number of vertices. (Specifically, a graph with $`n`$ vertices can have up to $`\frac{n(n-1)}{2}`$, or about $`\frac{n^2}{2}`$, edges.) So doubling the number of code chunks approximately *quadruples* the number of possible dependencies in the program. That explains why Figure [2.1](#fig-complexityCurve) was **superlinear** (*i.e.*, increased faster than a straight line would have), and why everyone in the ’70’s was underestimating how much time it would take to write and maintain large programs.
+Figure [2.3](#fig-dependencyGrowth) quantifies this further, and in fact finally gives us the insight we need to understand the cause of the curve in Figure [2.1](#fig-complexityCurve). If you’ve taken a Discrete Math class, you may remember that the number of possible edges in a graph goes up as the *square* of the number of vertices. (Specifically, a graph with *n* vertices can have up to *n*(*n*−1)/2, or about *n*²/2, edges.) So doubling the number of code chunks approximately *quadruples* the number of possible dependencies in the program. That explains why Figure [2.1](#fig-complexityCurve) was **superlinear** (*i.e.*, increased faster than a straight line would have), and why everyone in the ’70’s was underestimating how much time it would take to write and maintain large programs.
 
 <a id="encapsulation" name="encapsulation"></a>
 
@@ -133,11 +130,11 @@ Figure [2.3](#fig-dependencyGrowth) quantifies this further, and in fact finall
 
 This, then, was the root cause of the software crisis. Larger programs, which had more parts, inevitably produced too many interlocking dependencies between their parts. Those dependencies were a killer: changing or adding any one part threatened to break a dozen other parts. So a program with twice as many features didn’t take twice as long to construct; it took way more than twice as long. And a program with ten times as many features looked plumb out of reach.
 
-And now finally, the punchline. The way the human race conquered the dependency problem, and overcame the software crisis for good, was by means of the single most important aspect of object-oriented programming: <u>**encapsulation**</u>. This feature gets far, far less press than it should. It made possible all the complex software applications that the world now relies on every day. It’s one of the most important principles – perhaps *the* most important – in all of computer science.
+And now finally, the punchline. The way the human race conquered the dependency problem, and overcame the software crisis for good, was by means of the single most important aspect of object-oriented programming: <u><strong>encapsulation</strong></u>. This feature gets far, far less press than it should. It made possible all the complex software applications that the world now relies on every day. It’s one of the most important principles – perhaps *the* most important – in all of computer science.
 
 So what is encapsulation? In a word, it’s an organizational principle that permits many more green circles to be added to a program without also having to add a zillion more pesky lines. It’s a way to keep a program’s dependencies under control, so that as it grows larger, it doesn’t also grow more brittle and bug-prone.
 
-Glance back at Figure [2.2](#fig-dependencies) on p. . Simply put, the right-hand program is employing encapsulation, and the left-hand program is not. On the right, each of the little clusters of tightly-knit green circles is “encapsulated” from the other clusters. That isolates them safely behind a gatekeeper such that changing them will *not* trigger a chain reaction and require other changes.
+Glance back at Figure [2.2](#fig-dependencies). Simply put, the right-hand program is employing encapsulation, and the left-hand program is not. On the right, each of the little clusters of tightly-knit green circles is “encapsulated” from the other clusters. That isolates them safely behind a gatekeeper such that changing them will *not* trigger a chain reaction and require other changes.
 
 In all the code we write, we want to strive for this. We want to make our units of code highly **cohesive** yet loosely **coupled**. We want a lot of small components (not a few large ones), and we want each component’s internal workings to be invisible to the outside world. It’s the only way to avoid the hell of spaghetti code.
 
@@ -152,7 +149,6 @@ We’ll be talking lots and lots about classes throughout this book. Every singl
 Another way of viewing this is Figure [2.4](#fig-mostImportant). The concentric yellow circles represent a **class**, with its two components. To evoke a biology metaphor, you can think of the public interface as the membrane of a cell: nothing goes in or out of the cell body except through the membrane.
 
 <figure id="fig-mostImportant">
-  <a id="fig-mostImportant" name="fig-mostImportant"></a>
   <p><img src="https://github.com/jzeitz/blueprints/raw/main/mostImportant.svg" alt="Encapsulation, visualized abstractly." width="640" /></p>
   <figcaption><strong>Figure 2.4: </strong>Encapsulation, visualized abstractly.</figcaption>
 </figure>
@@ -182,11 +178,6 @@ The object-oriented revolution came about simply by taking what was formerly spa
 
     Nowadays, code reuse is absolutely the standard. If you’re writing a program these days, you should only write about 20% of the code yourself; the rest should come from standard libraries or other public sources. You can just grab stuff and use it and be confident it’ll work. Why is this easy? Because that “stuff” is encapsulated. It’s modular, with no external dependencies. It’s all assembled coherently together in nice & neat packages (called classes) that are plug-and-playable. Writing a program is more like building with Legos<sup>®</sup> than it ever has been.
 
-<a id="postlude" name="postlude"></a>
-
 ## Postlude
 
 This chapter was very abstract and qualitative. The rest of the book won’t be that way. But I felt it was important to lay some groundwork so that you would appreciate what problem object-oriented programming was intended to solve, and how through the miracle of encapsulation it did so. Thanks for making it through.
-
-<a id="ch-classesObjects" name="ch-classesObjects"></a>
-

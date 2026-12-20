@@ -70,3 +70,64 @@
 
 /* The theme's grey blockquote text is too faint over inline code backgrounds. */
 .markdown-body blockquote { color: #424a53; }
+
+/* ---- Book content blocks (converted from the LaTeX originals) ---- */
+
+/* Shaded callout box (LaTeX "shaded"). */
+.callout {
+  background: #eef0ff;
+  border-left: 4px solid #6e77d9;
+  padding: 0.75rem 1rem;
+  margin-bottom: 1rem;
+}
+.callout > :last-child { margin-bottom: 0; }
+
+/* Framed box (LaTeX \fbox), e.g. requirements text and use case descriptions. */
+.boxed, .uc-box {
+  border: 1px solid #8c959f;
+  padding: 0.75rem 1rem;
+  margin-bottom: 1rem;
+}
+.boxed > :last-child, .uc-box > :last-child { margin-bottom: 0; }
+.requirements { font-size: 1.05em; }
+
+/* Highlighted noun phrases (LaTeX \bluebox). */
+mark.noun {
+  background: #d4d8ff;
+  color: inherit;
+  padding: 0 0.15em;
+  border-radius: 2px;
+}
+
+/* Multi-column word lists (LaTeX multicols). */
+.word-list { list-style: none; padding-left: 0; }
+.word-list li { margin: 0; break-inside: avoid; }
+.columns-2 { columns: 2; }
+.columns-3 { columns: 3; }
+@media (max-width: 30rem) { .columns-2, .columns-3 { columns: 1; } }
+
+/* Use case template and descriptions. */
+.uc-box ol { margin-bottom: 0.5rem; }
+.uc-template li { min-height: 1.5em; }
+.uc-question { color: #a40000; }
+
+/* Burnside's dispatch in chapter 18 (handwritten in the original). */
+blockquote.dispatch {
+  font-family: "Segoe Script", "Bradley Hand", "Comic Neue", cursive;
+  font-size: 1.15em;
+  color: #24292f;
+  border: 1px solid #8c959f;
+  border-left-width: 4px;
+  padding: 0.75rem 1rem;
+}
+
+/* Color key matching items in a figure (e.g. Figure 6.14). */
+.swatch {
+  display: inline-block;
+  width: 0.9em;
+  height: 0.9em;
+  margin-right: 0.35em;
+  vertical-align: -0.1em;
+  border: 1px solid #57606a;
+  border-radius: 2px;
+}

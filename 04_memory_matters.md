@@ -10,7 +10,7 @@ The other way is to think about what happens to the computer’s **memory** as t
 
 ## 4.1 Memory diagrams
 
-The focal point of this chapter will be the **memory diagram**, which incorporates the UML object representations we discussed in section [3.2](#sec-UMLclasses). A memory diagram depicts the contents of the computer’s memory at a *snapshot in time.* At any given moment, as a program is running, you could say “Freeze!” and look at the memory diagram. You’d see the exact state of the system at that moment.
+The focal point of this chapter will be the **memory diagram**, which incorporates the UML object representations we discussed in section [3.2](03_classes_and_objects.md#sec-UMLclasses). A memory diagram depicts the contents of the computer’s memory at a *snapshot in time.* At any given moment, as a program is running, you could say “Freeze!” and look at the memory diagram. You’d see the exact state of the system at that moment.
 
 <a id="the-stack-and-the-heap" name="the-stack-and-the-heap"></a>
 
@@ -37,7 +37,6 @@ void illustration() {
 This teensy function, when it runs, produces memory contents as depicted in Figure [4.1](#fig-stackHeap1). Let’s go through it carefully.
 
 <figure id="fig-stackHeap1">
-  <a id="fig-stackHeap1" name="fig-stackHeap1"></a>
   <p><img src="https://github.com/jzeitz/blueprints/raw/main/stackHeap1.svg" alt="The stack and the heap." width="800" /></p>
   <figcaption><strong>Figure 4.1: </strong>The stack and the heap.</figcaption>
 </figure>
@@ -53,15 +52,15 @@ If you’re like 99% of novice programmers (including myself, long ago), you wou
 
 Again, you may think I’m being pedantic. Let me demonstrate why I’m not. Suppose we expanded our previous code with four more lines, as depicted in Figure [4.2](#fig-additionalCode). Study it carefully.
 
-<figure id="fig:additionalCode">
-<pre data-fontsize="\small" data-samepage="true" data-frame="single"><code>void illustration() {
+<figure id="fig-additionalCode">
+<pre tabindex="0"><code>void illustration() {
     ...
     Car other = new Car(&quot;Ferrari&quot;,&quot;F355&quot;);
     Car t = minivan;
     minivan = other;
     other = t;
 }</code></pre>
-<figcaption>(Continuing the previous example.)</figcaption>
+<figcaption><strong>Figure 4.2: </strong>(Continuing the previous example.)</figcaption>
 </figure>
 
 Let’s deal with the first two of these lines. The first one creates a new reference variable called `other` on the stack, and points it to a brand new `Car` object (unrelated to our Toyota Sienna) in the heap. Notice that unlike with the stack, I didn’t carefully put the new `Car` exactly on top of the first one. Instead, I just threw it in there helter skelter. This is how the heap works, and in fact why it’s called a “heap”: it’s a disorganized mess of stuff that comes and goes in response to the program’s unpredictable needs. The stack is as tidy as the Library of Congress; the heap is a teenage boy’s room. Seems weird, but it turns out things have to be that way.
@@ -71,7 +70,6 @@ The second line creates a new stack variable called `t` but emphatically does *n
 The result of executing these two lines is shown in Figure [4.3](#fig-stackHeap2). Stare very carefully at that figure and mull over each box and line. We have four named variables, three of which are of type `Car`, and yet there are only *two* `Car` objects because we only executed two `new`’s. And two of our named variables – `t` and `minivan` – are pointing to *the same object*. This turns out to be okay. We’ll have multiple references to the same object all the time, and it’s entirely healthy. What’s critical not to miss is that `t` and `minivan` are not referring to identical copies of the `Car`, but literally *the same `Car`*. If we were to change the state of `t`’s `Car` by, say, increasing its odometer instance variable, `minivan` would instantly experience the same change. And that’s because they *are* the same.
 
 <figure id="fig-stackHeap2">
-  <a id="fig-stackHeap2" name="fig-stackHeap2"></a>
   <p><img src="https://github.com/jzeitz/blueprints/raw/main/stackHeap2.svg" alt="After executing the first two lines of code Figure 4.2." width="800" /></p>
   <figcaption><strong>Figure 4.3: </strong>After executing the first two lines of code Figure <a
 href="#fig-additionalCode">4.2</a>.</figcaption>
@@ -91,7 +89,6 @@ The result of those two operations is to change what the `other` and `minivan` v
 Names are ephemeral, momentary: they’re only used temporarily so we can get at the stuff in the heap, which is ultimately what matters.
 
 <figure id="fig-stackHeap3">
-  <a id="fig-stackHeap3" name="fig-stackHeap3"></a>
   <p><img src="https://github.com/jzeitz/blueprints/raw/main/stackHeap3.svg" alt="Finally, after executing the rest of code Figure 4.2." width="800" /></p>
   <figcaption><strong>Figure 4.4: </strong>Finally, after executing the rest of code Figure <a
 href="#fig-additionalCode">4.2</a>.</figcaption>
@@ -118,8 +115,8 @@ One thing our previous example didn’t include was calling a function or method
 
 First, take a look at our code listing (Figure [4.5](#fig-functionCode)). We’ll switch from an automotive domain to part of a baseball simulator.
 
-<figure id="fig:functionCode">
-<pre data-fontsize="\footnotesize" data-samepage="true" data-frame="single"><code>class Simulator {
+<figure id="fig-functionCode">
+<pre tabindex="0"><code>class Simulator {
     public static void main(String args[]) {
         int year = 2024;
         String greeting = &quot;Play ball!&quot;;
@@ -150,7 +147,7 @@ First, take a look at our code listing (Figure [4.5](#fig-functionCode)). We’
         return team;
     }
 }</code></pre>
-<figcaption>Some code that calls a function.</figcaption>
+<figcaption><strong>Figure 4.5: </strong>Some code that calls a function.</figcaption>
 </figure>
 
 Let’s see how the memory diagram emerges line-by-line in response to the code executing.
@@ -158,16 +155,13 @@ Let’s see how the memory diagram emerges line-by-line in response to the code 
 First, let’s execute the first three lines of `main()` and “Freeze!” the picture. The result of these lines is shown in Figure [4.6](#fig-bpStackHeap1). There are three new things here worth mentioning. First, notice that our `greeting` variable, although it is a `String`-with-a-capital-S and therefore an object, is shown on the *stack*, just like the `int year` is. The reason for this is that Strings are a kind of in-between case (between primitive types and objects) – they’re neither fish nor fowl. Technically they’re objects, but Java actually treats them somewhat specially, and even has an inline syntax to create what are actually instances, so it ends up making more sense to treat them as primitive types on the stack. That’s what we’ll always do with `String`s.
 
 <figure id="fig-bpStackHeap1">
-  <a id="fig-bpStackHeap1" name="fig-bpStackHeap1"></a>
   <p><img src="https://github.com/jzeitz/blueprints/raw/main/bpStackHeap1.svg" alt="Memory contents after executing the first three lines of main()." /></p>
   <figcaption><strong>Figure 4.6: </strong>Memory contents after executing the first three lines of
 <code>main()</code>.</figcaption>
 </figure>
 <p>&nbsp;</p>
 
-<a id="null-references-and-npes" name="null-references-and-npes"></a>
-
-#### Null references and NPEs
+### Null references and NPEs
 
 The next new thing is that bizarre symbol next to `oldGeezer`. *Whazzat?* If you look at the code listing, you’ll see that we declare a variable of type `Ballplayer` named `oldGeezer`, but we never set it equal to a `new` instance, nor to anything else for that matter. This means that `oldGeezer`, which as you’ll recall is a “reference variable” (capable of referring to a `Ballplayer`) currently refers to *nothing*. In Java, this is called a **null reference** (or **null pointer**) and is indicated with the keyword `null`. In fact, this line of code has exactly the same effect as the one above:
 
@@ -193,8 +187,6 @@ This is quite reasonable behavior, if you think about it. What can Java do if yo
 
 Remember: an NPE means *you tried to call a method on an object, but the variable name you called it on wasn’t actually an object; it was* `null`. The way to diagnose an NPE is to look at the line number it gives you, and find the dot (“`.`”) (or dots) on that line. The variable or expression to the *left* of one of those dots is an uninitialized, null reference. Guaranteed.
 
-<a id="stack-frames" name="stack-frames"></a>
-
 #### Stack frames
 
 The last new thing in Figure [4.6](#fig-bpStackHeap1) is easy to miss: it’s the word `main()` off on the left-hand side of the diagram. What this means is that *all the variables to the right of it “belong” to the `main()` function.* This group of variables, which goes with a particular call to a function[^22], is called a **stack frame**. The way a program works is this: every time a function is called, a new stack frame is “pushed” on top of the stack (above a horizontal line that we’ll draw.) While we’re in the function, *Java can only see the variables in that current stack frame.* The ones in `main()`’s stack frame, or any other stack frame for currently-in-progress functions, are safely nestled away to be resumed later, but they are not immediately available to the program.
@@ -216,18 +208,15 @@ In the third line, we create our first heap object of the entire program. It is 
 Freeze! The program’s memory now looks like Figure [4.7](#fig-bpStackHeap2). Run your eyeballs over it and make sure you understand every box and line.
 
 <figure id="fig-bpStackHeap2">
-  <a id="fig-bpStackHeap2" name="fig-bpStackHeap2"></a>
   <p><img src="https://github.com/jzeitz/blueprints/raw/main/bpStackHeap2.svg" alt="Memory contents after calling the function and executing the first three lines of buildDaTeam()." /></p>
   <figcaption><strong>Figure 4.7: </strong>Memory contents after calling the function and executing the first three
 lines of <code>buildDaTeam()</code>.</figcaption>
 </figure>
 <p>&nbsp;</p>
 
-<a id="object-craziness" name="object-craziness"></a>
-
 [^22]: Note carefully that a stack frame is associated with each ***call*** to a function, not each function. This may seem pedantic, and it is...until we consider **recursion**. A recursive function will call itself, which will call itself, which will call itself...many times. *Each call* to the function generates its own stack frame, which is separate from all the others. This is how recursive functions are able to work without clobbering the values of the variables contained in previous, still-active calls.
 
-[^23]: You may be more used to seeing `ArrayList<Ballplayer>` instead of just plain `ArrayList`, which actually is a better choice. When we declare something as type “`ArrayList<Ballplayer>`” we’re saying “Java, please prevent me from storing anything in this `ArrayList` *except* `Ballplayer`s.” See section [8.3](#sec-generics) for more details.
+[^23]: You may be more used to seeing `ArrayList<Ballplayer>` instead of just plain `ArrayList`, which actually is a better choice. When we declare something as type “`ArrayList<Ballplayer>`” we’re saying “Java, please prevent me from storing anything in this `ArrayList` *except* `Ballplayer`s.” See section [8.3](08_java_odds_n_ends.md#sec-generics) for more details.
 
 #### Object craziness
 
@@ -278,13 +267,10 @@ Finally, we add these players to our `ArrayList`:
 Stare closely at all those crazy arrows in Figure [4.8](#fig-bpStackHeap3) and make sure you understand where they’re all going and why. Our `ArrayList` object, instead of showing `null` pointers, now has each of its slots pointing to a particular `Ballplayer` object. Elements 0 and 2 point to the *same* object, of course, because we added “`babe`” and later “`ruth`” and those two variables are pointing to the *same* object. (So we’re cheating here, baseball-wise: you can’t actually have the same player twice in the lineup! This is just an example.)
 
 <figure id="fig-bpStackHeap3">
-  <a id="fig-bpStackHeap3" name="fig-bpStackHeap3"></a>
   <p><img src="https://github.com/jzeitz/blueprints/raw/main/bpStackHeap3.svg" alt="Memory after all the object creation done in buildDaTeam()." width="800" /></p>
   <figcaption><strong>Figure 4.8: </strong>Memory after all the object creation done in <code>buildDaTeam()</code>.</figcaption>
 </figure>
 <p>&nbsp;</p>
-
-<a id="i-shall-return" name="i-shall-return"></a>
 
 #### “I shall return”
 
@@ -305,7 +291,6 @@ When I say the stack frame is wiped out, here’s what’s wiped out: (1) all th
 The result is that the top stack frame gets vaporized, leaving `main()`’s stack frame open to the outside air. And that is exactly what we want, because it’s `main()`’s turn to take over now. Note that all the heap stuff is still there: objects on the heap have an unlimited lifespan, you’ll remember.
 
 <figure id="fig-bpStackHeapFinal">
-  <a id="fig-bpStackHeapFinal" name="fig-bpStackHeapFinal"></a>
   <p><img src="https://github.com/jzeitz/blueprints/raw/main/bpStackHeapFinal.svg" alt="What memory looks like when we reach the end of main()." width="800" /></p>
   <figcaption><strong>Figure 4.9: </strong>What memory looks like when we reach the end of <code>main()</code>.</figcaption>
 </figure>
@@ -339,8 +324,8 @@ The mechanics of calling a function are just the same as when calling a method, 
 
 Let’s pan over to a different part of our fictitious baseball simulator: the `Ballplayer` class itself. Part of the code for it is in Figure [4.10](#fig-BallplayerCode).[^24]
 
-<figure id="fig:BallplayerCode">
-<pre data-fontsize="\scriptsize" data-samepage="true" data-frame="single"><code>class Ballplayer {
+<figure id="fig-BallplayerCode">
+<pre tabindex="0"><code>class Ballplayer {
     String name, position;
     int uni, numHits, numAtBats;
 
@@ -364,13 +349,13 @@ Let’s pan over to a different part of our fictitious baseball simulator: the `
     }
     ...
 }</code></pre>
-<figcaption>Part of the <code>Ballplayer</code> class.</figcaption>
+<figcaption><strong>Figure 4.10: </strong>Part of the <code>Ballplayer</code> class.</figcaption>
 </figure>
 
 We’re going to have a different class for pitchers, since they have different stats (see Figure [4.11](#fig-PitcherCode)).[^25] The only method we’ll show on the `Pitcher` class is `.face()`, which is where a pitcher “faces” (pitches to) a batter in our simulation. The result will either be strikeout or a hit in our extremely simplified view of the baseball world.
 
-<figure id="fig:PitcherCode">
-<pre data-fontsize="\scriptsize" data-samepage="true" data-frame="single"><code>class Pitcher {
+<figure id="fig-PitcherCode">
+<pre tabindex="0"><code>class Pitcher {
     String name, handedness;   // L or R
     int uni, numKos;
     double koDominance;        // between 0 and 1
@@ -393,15 +378,15 @@ We’re going to have a different class for pitchers, since they have different 
         }
     }
 }</code></pre>
-<figcaption>Part of the <code>Pitcher</code> class.</figcaption>
+<figcaption><strong>Figure 4.11: </strong>Part of the <code>Pitcher</code> class.</figcaption>
 </figure>
 
 <a id="Random" name="Random"></a> One item of note is the `static` variable `rng`, which stands for **r**andom **n**umber **g**enerator. It’s an instance of the `java.util.Random` class, which the Java API provides to roll random numbers. Every time you call `.nextDouble()` on a `Random`, it generates a new random number between 0 and 1. It makes sense for this to be a `static` variable, since the random number generator itself is an object that all objects will share and use.
 
 The specifics of the `.face()` algorithm aren’t important to understand. What is important is what happens in memory as this method is called. Let’s say our `main()` has the code in Figure [4.12](#fig-showdownCode). After executing all lines but the last one, we have the picture in Figure [4.13](#fig-pitcherStackHeap1). Take a moment and convince yourself it’s correct in all details.
 
-<figure id="fig:showdownCode">
-<pre data-fontsize="\footnotesize" data-samepage="true" data-frame="single"><code>public static void main(String args[]) {
+<figure id="fig-showdownCode">
+<pre tabindex="0"><code>public static void main(String args[]) {
 
         Ballplayer joltinJoe = new Ballplayer(&quot;Joe Dimaggio&quot;);
         joltinJoe.setUni(5);
@@ -418,11 +403,10 @@ The specifics of the `.face()` algorithm aren’t important to understand. What 
 
         bestOfAllTime.face(theSayHeyKid);
     }</code></pre>
-<figcaption>A mighty showdown on the diamond.</figcaption>
+<figcaption><strong>Figure 4.12: </strong>A mighty showdown on the diamond.</figcaption>
 </figure>
 
 <figure id="fig-pitcherStackHeap1">
-  <a id="fig-pitcherStackHeap1" name="fig-pitcherStackHeap1"></a>
   <p><img src="https://github.com/jzeitz/blueprints/raw/main/pitcherStackHeap1.svg" alt="The baseball simulator’s memory immediately before executing the last line of main() (“bestOfAllTime.face(theSayHeyKid)”)." width="800" /></p>
   <figcaption><strong>Figure 4.13: </strong>The baseball simulator’s memory immediately before executing the
 <em>last</em> line of <code>main()</code>
@@ -433,7 +417,6 @@ The specifics of the `.face()` algorithm aren’t important to understand. What 
 And now for the moment we’ve all been waiting for: the first pitch of a new (fantasy) baseball season, in which Sandy Koufax, the greatest pitcher of all time, will face down Willie Mays, quite possibly the greatest hitter of all time. I can’t stand the suspense!!
 
 <figure id="fig-pitcherStackHeap2">
-  <a id="fig-pitcherStackHeap2" name="fig-pitcherStackHeap2"></a>
   <p><img src="https://github.com/jzeitz/blueprints/raw/main/pitcherStackHeap2.svg" alt="Memory while on the last line of .face()." width="800" /></p>
   <figcaption><strong>Figure 4.14: </strong>Memory while on the last line of <code>.face()</code>.</figcaption>
 </figure>
@@ -450,7 +433,6 @@ Drum roll, please, before we hear the announcer: *“...and it’s a scorching f
 Don’t worry, Willie: maybe you’ll get one of your 660 lifetime home runs next time you’re up to bat. Console yourself with this: a different “Willie” Hall of Famer (Willie Stargell) once quipped, “trying to hit against Sandy Koufax is like trying to drink coffee with a fork.”
 
 <figure id="fig-pitcherStackHeapFinal">
-  <a id="fig-pitcherStackHeapFinal" name="fig-pitcherStackHeapFinal"></a>
   <p><img src="https://github.com/jzeitz/blueprints/raw/main/pitcherStackHeapFinal.svg" alt="The final memory picture. Note the changed inst vars!" width="840" /></p>
   <figcaption><strong>Figure 4.15: </strong>The final memory picture. Note the changed inst vars!</figcaption>
 </figure>

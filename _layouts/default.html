@@ -21,10 +21,15 @@
       </header>
       {% include chapter-nav.html label="Chapters" %}
       {%- comment -%}
-        Accessibility fixes for kramdown's output: footnote roles that axe flags as
-        disallowed/deprecated, and scrollable code blocks that keyboard users can't reach.
+        Fixes to the rendered chapter HTML:
+        - links between chapters are written as .md so they work when browsing the repo on GitHub;
+          jekyll-relative-links skips these pages, so point them at the built .html pages here.
+        - footnote roles that axe flags as disallowed/deprecated, and scrollable code blocks
+          that keyboard users can't reach.
       {%- endcomment -%}
       {%- assign body = content
+        | replace: '.md#', '.html#'
+        | replace: '.md">', '.html">'
         | replace: ' role="doc-noteref"', ''
         | replace: ' role="doc-endnote"', ''
         | replace: '<pre class="highlight">', '<pre class="highlight" tabindex="0">' -%}
@@ -36,8 +41,7 @@
           {% include toc.html html=body %}
           {{ body | remove_first: parts[0] | remove_first: "</h1>" }}
         {%- else -%}
-          {%- comment -%} jekyll-relative-links skips the README-as-index page, so fix its chapter links here. {%- endcomment -%}
-          {{ body | replace: '.md">', '.html">' }}
+          {{ body }}
         {%- endif -%}
       </main>
       {% include chapter-nav.html label="Chapters, end of page" %}

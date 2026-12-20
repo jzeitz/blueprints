@@ -10,8 +10,8 @@ No, I didn’t make that term up just to be funny. **Garbage collection** is act
 
 Consider the code for a `Ball` class given in Figure [8.1](#fig-ballCode). When we run it, Java calls `main()`, which calls `play()`. At the end of `play()`, right before it returns, a memory diagram would look like Figure [8.2](#fig-ballMemory). Take a moment to see if you agree with all the details.
 
-<figure id="fig:ballCode">
-<pre data-fontsize="\scriptsize" data-samepage="true" data-frame="single"><code>class Ball {
+<figure id="fig-ballCode">
+<pre tabindex="0"><code>class Ball {
     private String color;
     private int airPressure;
 
@@ -43,13 +43,12 @@ Consider the code for a `Ball` class given in Figure [8.1](#fig-ballCode). When
         System.out.println(&quot;My ball is &quot; + myBall.color + &quot;.&quot;);
     }
 }</code></pre>
-<figcaption>A class to illustrate the utility of garbage collection.</figcaption>
+<figcaption><strong>Figure 8.1: </strong>A class to illustrate the utility of garbage collection.</figcaption>
 </figure>
 
 At this moment, we have an active stack frame for the `play()` function which contains five variables of various types. And we’re getting ready to return the reference variable `basket` back to `main()`, which means that about a nanosecond from now `main()` will be assigning its new `myBall` variable to point to that orange ball.
 
 <figure id="fig-ballMemory">
-  <a id="fig-ballMemory" name="fig-ballMemory"></a>
   <p><img src="https://github.com/jzeitz/blueprints/raw/main/ballMemory.svg" alt="A snapshot of memory, taken just before the play() function returns back to main()." width="800" /></p>
   <figcaption><strong>Figure 8.2: </strong>A snapshot of memory, taken just before the <code>play()</code> function
 returns back to <code>main()</code>.</figcaption>
@@ -59,7 +58,6 @@ returns back to <code>main()</code>.</figcaption>
 Okay, now let’s do it. We return to `main()`. As soon as we do, the memory diagram looks like Figure [8.3](#fig-ballMemory2). Take a close look. That second diagram is all correct, but something about it may strike you as a bit weird; namely, there are three objects on the heap *with nothing on the stack referencing them*. The `myBall` variable dutifully points to the orange ball that was returned, but the two red balls, and the `ArrayList` that contained them, are now disembodied from everything else. And in fact, they are effectively *lost* to the program. There’s simply no way to reference them.
 
 <figure id="fig-ballMemory2">
-  <a id="fig-ballMemory2" name="fig-ballMemory2"></a>
   <p><img src="https://github.com/jzeitz/blueprints/raw/main/ballMemory2.svg" alt="The state of memory right after the return to main(). Notice there are now three unreachable objects on the heap." width="800" /></p>
   <figcaption><strong>Figure 8.3: </strong>The state of memory right <em>after</em> the return to
 <code>main()</code>. Notice there are now three unreachable objects on
@@ -87,8 +85,8 @@ You’ve probably used `import` in almost every Java program you’ve ever writt
 
 Here’s a statement that surprises a lot of Java programmers: you can write *any* Java program – even one that uses stuff in the Java API – *without* an `import` statement. The left side of Figure [8.4](#fig-dontNeedImport) is such a program.
 
-<figure id="fig:dontNeedImport">
-<pre data-fontsize="\tiny" data-samepage="true" data-frame="single"><code>import java.util.ArrayList;
+<figure id="fig-dontNeedImport">
+<pre tabindex="0"><code>import java.util.ArrayList;
 
 class YouDontNeedImport {                   class YouDontNeedImport {                                                 
   public static void main(String args[])      public static void main(String args[])
@@ -108,7 +106,7 @@ class YouDontNeedImport {                   class YouDontNeedImport {
     }                                           }
   }                                           }
 }                                           }</code></pre>
-<figcaption>The same Java program, using explicit inline package names (left), and the <code>import</code> statement (right).</figcaption>
+<figcaption><strong>Figure 8.4: </strong>The same Java program, using explicit inline package names (left), and the <code>import</code> statement (right).</figcaption>
 </figure>
 
 No `import` required. Instead, on the left-hand side of the figure, every time we want to refer to the `ArrayList` class, we specified it as `java.util.ArrayList`. That does require us to type out the full name three times, but it turns out to be all Java needs to understand perfectly which `ArrayList` class we want to use.
@@ -123,7 +121,7 @@ Whether the savings are worth it in any particular case is up to you. My point h
 
 [^35]: Also, the fact that it begins with a lower-case `i` just like C++’s “`#include`” statement reinforces this misconception – C++’s `#include` actually *does* include/import content.
 
-#### Don’t `import *`
+### Don’t `import *`
 
 By the way, you may have seen the use of “`*`” syntax, like this:
 
@@ -133,7 +131,7 @@ import com.google.search.engines.*;
 import edu.umw.stephen.coolclasses.*;
 ```
 
-This isn’t a good idea. The reason is that it’s ambiguous. Suppose in my code I refer to a class called `Scanner`. Which `Scanner` do I mean? Should Java assume I wanted to avoid typing “” or “” or “”? It has no way of knowing. So if more than one of those packages defines a class with the same name (which is very possible), Java will at best not compile, and at worst give unexpected runtime behavior.
+This isn’t a good idea. The reason is that it’s ambiguous. Suppose in my code I refer to a class called `Scanner`. Which `Scanner` do I mean? Should Java assume I wanted to avoid typing “`java.util.Scanner`” or “`com.google.search.engines.Scanner`” or “`edu.umw.stephen.coolclasses.Scanner`”? It has no way of knowing. So if more than one of those packages defines a class with the same name (which is very possible), Java will at best not compile, and at worst give unexpected runtime behavior.
 
 For this reason, using “`*`” in `import` statements is only acceptable when writing quick and dirty one-off code, not for anything that will stick around longer than your current coding session.
 
@@ -225,7 +223,6 @@ Integer michaelJordan = new Integer(23);
 and produce the memory diagram in Figure [8.5](#fig-wrapper). Each object is nothing more than a shell that “wraps” a primitive piece of data.
 
 <figure id="fig-wrapper">
-  <a id="fig-wrapper" name="fig-wrapper"></a>
   <p><img src="https://github.com/jzeitz/blueprints/raw/main/wrapper.svg" alt="Wrapper objects live on the heap." width="640" /></p>
   <figcaption><strong>Figure 8.5: </strong>Wrapper objects live on the heap.</figcaption>
 </figure>
@@ -256,7 +253,7 @@ so we really only notice the wrapper part at instantiation time. This isn’t th
 
 ## 8.5 The `Hashtable` data structure
 
-One very, very common container type that we’ll use is . (If you’ve used a **dictionary** in Python, this is essentially the same thing.) A `Hashtable` holds a container of **key-value pairs**. Each key-value pair represents a *named* piece of data – the key is the name, and the value is the data. So unlike an `ArrayList`, where the data elements are numbered, and thus accessed by a numerical index, a `Hashtable` uses the keys to specify which piece of data is required.
+One very, very common container type that we’ll use is `java.util.Hashtable`. (If you’ve used a **dictionary** in Python, this is essentially the same thing.) A `Hashtable` holds a container of **key-value pairs**. Each key-value pair represents a *named* piece of data – the key is the name, and the value is the data. So unlike an `ArrayList`, where the data elements are numbered, and thus accessed by a numerical index, a `Hashtable` uses the keys to specify which piece of data is required.
 
 An example will make this all clear. Suppose we want to keep track of superheroes and the names of their secret identities, so that if the government decides to legislate against super powers, we can hunt down all the potential perpetrators. We’ll do so in a `Hashtable` called `alterEgos`:
 
@@ -269,7 +266,7 @@ import java.util.Hashtable;
   alterEgos.put("Elastigirl","Helen Incredible");
 ```
 
-This instantiation syntax may make you bug-eyed. You’ll see that we include not one but *two* types inside the “$`<...>`$” markers; in this case, both are `String`s. These two specify *the type of the keys, and the type of the values*. Since our keys are text (superhero names) and our values are also text (the names of the alter egos) it makes sense to make this a `String`-to-`String` hash table.
+This instantiation syntax may make you bug-eyed. You’ll see that we include not one but *two* types inside the “`<...>`” markers; in this case, both are `String`s. These two specify *the type of the keys, and the type of the values*. Since our keys are text (superhero names) and our values are also text (the names of the alter egos) it makes sense to make this a `String`-to-`String` hash table.
 
 The `.put()` method is used to add a new key-value pair to the table. It is also used to *change* the value that goes with a particular key. That works because in a hash table, *every key goes with just one value*. If we ran a line of code like this:
 
@@ -287,8 +284,7 @@ String elastigirlTrueIdentity = alterEgos.get("Elastigirl");
       alterEgos.get("Superman"));
 ```
 
-This looks much like the way we obtain items from an `ArrayList`, except that with `ArrayList.get()`, we passed an integer, and for\
-`Hashtable.get()`, we pass a key (whatever type that may be).
+This looks much like the way we obtain items from an `ArrayList`, except that with `ArrayList.get()`, we passed an integer, and for `Hashtable.get()`, we pass a key (whatever type that may be).
 
 A very common use of `Hashtable`s is to store objects based on some kind of name or identifier. For example:
 
@@ -308,7 +304,6 @@ Here we’re storing `Customer` objects by their customer ID numbers, for easy r
 In this book, I’ll draw `Hashtable` objects as shown in Figure [8.6](#fig-hashtable). Its `contents` table is full of references: each box in the left column points to a key (in this case, an `Integer`) and the box to its immediate right points to the corresponding value (a `Customer`). Notice that there is no well-defined order to the entries in the table – in this case, even though `Joe Blow` was the first one inserted, he occupies the second row of the table. This is to emphasize that when you add a key-value pair to a `Hashtable`, it doesn’t remember anything about when you added it, only that you *did* add it.
 
 <figure id="fig-hashtable">
-  <a id="fig-hashtable" name="fig-hashtable"></a>
   <p><img src="https://github.com/jzeitz/blueprints/raw/main/hashtable.svg" alt="A Hashtable of Customer objects, stored by their customer IDs." width="800" /></p>
   <figcaption><strong>Figure 8.6: </strong>A <code>Hashtable</code> of <code>Customer</code> objects, stored by
 their customer IDs.</figcaption>
@@ -408,12 +403,11 @@ This is powerful because it allows users to run your program with different inpu
 
 Our last odd/end has to do with how Java determines whether two objects are “equal” to each other. It turns out that there are two different definitions of equality, which must be kept firmly separate in your mind: **sameness** and **identicality**.
 
-Consider the memory diagram in Figure [8.8](#fig-sameness). Here we have four named variables: `p1`, `p2`, `p3`, and `p4`. Now riddle me this, Batman: at the moment this snapshot was taken, which of these variables do you consider to be *equal* to each other?
+Consider the memory diagram in Figure [8.7](#fig-sameness). Here we have four named variables: `p1`, `p2`, `p3`, and `p4`. Now riddle me this, Batman: at the moment this snapshot was taken, which of these variables do you consider to be *equal* to each other?
 
 <figure id="fig-sameness">
-  <a id="fig-sameness" name="fig-sameness"></a>
   <p><img src="https://github.com/jzeitz/blueprints/raw/main/sameness.svg" alt="What does “equal” mean?" width="800" /></p>
-  <figcaption><strong>Figure 8.8: </strong>What does “equal” mean?</figcaption>
+  <figcaption><strong>Figure 8.7: </strong>What does “equal” mean?</figcaption>
 </figure>
 <p>&nbsp;</p>
 
@@ -433,8 +427,8 @@ Sometimes a programmer cares about one of these conditions, and sometimes the ot
 
 **To test for sameness, use “`==`”. To test for identicality, use “`.equals()`”.**
 
-<figure id="fig:sameness">
-<pre data-fontsize="\scriptsize" data-samepage="true" data-frame="single"><code>if (p1 == p3) {
+<figure id="fig-samenessCode">
+<pre tabindex="0"><code>if (p1 == p3) {
         System.out.println(&quot;This WILL print.&quot;);
     }
     if (p3 == p4) {
@@ -446,10 +440,10 @@ Sometimes a programmer cares about one of these conditions, and sometimes the ot
     if (p3.equals(p4)) {
         System.out.println(&quot;This WILL probably print (but see below).&quot;);
     }</code></pre>
-<figcaption>Testing for sameness vs. identicality.</figcaption>
+<figcaption><strong>Figure 8.8: </strong>Testing for sameness vs. identicality.</figcaption>
 </figure>
 
-Figure [8.8](#fig-sameness) gives an example. In the first two lines of that code, we are testing for sameness. So even though the objects referred to by `p3` and `p4` are spittin’ images of each other, identical in every conceivable way, they are nevertheless *not* “`==`” to each other. But they might well be `.equals()` to each other...if we take the special step described next.
+Figure [8.8](#fig-samenessCode) gives an example. In the first two lines of that code, we are testing for sameness. So even though the objects referred to by `p3` and `p4` are spittin’ images of each other, identical in every conceivable way, they are nevertheless *not* “`==`” to each other. But they might well be `.equals()` to each other...if we take the special step described next.
 
 <a id="overriding--equals" name="overriding--equals"></a>
 
@@ -521,6 +515,3 @@ public boolean equals(Ballplayer b) {
 instead. After all, that’s less typing, right?
 
 But my choice here was deliberate, and when comparing `String`s in particular *you must always use `.equals()`* like this. The reason is esoteric, and has to do with how Java tries to conserve memory by re-using space for different `String` objects with identical contents. The upshot of this is that “`==`” *sometimes* works the way you expect, and other times does not. One minute you’ll find that `"Satchell" == "Satchell"` and then a moment later you’ll discover that `"Buck" != "Buck"`. It’ll seem random, and it basically is. But if you always use .`equals()` to compare `String`s, it’ll always return true when their contents are exactly the same, and you won’t have any painful late-night debugging sessions (for that reason, at least).
-
-<a id="artifact" name="artifact"></a>
-
