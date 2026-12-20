@@ -27,7 +27,6 @@ Classes and objects are among the basic building blocks of any OO program, and t
 Figure [3.1](#fig-classObject) shows what a class, and an object, look like in UML. (I’m putting classes in yellow and objects in blue, but those colors aren’t part of UML itself, just the black-and-white stuff.) Both are boxes, but notice the class box has three compartments in it while the object box has two.
 
 <figure id="fig-classObject">
-  <a id="fig-classObject" name="fig-classObject"></a>
   <p><img src="https://github.com/jzeitz/blueprints/raw/main/classObject.svg" alt="A class (left) and an object in UML." width="800" /></p>
   <figcaption><strong>Figure 3.1: </strong>A class (left) and an object in UML.</figcaption>
 </figure>
@@ -101,7 +100,7 @@ The other methods I’ll draw your attention to are the ones that begin with “
 
 ### 3.2.3 Objects in UML
 
-Now let’s finally examine the blue box back on p. , which represents an object rather than a class. It has only two compartments, not three. That’s because there’s no need (in most OO languages) to say anything about an object’s methods when focusing on the object: after all, the methods are simply defined by the class, and are common to all instances of that class. It is important, however, to specify the current **state** of the object, which means the values, as of now, of all its instance variables. In the picture, you can see that there is a `Car` object in memory representing an old Chevy Malibu with a zillion miles on it and other suboptimal features.
+Now let’s finally examine the blue box back in [Figure 3.1](#fig-classObject), which represents an object rather than a class. It has only two compartments, not three. That’s because there’s no need (in most OO languages) to say anything about an object’s methods when focusing on the object: after all, the methods are simply defined by the class, and are common to all instances of that class. It is important, however, to specify the current **state** of the object, which means the values, as of now, of all its instance variables. In the picture, you can see that there is a `Car` object in memory representing an old Chevy Malibu with a zillion miles on it and other suboptimal features.
 
 Perhaps the strangest thing about a UML object is the top compartment. Notice that it says “`: Car`” (“colon-Car”), which is not a typo. Here’s the sitch. The top compartment of a *class* has the class’s name, since that’s all there is to say about it. The top compartment of an *object*, meanwhile, has the *object’s* name, followed by a colon and then its class. Just like we said “`make : String`” earlier, so here we can say “`johnsMercedes : Car`”.
 
@@ -127,7 +126,7 @@ In Java, every class is in its own file[^16] named the same as the name of the c
 
     $ vim  Car.java
 
-The skeleton of any class file – after the `package` and `import` statements we’ll talk about later (p.  and p. , respectively) – is the class definition, with curly braces:
+The skeleton of any class file – after the `package` and `import` statements we’ll talk about later (in [Chapter 6](06_uml_class_diagrams.md#sec-packages) and [Chapter 8](08_java_odds_n_ends.md#sec-import), respectively) – is the class definition, with curly braces:
 
 ```
 class Car {
@@ -199,23 +198,9 @@ class Car {
 
 If this is the first time you’ve seen the odd word “`this`” in a program, have a good chuckle. What a weird word choice! But Gosling & Co. chose this word to denote a central OO programming concept. The word “`this`” means one of two different things, and they both need to be memorized:
 
-<div class="samepage">
-
-<div class="shaded">
-
-<div class="compactenum">
-
-Inside a *constructor*, “`this`” means “the object that is currently being instantiated.”
-
-Inside a *method*, “`this`” means “the object the method was called on.”
-
-(Anywhere else, “`this`” is illegal.)
-
-</div>
-
-</div>
-
-</div>
+> 1. Inside a *constructor*, “`this`” means “the object that is currently being instantiated.”
+> 2. Inside a *method*, “`this`” means “the object the method was called on.”
+> 3. (Anywhere else, “`this`” is illegal.)
 
 It’s weird and meta and self-referential, but it’s also necessary. We need to to have a name for “the very object I’m ‘in’ right now,” and “`this`” is our (awkward) name to refer to that.
 
@@ -269,8 +254,6 @@ I’m totally not bitter about my car’s gas mileage, by the way.
 ### 3.3.4 Methods in Java
 
 The other methods follow a similar syntactic pattern. But it’s super important to keep this truth in the front of your mind: *because they are methods (not functions), they are called **on an object.*** That means that you can refer to instance variables inside of them – and when you do, you’re talking about *the instance variables of the object the method was called on.* Put another way, you’re talking about the instance variables of `this`.
-
-<a id="client-code-and-thinking-reactively" name="client-code-and-thinking-reactively"></a>
 
 #### “Client code” and thinking reactively
 
@@ -332,9 +315,9 @@ class Car {
 }
 ```
 
-Finally, what if a client instructs me to drive $`n`$ miles? How should my internal state be adjusted to reflect that?
+Finally, what if a client instructs me to drive *n* miles? How should my internal state be adjusted to reflect that?
 
-This is the most difficult one, and again it requires you to think about cars rather than about Java. Mentally run through the variables we’ve chosen to represent a car, and ask yourself which ones need to change, and how? You’ll realize that the odometer and the gas tank level are the two we need to modify. When someone drives a car $`n`$ miles, the odometer needs to increase by $`n`$ miles (else it ain’t legal); also, the gas tank needs to be reduced by $`\frac{n}{m}`$ gallons, where $`m`$ is the car’s gas mileage in mpg. So here we go:
+This is the most difficult one, and again it requires you to think about cars rather than about Java. Mentally run through the variables we’ve chosen to represent a car, and ask yourself which ones need to change, and how? You’ll realize that the odometer and the gas tank level are the two we need to modify. When someone drives a car *n* miles, the odometer needs to increase by *n* miles (else it ain’t legal); also, the gas tank needs to be reduced by *n*/*m* gallons, where *m* is the car’s gas mileage in mpg. So here we go:
 
 ```
 class Car {
@@ -351,13 +334,11 @@ class Car {
 
 Now note that some of these variables have `this` before them, and others don’t, which distinguishes which are semi-permanent parts of the object, and which are merely parameters names and local variables that this method made up. Double-check me: if you look back at page , you’re not going to see any inst vars called “`numMiles`”, or “`galsBurned`”. Those were created in the spur of the moment, just for this method.
 
-<a id="static-methods-and-static-inst-vars" name="static-methods-and-static-inst-vars"></a>
-
 [^17]: The verb **to implement** means “to take a design and actually build it out.” It is a synonym for the verb **to code**.
 
 #### “Static methods” and “static inst vars”
 
-Now as I mentioned on p. , some “instance variables” are actually not *instance* variables at all, but rather class variables. For a class variable, all objects of that class (in the present example, all `Car` objects) would share the *same* value for the variable, rather than each object getting its own copy. This is rare, but it does happen.
+Now as I mentioned [earlier](#mentionStatic), some “instance variables” are actually not *instance* variables at all, but rather class variables. For a class variable, all objects of that class (in the present example, all `Car` objects) would share the *same* value for the variable, rather than each object getting its own copy. This is rare, but it does happen.
 
 Also, recall that in unusual cases a “method” might not be a method at all, but just a regular function that takes arguments and returns a value. With such a function you don’t call it ***on*** a particular object, but rather “just call it.” Again, this is the exception, not the norm.
 
@@ -392,7 +373,7 @@ By marking `numCars` static, we ensure that unlike `make`, `model`, and the rest
 
         int n = johnsMercedes.getNumCars();     // NOPE
 
-This is the exact opposite of the situation on p. , and it makes sense because we aren’t asking a specific car (like John’s Mercedes-Benz) how many cars exist. We’re just asking the universe that question. So to refer to a static variable, instead of `this` before the dot, we put the name of the class before the dot.
+This is the exact opposite of the situation [we saw earlier](#callMethodOnObject), and it makes sense because we aren’t asking a specific car (like John’s Mercedes-Benz) how many cars exist. We’re just asking the universe that question. So to refer to a static variable, instead of `this` before the dot, we put the name of the class before the dot.
 
 Also notice that we incremented `numCars` in our class constructor. This is so that as soon as each `Car` comes off the assembly line (no pun intended), we’ll automatically click the turnstile and count it towards our total.
 
@@ -429,10 +410,10 @@ public static void main(String args[]) {
 
 The keyword “`new`” is utterly crucial here. In Java, *the only way to instantiate an object is to use `new`*. It causes a fresh object of the appropriate type to spring into existence, complete with memory to hold its instance variables. And the appropriate constructor is called, of course, to set that object up for prime time.
 
-We got errors before because we didn’t even *have* a car to do anything with. There was no memory set aside, no constructor called to set up the object, nothing. We tried a shortcut, and that was madness. But now that we know how to instantiate objects, we can do so to several and create a whole new world, as in Figure [3.2](#fig-wholeNewWorld) on p. . All the code in that figure is legit, and shows that our `Car` class has uses.
+We got errors before because we didn’t even *have* a car to do anything with. There was no memory set aside, no constructor called to set up the object, nothing. We tried a shortcut, and that was madness. But now that we know how to instantiate objects, we can do so to several and create a whole new world, as in Figure [3.2](#fig-wholeNewWorld). All the code in that figure is legit, and shows that our `Car` class has uses.
 
-<figure id="fig:wholeNewWorld">
-<pre data-samepage="true" data-fontsize="\footnotesize" data-frame="single"><code>public static void main(String args[]) {
+<figure id="fig-wholeNewWorld">
+<pre tabindex="0"><code>public static void main(String args[]) {
   
       // The archaic Davies family vehicles
       Car famCar = new Car(&quot;Honda&quot;,&quot;CR-V&quot;);
@@ -454,7 +435,7 @@ We got errors before because we didn’t even *have* a car to do anything with. 
           stephensLemon.getTankPerc() + &quot;% full.&quot;);
       grammysCar.drive(1899);  // a long way from Colorado
   }</code></pre>
-<figcaption>A client <code>main()</code> program that uses the <code>Car</code> class.</figcaption>
+<figcaption><strong>Figure 3.2: </strong>A client <code>main()</code> program that uses the <code>Car</code> class.</figcaption>
 </figure>
 
 <a id="printing-an-object" name="printing-an-object"></a>
@@ -486,23 +467,12 @@ Whoa. The word “`Car`” is perhaps not surprising, but what’s the rest of t
 
 It turns out that Java’s default way of rendering an object as a `String` is to concatenate the name of the class, an “at” sign, followed by *the memory address* in which it is stored. We’ll talk much more about memory in the next chapter. For now, just think of the memory address as a unique number[^18] that identifies the object, like an SSN.
 
-<div class="samepage">
-
 <a id="pg-toString" name="pg-toString"></a> The cool thing is, we can **override** this functionality at will, and change the way `Car`s will be printed. Check it out. Create a method in the `Car` class called `.toString()`. It must:
 
-<div class="compactenum">
-
-be called exactly “`.toString()`”.
-
-take no argument.
-
-return a `String`.
-
-have the word `public` immediately before the return type. (We’ll talk a lot about what `public` means in future chapters. For now, it just has to be there.)
-
-</div>
-
-</div>
+1. be called exactly “`.toString()`”.
+2. take no argument.
+3. return a `String`.
+4. have the word `public` immediately before the return type. (We’ll talk a lot about what `public` means in future chapters. For now, it just has to be there.)
 
 Here’s one:
 
@@ -520,8 +490,8 @@ Notice that we didn’t explicitly ever call `.toString()`! Instead, we just use
 
 This is actually our first foray into a really deep and powerful technique called “inheritance,” about which much more will come in later chapters. For now, just grasp the idea that Java lets us override its general behavior for specific kinds of objects, which gives us tremendous power and flexibility.
 
-<figure id="fig:carClassCodePreExceptions">
-<pre data-fontsize="\scriptsize" data-frame="single"><code>class Car {
+<figure id="fig-carClassCodePreExceptions">
+<pre tabindex="0"><code>class Car {
     String make, model;
     int yearsOld, odo;
     double galsRemaining, sizeOfTank, gasMileage;
@@ -572,7 +542,7 @@ This is actually our first foray into a really deep and powerful technique calle
         this.odo += this.numMiles;
     }
 }</code></pre>
-<figcaption>A complete Java implementation of the <code>Car</code> class.</figcaption>
+<figcaption><strong>Figure 3.3: </strong>A complete Java implementation of the <code>Car</code> class.</figcaption>
 </figure>
 
 <a id="ch-memoryMatters" name="ch-memoryMatters"></a>

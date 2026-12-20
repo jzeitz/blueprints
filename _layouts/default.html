@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang | default: 'en-US' }}">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+{% seo %}
+    <link rel="stylesheet" href="{{ '/assets/css/style.css?v=' | append: site.github.build_revision | relative_url }}">
+    <link rel="stylesheet" href="{{ '/pagefind/pagefind-component-ui.css' | relative_url }}">
+    <script src="{{ '/pagefind/pagefind-component-ui.js' | relative_url }}" type="module"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="container-lg px-3 my-5 markdown-body">
+      <header class="site-header">
+        <a href="{{ '/' | relative_url }}">{{ site.title }}</a>
+        <div class="site-search">
+          <pagefind-config bundle-path="{{ '/pagefind/' | relative_url }}" base-url="{{ '/' | relative_url }}"></pagefind-config>
+          <pagefind-modal-trigger></pagefind-modal-trigger>
+          <pagefind-modal></pagefind-modal>
+        </div>
+      </header>
+      {% include chapter-nav.html label="Chapters" %}
+      {%- comment -%}
+        Fixes to the rendered chapter HTML:
+        - links between chapters are written as .md so they work when browsing the repo on GitHub;
+          jekyll-relative-links skips these pages, so point them at the built .html pages here.
+        - footnote roles that axe flags as disallowed/deprecated, and scrollable code blocks
+          that keyboard users can't reach.
+      {%- endcomment -%}
+      {%- assign body = content
+        | replace: '.md#', '.html#'
+        | replace: '.md">', '.html">'
+        | replace: ' role="doc-noteref"', ''
+        | replace: ' role="doc-endnote"', ''
+        | replace: '<pre class="highlight">', '<pre class="highlight" tabindex="0">' -%}
+      {%- comment -%} Only chapter text is indexed for search; the home page and navigation are not. {%- endcomment -%}
+      <main id="main" tabindex="-1"{% if page.url != "/" %} data-pagefind-body{% endif %}>
+        {%- if page.url != "/" and body contains "</h1>" -%}
+          {%- assign parts = body | split: "</h1>" -%}
+          {{ parts | first }}</h1>
+          {% include toc.html html=body %}
+          {{ body | remove_first: parts[0] | remove_first: "</h1>" }}
+        {%- else -%}
+          {{ body }}
+        {%- endif -%}
+      </main>
+      {% include chapter-nav.html label="Chapters, end of page" %}
+    </div>
+  </body>
+</html>

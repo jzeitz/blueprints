@@ -1,0 +1,133 @@
+---
+---
+
+@import "{{ site.theme }}";
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  padding: 0.5rem 1rem;
+  background: #fff;
+  z-index: 10;
+}
+.skip-link:focus { left: 0.5rem; top: 0.5rem; }
+
+.site-header {
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.chapter-nav ul {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: start;
+  gap: 1rem;
+  list-style: none;
+  padding: 0;
+  margin: 1.5rem 0;
+}
+.chapter-nav li { margin: 0; }
+.chapter-nav-prev { grid-column: 1; }
+.chapter-nav-home { grid-column: 2; text-align: center; }
+.chapter-nav-next { grid-column: 3; text-align: right; }
+.chapter-nav-dir { display: block; font-size: 0.85em; color: #57606a; }
+
+.page-toc {
+  border: 1px solid #d0d7de;
+  border-radius: 6px;
+  padding: 0.75rem 1rem;
+  margin-bottom: 2rem;
+}
+.page-toc summary { font-weight: 600; cursor: pointer; }
+.page-toc ul { margin-bottom: 0; }
+.page-toc li { margin: 0; }
+.page-toc a { display: inline-block; padding: 0.2rem 0; }
+
+/* Underline links in running text so they don't rely on color alone. */
+.markdown-body main a { text-decoration: underline; }
+.markdown-body pre[tabindex]:focus-visible { outline: 2px solid #0969da; outline-offset: 2px; }
+
+.book-toc { list-style: none; padding-left: 0; }
+.book-toc > li { margin-top: 1.25rem; }
+.book-toc-chapter { font-size: 1.15em; font-weight: 600; }
+.book-toc ul { margin-top: 0.25rem; }
+.book-toc ul li { margin: 0.15rem 0; }
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.site-search {
+  --pf-border-focus: #0969da;
+  --pf-outline-focus: #0969da;
+  --pf-text: #1f2328;
+  --pf-border: #d0d7de;
+}
+
+/* The theme's grey blockquote text is too faint over inline code backgrounds. */
+.markdown-body blockquote { color: #424a53; }
+
+/* ---- Book content blocks (converted from the LaTeX originals) ---- */
+
+/* Shaded callout box (LaTeX "shaded"). */
+.callout {
+  background: #eef0ff;
+  border-left: 4px solid #6e77d9;
+  padding: 0.75rem 1rem;
+  margin-bottom: 1rem;
+}
+.callout > :last-child { margin-bottom: 0; }
+
+/* Framed box (LaTeX \fbox), e.g. requirements text and use case descriptions. */
+.boxed, .uc-box {
+  border: 1px solid #8c959f;
+  padding: 0.75rem 1rem;
+  margin-bottom: 1rem;
+}
+.boxed > :last-child, .uc-box > :last-child { margin-bottom: 0; }
+.requirements { font-size: 1.05em; }
+
+/* Highlighted noun phrases (LaTeX \bluebox). */
+mark.noun {
+  background: #d4d8ff;
+  color: inherit;
+  padding: 0 0.15em;
+  border-radius: 2px;
+}
+
+/* Multi-column word lists (LaTeX multicols). */
+.word-list { list-style: none; padding-left: 0; }
+.word-list li { margin: 0; break-inside: avoid; }
+.columns-2 { columns: 2; }
+.columns-3 { columns: 3; }
+@media (max-width: 30rem) { .columns-2, .columns-3 { columns: 1; } }
+
+/* Use case template and descriptions. */
+.uc-box ol { margin-bottom: 0.5rem; }
+.uc-template li { min-height: 1.5em; }
+.uc-question { color: #a40000; }
+
+/* Burnside's dispatch in chapter 18 (handwritten in the original). */
+blockquote.dispatch {
+  font-family: "Segoe Script", "Bradley Hand", "Comic Neue", cursive;
+  font-size: 1.15em;
+  color: #24292f;
+  border: 1px solid #8c959f;
+  border-left-width: 4px;
+  padding: 0.75rem 1rem;
+}
+
+/* Color key matching items in a figure (e.g. Figure 6.14). */
+.swatch {
+  display: inline-block;
+  width: 0.9em;
+  height: 0.9em;
+  margin-right: 0.35em;
+  vertical-align: -0.1em;
+  border: 1px solid #57606a;
+  border-radius: 2px;
+}

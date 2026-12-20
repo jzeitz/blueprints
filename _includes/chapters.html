@@ -1,0 +1,9 @@
+{%- comment -%} Sets `chapters`: pages whose filename starts with a digit, in filename order. {%- endcomment -%}
+{%- assign ch_sorted = site.pages | sort: "path" -%}
+{%- assign chapters = "" | split: "" -%}
+{%- for p in ch_sorted -%}
+  {%- assign ch_first = p.name | slice: 0 -%}
+  {%- if "0123456789" contains ch_first and p.name contains ".md" -%}
+    {%- assign chapters = chapters | push: p -%}
+  {%- endif -%}
+{%- endfor -%}

@@ -4,7 +4,7 @@
 
 In common lingo, people speak of “programming to an API,” which means “writing some code which conforms to those documented classes.” Every time you’ve used an `ArrayList` or a `Scanner`, in fact, you have been doing this. Instantiating such objects, calling methods on them, and (importantly) reading the documentation at <https://docs.oracle.com/javase/8/docs/api/> to find out how they operate is all part of leveraging the built-in Java API for your own purposes.
 
-These days, when we talk about using an API, we often mean writing code that connects over the Internet to some publicly-available service or database of information. Nearly every major Internet player these days – Google, Youtube, Instagram, Flickr, eBay, Dropbox, Spotify, Amazon, `data.gov`, GeoDB cities, *etc.* – has a publicly-accessible API. This allows you to write code (in any language) to connect to it and query it for information, perform commands, make purchases, and so forth. Browse <a href="dev.twitter.com" class="uri">dev.twitter.com</a> to get an idea of the rich functionality available to anyone with the technical savvy to understand and exploit an API.
+These days, when we talk about using an API, we often mean writing code that connects over the Internet to some publicly-available service or database of information. Nearly every major Internet player these days – Google, Youtube, Instagram, Flickr, eBay, Dropbox, Spotify, Amazon, `data.gov`, GeoDB cities, *etc.* – has a publicly-accessible API. This allows you to write code (in any language) to connect to it and query it for information, perform commands, make purchases, and so forth. Browse <a href="https://dev.twitter.com" class="uri">dev.twitter.com</a> to get an idea of the rich functionality available to anyone with the technical savvy to understand and exploit an API.
 
 It’s an interconnected, collaborative world. Developers rarely write all the code themselves anymore on a little isolated island. Instead, they share code for others to use, and take advantage of what’s been shared with them. If you can figure out how to effectively do that, you’ve increased your programming potential a hundredfold.
 
@@ -105,11 +105,11 @@ The `javadoc` utility will automatically identify and extract the English text s
 
 ### 18.2.1 Markup and tags
 
-There are also a couple of cosmetic options you can take advantage of in JavaDoc comments. First of all, any valid HTML tag can be used directly in the comment, and will be formatted appropriately in the final mini-website. If you’re familiar with HTML tags like “$`<`$`b`$`>`$” (for boldface), “$`<`$`tt`$`>`$” (for a monospace, typewriter font) or “$`<`$`ul`$`>`$” and “$`<`$`li`$`>`$” (for bulleted lists), you can use them to style your text.
+There are also a couple of cosmetic options you can take advantage of in JavaDoc comments. First of all, any valid HTML tag can be used directly in the comment, and will be formatted appropriately in the final mini-website. If you’re familiar with HTML tags like “`<b>`” (for boldface), “`<tt>`” (for a monospace, typewriter font) or “`<ul>`” and “`<li>`” (for bulleted lists), you can use them to style your text.
 
 Second, there are special tags called “JavaDoc tags” that can be used to set apart certain meta-information and put them in a special place in the final HTML product. The most important ones are shown in Figure [18.1](#fig-taglist), though there are others. Each development team acquires their own culture, policies, and procedures that call for different pieces of information to be highlighted.
 
-<figure id="fig:taglist">
+<figure id="fig-taglist">
 <table>
 <thead>
 <tr>
@@ -161,13 +161,13 @@ Second, there are special tags called “JavaDoc tags” that can be used to set
 </tr>
 </tbody>
 </table>
-<figcaption>Some commonly-used JavaDoc tags, and their meanings.</figcaption>
+<figcaption><strong>Figure 18.1: </strong>Some commonly-used JavaDoc tags, and their meanings.</figcaption>
 </figure>
 
 A representative example showing many of these tags is in Figure [18.2](#fig-javadocTags), the HTML for which appears in Figure [18.3](#fig-javadocApi).
 
-<figure id="fig:javadocTags">
-<pre data-fontsize="\scriptsize" data-samepage="true" data-frame="single"><code>/**
+<figure id="fig-javadocTags">
+<pre tabindex="0"><code>/**
  * A &lt;tt&gt;Ballplayer&lt;/tt&gt; represents a historical baseball player and
  * the composite statistics over his career. Each &lt;tt&gt;Ballplayer&lt;/tt&gt;
  * object is associated with one {@link Team} even if he played for
@@ -205,7 +205,7 @@ public class Ballplayer {
         ...
     }
 }</code></pre>
-<figcaption>HTML and JavaDoc tags in action.</figcaption>
+<figcaption><strong>Figure 18.2: </strong>HTML and JavaDoc tags in action.</figcaption>
 </figure>
 
 <a id="generating-the-mini-website" name="generating-the-mini-website"></a>
@@ -225,8 +225,6 @@ The “`-d /var/www/html`” bit is a command option with a parameter. The `-d` 
 The “`-author`” part of the command says “yes, please *do* extract `@author` information and include it in the HTML. (The default is to not do that, which I’ve never understood.) Semi-related: by default `javadoc` only includes the **public** classes and methods in the HTML it generates, since JavaDoc is normally used to document public APIs. Sometimes there are reasons to produce JavaDoc content for *everything* in the class files – private, public, or anything else – and to do this you merely need to include a “`-private`” option here as well.
 
 Finally, the “`*.java`” means to generate HTML for all the Java source files in the current directory. If you’re using packages, you can instead replace “`*.java`” with a sequence of fully-specified package names that can be located via the `CLASSPATH` variable. Note that you do have to tell `javadoc` to generate the *entire* mini-website at once; if you make just a change or two to one `.java` file, you can’t just regenerate the HTML for that one because then the entire mini-website will consist of nothing *but* that one class.
-
-<a id="starting-the-web-server-and-connecting" name="starting-the-web-server-and-connecting"></a>
 
 #### Starting the Web server and connecting
 
@@ -250,35 +248,20 @@ $ sudo systemctl start apache2
 
 Lastly, when this seems to be working, figure out what the external IP address is of your machine (it’ll be four numbers, each in the range 0-255, set apart by periods; for example, 35.237.255.14). Then, you can point your browser to <http://thatIPAddress> and you should be able to see your prettily-formatted HTML website like in Figure [18.3](#fig-javadocApi).
 
-<a id="firewall-settings" name="firewall-settings"></a>
-
 #### Firewall settings
 
 Btw, if you can’t reach your JavaDoc site via the URL as described above, your problem might be that your system firewall is blocking the traffic. For Google Cloud, here’s how to fix that problem (at the time of this writing):
 
-<div class="compactenum">
-
-Go to `https://console.cloud.google.com/networking/`\
-`firewalls/list`.
-
-Click “Create firewall rule.”
-
-Give it a name like “`allowhttp`”.
-
-Choose “All instances in the network” from the “Targets” drop-down.
-
-Make sure direction is “Ingress” and action is “Allow”.
-
-For “Source IP ranges” put “`0.0.0.0/0`”.
-
-Click TCP under “Specified protocols and ports”, and put in `80`.
-
-Click “Create” to create the rule.
-
-</div>
+1. Go to <https://console.cloud.google.com/networking/firewalls/list>.
+2. Click “Create firewall rule.”
+3. Give it a name like “`allowhttp`”.
+4. Choose “All instances in the network” from the “Targets” drop-down.
+5. Make sure direction is “Ingress” and action is “Allow”.
+6. For “Source IP ranges” put “`0.0.0.0/0`”.
+7. Click TCP under “Specified protocols and ports”, and put in `80`.
+8. Click “Create” to create the rule.
 
 <figure id="fig-javadocApi">
-  <a id="fig-javadocApi" name="fig-javadocApi"></a>
   <table><tbody>
     <tr>
       <td><img src="https://github.com/jzeitz/blueprints/raw/main/javadoc1.png" alt="" width="800" /></td>
@@ -298,11 +281,7 @@ Okay, so that’s all the minutiae of how to get the JavaDoc syntax right and ge
 
 The answer is at once super simple and extremely nuanced. Here is the one and only rule that should guide your API documentation process:
 
-<div class="shaded">
-
 > **<span class="sans-serif">“Put yourself in the shoes of a Java developer who has never seen your code before. Write whatever that person would need to know in order to use your code properly.”</span>**
-
-</div>
 
 You might be surprised how much students (and professionals) struggle implementing this advice. It turns out that the human brain has a very difficult time envisioning what it’s like to *not already know* something. “Putting yourself in someone else’s shoes” just doesn’t come naturally, it seems. Nevertheless, you *must* do it, otherwise your documentation will be pretty useless.[^60]
 
@@ -459,8 +438,6 @@ You also may be thinking that it’s tough to come up with all this stuff. You w
 
 Honestly, I can think of no way to make this easier other than (1) practice, and (2) really truly trying to put yourself in the mindset of a new developer. It’s hard to pretend you’re someone else – and to momentarily, deliberately forget what you know – but it’s not impossible. And as I said earlier, it’s really the key to communication of all kinds.
 
-<a id="important-dont-mention-implementation" name="important-dont-mention-implementation"></a>
-
 #### Important: *don’t* mention implementation!
 
 The most common error (and it is indeed an *error*) that I see students making when writing their method-level documentation is including implementation details in their description.
@@ -519,9 +496,9 @@ On the eve of the Civil War’s Battle of Fredericksburg, on December 11, 1862, 
 
 Battles sometimes come down to small things. In this case, Burnside was so swamped with preparations the night before the battle that he had only one hour of sleep. That may explain the quality (or lack thereof) of his last-minute orders to his generals. Here’s an excerpt of what he wrote to Major General William Franklin in the wee hours of the morning:
 
-<div class="center">
-
-</div>
+<blockquote class="dispatch">
+<p>“Keep your whole command in position for a rapid movement down the Old Richmond Road and send a division at least to seize, if possible, the height near Capt. Hamilton’s, taking care to keep it well supported and its line of retreat open.”</p>
+</blockquote>
 
 Franklin’s reaction, upon reading this note at 4am, could be described as: “***Huh??***”
 

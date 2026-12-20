@@ -2,10 +2,9 @@
 
 I split what was once a long inheritance chapter into two. So you’re probably back from a snack break, a nap, or a game of Ultimate. Let’s get warmed up again.
 
-A class diagram for a “Zoo” program is in Figure [12.1](#fig-zooClass). Study the code on the following page (Figure [12.2](#fig-zooCode)) and predict its output.
+A class diagram for a “Zoo” program is in Figure [12.1](#fig-zooClass). Study the code below (Figure [12.2](#fig-zooCode)) and predict its output.
 
 <figure id="fig-zooClass">
-  <a id="fig-zooClass" name="fig-zooClass"></a>
   <p><img src="https://github.com/jzeitz/blueprints/raw/main/zooClass.svg" alt="A class diagram for the Zoo program." width="720" /></p>
   <figcaption><strong>Figure 12.1: </strong>A class diagram for the Zoo program.</figcaption>
 </figure>
@@ -13,8 +12,8 @@ A class diagram for a “Zoo” program is in Figure [12.1](#fig-zooClass). Stu
 
 We have an `Animal` class with a number of subclasses, and one of them even has its *own* subclass. In each case, we override one, both, or neither of the base class’s methods.
 
-<figure id="fig:zooCode">
-<pre data-fontsize="\scriptsize" data-samepage="true" data-frame="single"><code>class Animal {                           class Bird extends Animal {
+<figure id="fig-zooCode">
+<pre tabindex="0"><code>class Animal {                           class Bird extends Animal {
   public void makeNoise() {                public void makeNoise() {
     System.out.println(&quot;Growl!&quot;);            System.out.println(&quot;Chirp&quot;);
   }                                        }
@@ -32,7 +31,6 @@ class Cow extends Animal {                 }
     System.out.println(&quot;Mooooo&quot;);        
   }
 }                                        class Bear extends Animal { }
-
 
 class Zoo {
   public static void main(String args[]) {
@@ -53,10 +51,8 @@ class Zoo {
     }
   }
 }</code></pre>
-<figcaption>The Zoo program.</figcaption>
+<figcaption><strong>Figure 12.2: </strong>The Zoo program.</figcaption>
 </figure>
-
-<div class="samepage">
 
 The output of the program, as you can easily verify, is:
 
@@ -76,8 +72,6 @@ tramp tramp tramp
 Quack
 Flap
 ```
-
-</div>
 
 Lots of top-down inheritance here. Notice that the `Bear` class is completely unchanged from its superclass: evidently, the generic animal behavior works fine for bears, at least as far as moving and making noise goes. This is not an error.
 
@@ -107,8 +101,8 @@ Suppose we have a `Pokemon` class, instances of which represent various fictiona
 
 Figure [12.3](#fig-wrongPokemon) shows the **WRONG** way to code this. The `.attack()` method itself, in the `Pokemon` class, is scrutinizing its `primaryPower` object, figuring out what subclass it is and responding appropriately. You can see the (evil) Java `instanceof` operator in use here. It is a way of determining at run-time whether or not an object is of a particular class. **Using `instanceof` is almost always bad programming practice** since it violates encapsulation, reduces modularity, and eschews polymorphism. Among other things, this design creates a gigantic (and ever-growing, as more powers are added to the program) `if`/`else` chain to do the work that Java already does automatically. And that huge type-checking mechanism, besides being unwieldy and error-prone, is plopped right inside the `Pokemon` class, which is not the right place for it. (That code concerns various types of *powers*, not *Pokémon*.)
 
-<figure id="fig:wrongPokemon">
-<pre data-fontsize="\small" data-samepage="true" data-frame="single"><code>public class Pokemon {
+<figure id="fig-wrongPokemon">
+<pre tabindex="0"><code>public class Pokemon {
 
     private Power primaryPower;
 
@@ -134,13 +128,13 @@ public class Thundershock extends Power {
 public class RoarOfTime extends Power {
     ...
 }</code></pre>
-<figcaption>The <span> <u><strong>WRONG</strong></u></span> way to implement Pokémon powers, using the <code>instanceof</code> operator.</figcaption>
+<figcaption><strong>Figure 12.3: </strong>The <span> <u><strong>WRONG</strong></u></span> way to implement Pokémon powers, using the <code>instanceof</code> operator.</figcaption>
 </figure>
 
 Figure [12.4](#fig-rightPokemon), on the other hand, shows a good, healthy, proper OO design for the Pokémon model. None of that `if`/`else` junk is even necessary, and the `Pokemon`’s `.attack()` method becomes a one-liner, as it should be. Java will automatically call the proper “thunder shock” code, “roar of time” code, “hyperbeam” code, or whatever, without us having to try to do its work for it. And adding a new `Power` is just a matter of creating a new, encapsulated subclass, with its own `.useAgainst()` code. Neither the `Power` superclass nor the `Pokemon` class need be disturbed by this addition. It all works seamlessly.
 
-<figure id="fig:rightPokemon">
-<pre data-fontsize="\small" data-samepage="true" data-frame="single"><code>public class Pokemon {
+<figure id="fig-rightPokemon">
+<pre tabindex="0"><code>public class Pokemon {
 
     private Power primaryPower;
 
@@ -166,7 +160,7 @@ public class RoarOfTime extends Power {
         // do the &quot;roar of time&quot; stuff to the foe
     }
 }</code></pre>
-<figcaption>The <span> <u><strong>right</strong></u></span> way to implement Pokémon powers, using subtype polymorphism.</figcaption>
+<figcaption><strong>Figure 12.4: </strong>The <span> <u><strong>right</strong></u></span> way to implement Pokémon powers, using subtype polymorphism.</figcaption>
 </figure>
 
 <a id="getting-abstract" name="getting-abstract"></a>
@@ -177,7 +171,7 @@ public class RoarOfTime extends Power {
 
 ### 12.2.1 Abstract methods
 
-Okay, back to the Zoo example from p. . For each type of animal, it was up to the subclass to decide whether to override a method or not. If the subclass was happy with the base class’s behavior (like `Cow` was with `.move()`, or `Bear` was with everything) it could just ignore that method and default to ordinary animal behavior.
+Okay, back to the [Zoo example](#fig-zooClass). For each type of animal, it was up to the subclass to decide whether to override a method or not. If the subclass was happy with the base class’s behavior (like `Cow` was with `.move()`, or `Bear` was with everything) it could just ignore that method and default to ordinary animal behavior.
 
 What if we had a method, though, where there was no reasonable default behavior to define? Let’s add a method `.getNumChromosomes()` which will return the number of DNA molecules in that species. Unlike making noise, which we might plausibly say is “growling, unless further specified for a particular animal,” perhaps there isn’t any “default number of chromosomes” that makes sense.[^42]
 
@@ -250,8 +244,6 @@ Animal.java:5: error: Animal is abstract; cannot be instantiated
 1 error
 ```
 
-<div class="samepage">
-
 Note that every instantiatable subclass needs to be non-`abstract`, and therefore *it must have a body for every one of its methods*, defined in either itself or in one of its superclasses. For example, as soon as we add the `abstract` `.getNumChromosomes()`, our `Cow.java` suddenly won’t compile either:
 
 ```
@@ -261,8 +253,6 @@ method getNumChromosomes() in Animal
     ^
 1 error
 ```
-
-</div>
 
 So we’ll need to define `.getNumChromosomes()` in `Cow` and `Bear` (or else make them `abstract`). What about `Duck` and `Bird`? It depends on which of these classes (if either) we want to be `abstract`. If we want to be able to “`new Bird()`” and also “`new Duck()`”, then at *least* `Bird` will have to provide a `.getNumChromosomes()` method. (And `Duck`’s would be optional. If in fact `Duck`s have a different number of chromosomes than ordinary `Bird`s, we’d want to also make one on the `Duck` class.) If, on the other hand, we’re happy for `Bird` to be abstract (and thus un-instantiatable), we could choose to define it *only* on `Duck` and call it a day. It all depends on what makes sense for the domain.
 
@@ -278,10 +268,9 @@ Putting all this abstract stuff together, here are the rules:
 
 ### 12.2.3 UML notation
 
-There are two different ways to mark a method or class as `abstract` in UML. One is to put the name of the method or class in italics. That works well if you’re using a design tool like ArgoUML or Rationale Rose to create your diagrams. Otherwise, if you’re doing it by hand, you add a (“$`\ll`$abstract$`\gg`$”) stereotype. I’ve shown both approaches in Figure [12.5](#fig-zooClassAbstract).
+There are two different ways to mark a method or class as `abstract` in UML. One is to put the name of the method or class in italics. That works well if you’re using a design tool like ArgoUML or Rationale Rose to create your diagrams. Otherwise, if you’re doing it by hand, you add a (“«abstract»”) stereotype. I’ve shown both approaches in Figure [12.5](#fig-zooClassAbstract).
 
 <figure id="fig-zooClassAbstract">
-  <a id="fig-zooClassAbstract" name="fig-zooClassAbstract"></a>
   <p><img src="https://github.com/jzeitz/blueprints/raw/main/zooClassAbstract.svg" alt="Using italics, and the \llabstract\gg stereotype, to indicate abstract classes and methods." width="720" /></p>
   <figcaption><strong>Figure 12.5: </strong>Using <em>italics</em>, and the <span
 class="math inline">≪</span>abstract<span class="math inline">≫</span>
@@ -295,7 +284,7 @@ stereotype, to indicate abstract classes and methods.</figcaption>
 
 <a id="calling-a-superclasss-methods-with-super-" name="calling-a-superclasss-methods-with-super-"></a>
 
-#### Calling a superclass’s methods with “`super.`”
+### Calling a superclass’s methods with “`super.`”
 
 Occasionally, it will make sense for a method in a class to explicitly call a method in its superclass. For instance, suppose we said, “When asked to make noise, a `Duck` should ‘`Quack`’ but then *also* do whatever ordinary `Bird`s usually do.” We would write that as follows:
 
@@ -334,18 +323,16 @@ tramp tramp tramp tramp tramp tramp
 
 By the way, students often have a question here, and maybe you do too. They ask whether they can call `super.super.move()` to invoke the “grandparent’s method.” The answer is **no**, for reasons having to do with encapsulation. It’s fine for a `Duck` to know it’s a subclass of `Bird`, but it shouldn’t know what `Bird`’s superclass is, nor even that `Bird` *has* a superclass. That knowledge (which we would be baking in to our program through a “`super.super.`” call) is outside the realm of the `Duck` class, and therefore should not be known to it. If later, for instance, we refactor our code and make `Bird` its own class instead of inheriting from `Animal`, `Duck` would break if it had a “`super.super.`”.
 
-<a id="invoking-a-superclasss-constructor-with-super-no-dot" name="invoking-a-superclasss-constructor-with-super-no-dot"></a>
-
 #### Invoking a superclass’s constructor with “`super`” (no dot)
 
-You’ve known ever since p.  that whenever an object is instantiated, one of that class’s constructors is called. This is indeed the case, but here’s a new wrinkle: when an object is instantiated, *a constructor in its superclass is also called.* This is because in order to “set up” the `Duck` stuff (initialize its inst vars, *etc.*), we also need to set up its `Bird` stuff, and for that matter its `Animal` stuff. Since a `Duck` **is-a** `Bird`, which in turn **is-a** `Animal`, it’s imperative that we have a valid `Animal` object before trying to make it a special kind of `Animal` (and similarly, a valid `Bird` before we make a special kind of `Bird`).
+You’ve known ever since [Chapter 3](03_classes_and_objects.md#page-instantiateConstructor) that whenever an object is instantiated, one of that class’s constructors is called. This is indeed the case, but here’s a new wrinkle: when an object is instantiated, *a constructor in its superclass is also called.* This is because in order to “set up” the `Duck` stuff (initialize its inst vars, *etc.*), we also need to set up its `Bird` stuff, and for that matter its `Animal` stuff. Since a `Duck` **is-a** `Bird`, which in turn **is-a** `Animal`, it’s imperative that we have a valid `Animal` object before trying to make it a special kind of `Animal` (and similarly, a valid `Bird` before we make a special kind of `Bird`).
 
 This usually happens automatically, but can need some special coaxing if you’re passing arguments to constructors. An example is the code snippet in Figure [12.6](#fig-inhConstrCode) (whose class diagram is in Figure [12.7](#fig-inhConstrClass)). Here, the only constructor for the `Person` class is one that takes a `String` argument; hence, we must pass it a `String` if we want to instantiate one. In the `Student` constructor (which takes a couple arguments of its own) we call “`super(name)`” which passes the `name` the subclass was given and passes it up to its superclass’s constructor. In the `Prof` constructor, we take a `"Dr. "` on to the front of the name before passing it the superclass. Note that there’s no “dot” after these `super()`s; that’s how we indicate we want to call the constructor, rather than an ordinary method.
 
 Somewhat weirdly, in Java the call to `super()` must be the *first* line of the constructor. That’s because Java says, “a `Student` is a special type of `Person`. So if you want to be a `Student`, you have to first be a fully-baked `Person`. Only then will we get around to the `Student`-specific stuff.” (Note this restriction does *not* apply to “`super.`” (“super dot”) method calls; they can be put anywhere.)
 
-<figure id="fig:inhConstrCode">
-<pre data-fontsize="\scriptsize" data-samepage="true" data-frame="single"><code>class Person {                    
+<figure id="fig-inhConstrCode">
+<pre tabindex="0"><code>class Person {                    
     private String name;          
     protected Person(String n) {           class Prof extends Person {
         this.name = n;                         private String dept;
@@ -361,13 +348,12 @@ class Student extends Person {                 }
         this.year = 1;  // Freshman
     }
 }</code></pre>
-<figcaption>The interaction between constructors when inheriting.</figcaption>
+<figcaption><strong>Figure 12.6: </strong>The interaction between constructors when inheriting.</figcaption>
 </figure>
 
-One other thing on this `Person`/`Prof`/`Student` example: we have defined the `Person` constructor to have **`protected`** visibility. As you may recall from Figure [6.11](#fig-visibilityLevels) on p. , `protected` visibility (denoted in UML with a hashtag) means that it can only be called by a class in the same package *or a subclass*. It’s useful in situations like this that involve inheritance: by making the `Person` constructor `protected`, we’re saying that no one outside the package can instantiate a plain-old `Person`: instead they must instantiate a subtype, which can then call the constructor from below. This is related, but not quite the same, as declaring a method `abstract`. (The difference being that `abstract` classes can’t be instantiated *anywhere*, even in the same package.)
+One other thing on this `Person`/`Prof`/`Student` example: we have defined the `Person` constructor to have **`protected`** visibility. As you may recall from Figure [6.11](06_uml_class_diagrams.md#fig-visibilityLevels), `protected` visibility (denoted in UML with a hashtag) means that it can only be called by a class in the same package *or a subclass*. It’s useful in situations like this that involve inheritance: by making the `Person` constructor `protected`, we’re saying that no one outside the package can instantiate a plain-old `Person`: instead they must instantiate a subtype, which can then call the constructor from below. This is related, but not quite the same, as declaring a method `abstract`. (The difference being that `abstract` classes can’t be instantiated *anywhere*, even in the same package.)
 
 <figure id="fig-inhConstrClass">
-  <a id="fig-inhConstrClass" name="fig-inhConstrClass"></a>
   <p><img src="https://github.com/jzeitz/blueprints/raw/main/inhConstrClass.svg" alt="The class diagram for Figure 12.6." width="720" /></p>
   <figcaption><strong>Figure 12.7: </strong>The class diagram for Figure <a href="#fig-inhConstrCode">12.6</a>.</figcaption>
 </figure>
@@ -383,16 +369,15 @@ What if we push that idea all the way in the abstract direction: a “pure” ab
 
 Yes, and probably more than you realize right now. I’ll get to the reasons this is so powerful in a page or two, but for now let’s just learn the syntax. In Java, instead of a pure abstract class, you can create something called an **interface**, which is essentially the same thing but which gives considerable more flexibility. An interface is a template of sorts, with *no instance variables* and *no method bodies*. Classes that **implement** an interface promise to create a method body for each of the methods in the interface.
 
-In UML (see Figure [12.8](#fig-interface)), an interface looks almost exactly like a class. The only differences are: (1) there are (sometimes[^43]) only two compartments instead of three, and (2) the **stereotype** $`\ll`$interface$`\gg`$ appears in the name box (recall “stereotypes” from p. ).
+In UML (see Figure [12.8](#fig-interface)), an interface looks almost exactly like a class. The only differences are: (1) there are (sometimes[^43]) only two compartments instead of three, and (2) the **stereotype** «interface» appears in the name box (recall “[stereotypes](06_uml_class_diagrams.md#stereotype)” from Chapter 6).
 
 <figure id="fig-interface">
-  <a id="fig-interface" name="fig-interface"></a>
   <p><img src="https://github.com/jzeitz/blueprints/raw/main/interface.svg" alt="Two classes that implement interfaces." width="720" /></p>
   <figcaption><strong>Figure 12.8: </strong>Two classes that implement interfaces.</figcaption>
 </figure>
 <p>&nbsp;</p>
 
-We indicate “implements an interface” with a *dashed* line that otherwise looks exactly like an inheritance arrow (recall Figure [11.4](#fig-inheritanceArrows) from p. ).
+We indicate “implements an interface” with a *dashed* line that otherwise looks exactly like an inheritance arrow (recall Figure [11.5](11_inheritance_1_of_2.md#fig-inheritanceArrows)).
 
 In Figure [12.8](#fig-interface), both of the classes in our racers application need to store and load objects from the database. Hence, both of them implement the `Storable` interface, which defines two methods, one for storing and one for loading. The code for that much would look like:
 
@@ -454,8 +439,6 @@ How can it choose between `B`’s and `C`’s perfectly acceptable implementatio
 
 James Gosling and the other designers of Java took a look at this problem and decided that multiple inheritance wasn’t worth the hassle. I happen to think they were right, and for one simple reason: although programmers often want to use multiple *top-down* inheritance, they rarely want to use multiple *bottom-up* inheritance. And it’s the latter that gives rise to all the paradoxes and strange corner cases. As long as a class simply wants to masquerade as one of several different things (as opposed to wanting to steal method implementations and inst vars from more than one superclass), “multiple inheritance” turns out not to be a big deal. One of Java’s big wins was allowing multiple interfaces to be implemented, not multiple classes to be inherited from, thereby sidestepping the whole issue.
 
-<div class="samepage">
-
 So the bottom line is that in Java, a class can *inherit* from only one class, but it can *implement* as many interfaces as it likes. If you do both, you declare yourself like this:
 
 ```
@@ -463,8 +446,6 @@ class Runner extends Athlete implements Participant, Storable {
     ...
 }
 ```
-
-</div>
 
 Put another way, you only have one inheritance relationship to “spend,” so use it wisely. Only inherit from something if it truly is an “**is-a**” relationship, and there’s meaningful code you get to reuse by so doing.
 
@@ -474,7 +455,7 @@ Put another way, you only have one inheritance relationship to “spend,” so u
 
 ### 12.4.1 Example: `java.lang.Comparable`
 
-Here’s an example of the kind of thing that interfaces make easy. Recall our `ReservationSystem` example from section [10.3.1](#sec-resortExample) (on p. ). We had a class called `Resort` that represented high-falutin’ vacation destinations. It had inst vars like `name`, `desc`, `phone`, `rating` (from 1 to 5 stars) and `cost` (from \$ to \$\$\$\$).
+Here’s an example of the kind of thing that interfaces make easy. Recall our `ReservationSystem` example from section [10.3.1](10_persistence_and_hydration.md#sec-resortExample). We had a class called `Resort` that represented high-falutin’ vacation destinations. It had inst vars like `name`, `desc`, `phone`, `rating` (from 1 to 5 stars) and `cost` (from \$ to \$\$\$\$).
 
 We also sketched a `ReservationSystem` class that would travel agents to browse available rooms, book hotels for customers, *etc.* We’ll use a **has-a** relationship for that (see Figure [12.9](#fig-resortClass)).
 
@@ -496,7 +477,6 @@ class ReservationSystem {
 ```
 
 <figure id="fig-resortClass">
-  <a id="fig-resortClass" name="fig-resortClass"></a>
   <p><img src="https://github.com/jzeitz/blueprints/raw/main/resortClass.svg" alt="Using the Comparable interface to enable sorting." width="720" /></p>
   <figcaption><strong>Figure 12.9: </strong>Using the <code>Comparable</code> interface to enable sorting.</figcaption>
 </figure>

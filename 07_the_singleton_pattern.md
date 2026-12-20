@@ -36,10 +36,10 @@ The Singleton pattern does two things: (1) it ensures that only one instantiatio
 
 ## 7.3 Implementation
 
-Figure [7.1](#fig-singletonCode) (p. ) shows what a properly-coded Singleton pattern looks like. It uses the `Configuration` example from above. Let’s go through each part carefully.
+Figure [7.1](#fig-singletonCode) shows what a properly-coded Singleton pattern looks like. It uses the `Configuration` example from above. Let’s go through each part carefully.
 
-<figure id="fig:singletonCode">
-<pre data-fontsize="\footnotesize" data-samepage="true" data-frame="single"><code>class Configuration {
+<figure id="fig-singletonCode">
+<pre tabindex="0"><code>class Configuration {
     private static Configuration theInstance;
     
     public static synchronized Configuration instance() {
@@ -59,7 +59,7 @@ Figure [7.1](#fig-singletonCode) (p. ) shows what a properly-coded Singleton p
         ...
     }
 }</code></pre>
-<figcaption>A properly-coded Singleton pattern.</figcaption>
+<figcaption><strong>Figure 7.1: </strong>A properly-coded Singleton pattern.</figcaption>
 </figure>
 
 Let’s go through each part carefully. First, we have a *`static`* variable called “`theInstance`”. Recall that `static` here means “goes with the class as a whole, rather than with each individual object.” The reason for this is *the class itself will be holding on to its one-and-only instantiated object.* This is one of the few places we’ll be using `static` stuff in this book, because we need to. If `theInstance` were *not* `static`, then the only way to get a hold of `theInstance` would be to have an instance of `Configuration` in the first place...which would defeat the purpose of the pattern.
@@ -88,14 +88,13 @@ This pattern allows any other part of the code base to do things like:
 String bg = Configuration.instance().getParamSetting("bgColor");
 ```
 
-Whenever we call “`Configuration.instance()`” we will get back a\
-`Configuration` object. (Whether we realize it or not, it’s the only such object that will ever exist.) There’s no need to use use the word `new`; we just say “`Configuration.instance()`” every time we need it.
+Whenever we call “`Configuration.instance()`” we will get back a `Configuration` object. (Whether we realize it or not, it’s the only such object that will ever exist.) There’s no need to use use the word `new`; we just say “`Configuration.instance()`” every time we need it.
 
 Other than this scaffolding, the rest of your Singleton class can do anything it wants. It will almost certainly have other (non-static) instance variables, and other methods to carry out its evil deeds. The “Singleton part” is just the `instance()` and `theInstance` members, together with the private constructor.
 
 Singleton is often used in conjunction with the Factory pattern, by the way, which we will look at in a future chapter.
 
-That’s it. Told you it was easy! $`\smiley`$
+That’s it. Told you it was easy! ☺
 
 <a id="java-odds-n-ends" name="java-odds-n-ends"></a>
 

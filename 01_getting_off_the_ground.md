@@ -69,15 +69,12 @@ By the way, every file and directory *in a particular directory* must have a uni
 The files and directories in a filesystem form a nested, hierarchical structure called a **tree** (see Fig. [1.1](#fig-tree)). I have drawn two kinds of nodes in this tree: directories (yellow ovals) and files (blue boxes). As expected, some of the directories have arrows coming out of them, but none of the files do. The elements that a directory is pointing to are the contents it contains: *e.g.*, the left-most “`america`” directory contains another directory (“`nation`”) and also the file `A.txt`. We use the term **parent directory** to mean the directory immediately above an entry in the filesystem; the left-most `A.txt` file’s parent directory is the `america` directory we just spoke of.
 
 <figure id="fig-tree">
-  <a id="fig-tree" name="fig-tree"></a>
   <p><img src="https://github.com/jzeitz/blueprints/raw/main/tree.png" alt="The Linux filesystem, in pictorial form." width="720" /></p>
   <figcaption><strong>Figure 1.1: </strong>The Linux filesystem, in pictorial form.</figcaption>
 </figure>
 <p>&nbsp;</p>
 
 In order to keep you on your toes, I’ve given several entries in this example filesystem the same name: in addition to a couple different `america`s, we’ve got several `states`, multiple different `A.txt`s, etc. In no case, however, are the duplicately-named entries in the same directory. (Convince yourself of that fact.)
-
-<a id="only-one-surprise" name="only-one-surprise"></a>
 
 #### Only one surprise
 
@@ -93,15 +90,11 @@ Which one we’re “in” has a crucial impact on what happens when we execute 
 
 I’ve found that failure to understand the “current directory” concept is one of the most common trouble spots for beginning Linux programmers.
 
-<a id="the-root-directory" name="the-root-directory"></a>
-
 #### The root directory
 
 Okay, back to the filesystem as a whole. At the top of the tree is the **root directory**, which has no parents. (This is often disorienting to non-computer-scientists, since in the real world you may have noticed that trees actually grow *up*, not down. But in computer science, we always draw trees growing down from the root.)
 
 The root directory is the anchor point of the entire filesystem: it ultimately contains everything under it. It also has a very strange name: “`/`”, pronounced “slash.” (This is a “forward slash,” by the way, to the left of your right-most Shift key, not a “backslash.” Oddly, most Windows systems use a backslash “`\`” for this instead.) Stay awake, because this “`/`” character will shortly mean something very different as well.
-
-<a id="paths" name="paths"></a>
 
 #### Paths
 
@@ -129,7 +122,7 @@ For example, let’s say the current directory was “`/states`”. And suppose 
 
 (Note carefully that it has *no* initial slash!) This relative path would start at the *current* directory (`/states`) and from there traverse down to `united`, `states`, and then finally `mysteryNovel.txt`. Obviously, where you end up is critically dependent on where you start – on what the current directory is.
 
-To test your understanding, realize that in this case where the current directory is `/states`, there is no such file called . In fact, even doesn’t exist. However, if we changed the current directory to be the root (“`/`”), suddenly the relative path would be legit.
+To test your understanding, realize that in this case where the current directory is `/states`, there is no such file called `united/states/america/loveLetter.txt`. In fact, even `united/states/america` doesn’t exist. However, if we changed the current directory to be the root (“`/`”), suddenly the relative path `united/states/america/loveLetter.txt` would be legit.
 
 <a id="linux-a-b-cs" name="linux-a-b-cs"></a>
 
@@ -159,12 +152,6 @@ Also, depending on your system and configuration, your prompt may look different
     tells you that you’re currently “in” the `states` directory, which is contained within the `united` directory, which is contained within the root directory.
 
     **Tip:** get in the habit of typing `pwd` a *lot*, especially at first. Get ingrained in your brain the question “where am I in the filesystem right now?” because it matters, yet is not in your face except when you type this command.
-
-    <div class="center">
-
-    (1,0)300
-
-    </div>
 
 2.  **`cd`**
 
@@ -205,9 +192,7 @@ Also, depending on your system and configuration, your prompt may look different
     /america
     ```
 
-    <a id="special-directory-shortcuts" name="special-directory-shortcuts"></a>
-
-    #### “Special” directory shortcuts
+    ### “Special” directory shortcuts
 
     This is a good time to mention that when you are specifying paths, there are three very common shortcuts that you’ll want to know about.
 
@@ -227,7 +212,7 @@ Also, depending on your system and configuration, your prompt may look different
 
     - The parent directory: **`..`**
 
-      More immediately useful is the double-dot, which means “the parent of the current directory.” If we’re currently in and want to go to `/united`, one way to do it is:
+      More immediately useful is the double-dot, which means “the parent of the current directory.” If we’re currently in `/united/states` and want to go to `/united`, one way to do it is:
 
       ```
       $ cd  ..
@@ -263,12 +248,6 @@ Also, depending on your system and configuration, your prompt may look different
 
       to go to any of your subdirectories.
 
-    <div class="center">
-
-    (1,0)300
-
-    </div>
-
 3.  **`ls`**
 
     While `pwd` tells you what the current directory is, the `ls` command (which sort of stands for “**l**i**s**t”) gives you its contents. If I type it while in the `/america` directory, for instance, it tells me:
@@ -290,25 +269,16 @@ Also, depending on your system and configuration, your prompt may look different
 
     Lots of clutter here. The key points:
 
+    - The far-left character on each line is either a “`-`” or a “`d`”, indicating file or directory.
+    - Files in Linux have “owners,” meaning specific users who created them and have permissions to manage them. Both of these entries are evidently owned by user `kyloren`.
+    - The `17` and `4096` are file sizes (in bytes).
+    - You can see the date and time each entry was last modified.
+
     The “`-l`” stands for “**l**ong file listing.” Most Linux commands have a bevy of different options you can specify when you execute them, most often beginning with a minus sign.
 
     Another important one for the `ls` command is “`-a`” which stands for “**a**ll files, please.” If that sounds like a strange option, that’s because it is. It turns out that `ls` by default doesn’t show you all the files; in particular, *it omits those whose names start with a dot (.).* Why? There are reasons. The only time this will be relevant to you soon is if you want to work with your `.bashrc` file.[^6] You’d have to type “`ls -a`” in your home directory to actually see it in the listing.
 
-    <div class="center">
-
-    (1,0)300
-
-    </div>
-
-    |  |  |
-    |:---|:---|
-    |  | The above three commands – `pwd`, `cd`, and `ls` – go together like Luke, Han, and Leia. Get in the habit of using them literally every minute you’re working on the Linux command line. |
-
-    <div class="center">
-
-    (1,0)300
-
-    </div>
+    > The above three commands – `pwd`, `cd`, and `ls` – go together like Luke, Han, and Leia. Get in the habit of using them literally every minute you’re working on the Linux command line.
 
 4.  **`mkdir`**
 
@@ -347,12 +317,6 @@ Also, depending on your system and configuration, your prompt may look different
     /home/kyloren/find/luke/skywalker/now
     ```
 
-    <div class="center">
-
-    (1,0)300
-
-    </div>
-
 5.  **`cp`**
 
     To make a copy of a file, use `cp` and give it *two* arguments, a source and a destination. If I type:
@@ -377,21 +341,9 @@ Also, depending on your system and configuration, your prompt may look different
     A.txt
     ```
 
-    <div class="center">
-
-    (1,0)300
-
-    </div>
-
 6.  **`mv`**
 
     `mv` has pretty much the same effect as `cp`, except that it does not retain the original copy. This command can be used to rename a file (“`$ mv oldfilename newfilename`”) as well as to change a file’s location.
-
-    <div class="center">
-
-    (1,0)300
-
-    </div>
 
 7.  **`vim`** (and `vimtutor`)
 
@@ -417,12 +369,6 @@ Also, depending on your system and configuration, your prompt may look different
 
     Grab a Coke, and spend 30-40 minutes patiently reading and following the instructions. This tutorial is quite good, and will teach you the very basics of getting a file created and edited with this incredible tool.
 
-    <div class="center">
-
-    (1,0)300
-
-    </div>
-
 8.  **`git`** <a id="introduceGit" name="introduceGit"></a>
 
     `git` is another one that doesn’t really fit in this list, since it’s much more than just “a command.” For now, though, all you need to understand is that it’s a **version control system** that allows you to track and manage the changes you make to your software over time.
@@ -431,13 +377,21 @@ Also, depending on your system and configuration, your prompt may look different
 
     Here’s all you need to know at present, though:
 
+    - The command “`git init .`” (don’t forget the dot at the end, after a space) creates a git **repository** (or “**repo**”) in the current directory. That just means that your current directory, and everything under it, are now “under git’s management.”
+
+    - You use “`git add`” to make git aware of one or more files that you want it to track from that point forward. You’ll type “`git add file1 file2 file3`” or however many files you want to add at that point. Ordinarily you’ll want to `git add` all of your `.java` files.
+
+    - When you’ve made a significant change to one or more of your files that you want git to be aware of, you’ll enter this command:
+
+      ```
+      $ git  commit  -a  -m  "A message describing the change."
+      ```
+
+      Each such change is called a **commit**. Think of it as taking a snapshot of your code that you can return to later.
+
+    - “`git status`” and “`git log`” are two useful commands that show the current state of your files as git sees them, and a history of all the different commits you’ve made. Type them occasionally just to get a feel for what kind of information they show.
+
     We’ll talk much more about `git` later. For now, just know that it exists, and type the above commands verbatim when prompted.
-
-    <div class="center">
-
-    (1,0)300
-
-    </div>
 
 9.  **`javac`** and **`java`**
 
@@ -503,8 +457,6 @@ In the meantime, let’s pull together all the steps to get a “Hello World” 
 
 6.  Give it these contents:
 
-    <div class="samepage">
-
     ```
     class HelloWorld {
         public static void main(String args[]) {
@@ -512,8 +464,6 @@ In the meantime, let’s pull together all the steps to get a “Hello World” 
         }
     }
     ```
-
-    </div>
 
 7.  Save your file and exit `vim`.
 
@@ -542,6 +492,3 @@ In the meantime, let’s pull together all the steps to get a “Hello World” 
     ```
 
 It’s a big bright world ahead of us. Go take a break and I’ll see you next chapter.
-
-<a id="ch-encapsulation" name="ch-encapsulation"></a>
-

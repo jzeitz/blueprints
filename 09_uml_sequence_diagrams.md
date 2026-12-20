@@ -16,7 +16,7 @@ Sequence diagrams are designed to be perused in conjunction with their correspon
 
 **Reverse-engineering a sequence diagram from code**
 
-Flip back to Figure [6.14](#fig-fullClassDiag) from chapter [6](#ch-classDiags) (p. ). This is our baseball simulator example. Keep your finger in this page for reference as you follow along in this section.
+Flip back to Figure [6.14](06_uml_class_diagrams.md#fig-fullClassDiag) from Chapter [6](06_uml_class_diagrams.md). This is our baseball simulator example. Keep your finger in this page for reference as you follow along in this section.
 
 We’re going to begin our “sounding” through this program by starting in the `Simulator` class’s `.printAllStars()` method. Its job is to print out the names of the teams and their all-time greatest hitters, like this:
 
@@ -48,7 +48,6 @@ class Simulator {
 Normally, we *start* with a UML design and then write the code to implement it; but here, we’re going to reverse-engineer the UML sequence diagram *from* the code. This is because so far you’ve seen a lot more code than sequence diagrams in your life, and I think you’ll better understand how sequence diagrams work if I show it to you this way first. (In the next section we’ll go the other way.)
 
 <figure id="fig-baseballSeqDiag">
-  <a id="fig-baseballSeqDiag" name="fig-baseballSeqDiag"></a>
   <p><img src="https://github.com/jzeitz/blueprints/raw/main/baseballSeqDiag.png" alt="A sequence diagram: Baseball example." width="880" /></p>
   <figcaption><strong>Figure 9.1: </strong>A sequence diagram: Baseball example.</figcaption>
 </figure>
@@ -60,15 +59,9 @@ Normally, we *start* with a UML design and then write the code to implement it; 
 
 Now look at the enormous diagram in Figure [9.1](#fig-baseballSeqDiag). To get your bearings, note these two important aspects of sequence diagrams:
 
-<div class="compactitem">
-
-The ***objects*** (and occasionally classes) that participate in this scenario ***appear across the top*** of the diagram. There is no inherent meaning to the order in which they appear, but often objects that are involved earlier in the code path are on the left side.
-
-The dashed line that extends down the page from each box “goes with” that object. Horizontal arrows that originate from (or point to) that line are methods that object calls (or that are called on it).
-
-***Time goes down.*** In other words, as the code path executes in time, we move progressively further down the page.
-
-</div>
+- The ***objects*** (and occasionally classes) that participate in this scenario ***appear across the top*** of the diagram. There is no inherent meaning to the order in which they appear, but often objects that are involved earlier in the code path are on the left side.
+- The dashed line that extends down the page from each box “goes with” that object. Horizontal arrows that originate from (or point to) that line are methods that object calls (or that are called on it).
+- ***Time goes down.*** In other words, as the code path executes in time, we move progressively further down the page.
 
 <a id="what-the-arrows-mean" name="what-the-arrows-mean"></a>
 
@@ -78,27 +71,14 @@ So we begin by looking at the upper-left corner, where the top-most arrow goes f
 
  Here’s how you interpret *any* arrow on a sequence diagram:
 
-<div class="compactenum">
-
-Every horizontal arrow is a method call. (Important: method calls are the *only* part of the code that can be shown on a sequence diagram.)
-
-The vertical dashed line where the arrow *starts* is the object that makes that call. (In other words, if an arrow starts from a “:Person” box, then somewhere in a method of the `Person` class we can expect to find this method being called.)
-
-The vertical dashed line where the arrow *ends* is the object on which the method is *being* called. (In other words, if an arrow ends on a “:Book” box, then we’re calling the method on that `Book` object.)
-
-The writing on the arrow is the name of the method being called, plus any parameters.
-
-</div>
+1. Every horizontal arrow is a method call. (Important: method calls are the *only* part of the code that can be shown on a sequence diagram.)
+2. The vertical dashed line where the arrow *starts* is the object that makes that call. (In other words, if an arrow starts from a “:Person” box, then somewhere in a method of the `Person` class we can expect to find this method being called.)
+3. The vertical dashed line where the arrow *ends* is the object on which the method is *being* called. (In other words, if an arrow ends on a “:Book” box, then we’re calling the method on that `Book` object.)
+4. The writing on the arrow is the name of the method being called, plus any parameters.
 
 So, that first arrow in Figure [9.1](#fig-baseballSeqDiag) means:
 
-<div class="center">
-
-|  |  |
-|:---|:---|
-|  | “Somewhere in a method of the `Simulator` class, we’re calling `.size()` on an `ArrayList` object named `teams`.” |
-
-</div>
+> “Somewhere in a method of the `Simulator` class, we’re calling `.size()` on an `ArrayList` object named `teams`.”
 
 (Before you go on, read that sentence, and stare at that arrow, several times and make sure you’re absolutely certain of every detail. This one key idea is the secret to understanding sequence diagrams.)
 
@@ -116,7 +96,7 @@ Okay. Let’s continue down the diagram and see the rest of the action unfolding
 
 3.  The dashed “return value” line is blank. That’s okay too: it means the designer didn’t bother to specify a name for it. (Get used to design diagrams containing differing levels of information in different places.)
 
-4.  Then `.toString()` is called on the returned `Team` object. Why? Because we’re `System.out.println()`’ing it, and as you’ll recall from p. , the `.toString()` method is automatically invoked for any object that tries to be “printed.” So even though our code doesn’t explicitly say “`.toString()`” in it, the method is nevertheless called, and is thus dutifully shown on the sequence diagram.
+4.  Then `.toString()` is called on the returned `Team` object. Why? Because we’re `System.out.println()`’ing it, and as you’ll recall from [Chapter 3](03_classes_and_objects.md#pg-toString), the `.toString()` method is automatically invoked for any object that tries to be “printed.” So even though our code doesn’t explicitly say “`.toString()`” in it, the method is nevertheless called, and is thus dutifully shown on the sequence diagram.
 
 5.  Now pay close attention. Notice that the `.toString()` arrow isn’t followed by a dashed return value arrow right away. Instead, the skinny box extends down the page an inch or more. This is because *we’re showing what’s happening inside `.toString()`*. In this case, there are two bendy arrows going from the `nextTeam:Team` line *back to itself*. These mean that the methods `.getCity()` and `.getMascot()` are being called by the `Team` object *on itself*. This may disorient you at first, but of course there’s nothing really strange about an object calling a method on itself. After all, our `Team.toString()` method looks like this:
 
@@ -158,7 +138,7 @@ Okay. Let’s continue down the diagram and see the rest of the action unfolding
 
     All of this is faithfully represented in the sequence diagram. First, the `Team` object calls `.size()` (and gets “2” back). Then it calls `.get(0)` (and gets back a player; let’s say Babe Ruth), and then calls `.getBattingAvg()` on it (getting the number .342, a jaw-dropping lifetime average, especially for a power hitter). A moment later, it does the same with the second player (say, Joe Dimaggio) and gets his average (still amazing, but “only” .325) for comparison.
 
-8.  More detail is shown inside the calls. That code looks like this:
+8.  More detail is shown inside the `Ballplayer.getBattingAvg()` calls. That code looks like this:
 
     ```
     public class Ballplayer {
@@ -195,7 +175,6 @@ Before we move to our second example, let me tell you the two most common errors
     The bottom two versions pass this test, because in those diagram `.add()` is being called on a *`Movie`* object, which does indeed have an `.add()` method.
 
     <figure id="fig-rightWrongSeqDiag">
-      <a id="fig-rightWrongSeqDiag" name="fig-rightWrongSeqDiag"></a>
       <p><img src="https://github.com/jzeitz/blueprints/raw/main/rightWrongSeqDiag.svg" alt="Many wrong ways to draw the sequence diagram arrow...and one right way." width="720" /></p>
       <figcaption><strong>Figure 9.2: </strong>Many wrong ways to draw the sequence diagram arrow...and one right way.</figcaption>
     </figure>
@@ -228,14 +207,12 @@ Now normally we won’t be drawing a sequence diagram after we’ve written the 
 We’ll now *start* with a design (both class and sequence diagram), and see what we can infer about what the code to implement it should look like. Figures [9.3](#fig-playlistClassDiag) and [9.4](#fig-playlistSeq) give the design, which you are encouraged to study in detail.
 
 <figure id="fig-playlistClassDiag">
-  <a id="fig-playlistClassDiag" name="fig-playlistClassDiag"></a>
   <p><img src="https://github.com/jzeitz/blueprints/raw/main/playlistClassDiag.svg" alt="The playlist program’s class diagram." width="880" /></p>
   <figcaption><strong>Figure 9.3: </strong>The playlist program’s class diagram.</figcaption>
 </figure>
 <p>&nbsp;</p>
 
 <figure id="fig-playlistSeq">
-  <a id="fig-playlistSeq" name="fig-playlistSeq"></a>
   <p><img src="https://github.com/jzeitz/blueprints/raw/main/playlistSeq.png" alt="One of the playlist program’s sequence diagrams." width="880" /></p>
   <figcaption><strong>Figure 9.4: </strong>One of the playlist program’s sequence diagrams.</figcaption>
 </figure>

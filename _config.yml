@@ -1,0 +1,24 @@
+title: "Blueprints"
+description: "Creating, Describing, and Implementing Designs for Larger-Scale Software Projects"
+theme: jekyll-theme-primer
+lang: en
+plugins:
+  - jekyll-relative-links
+  - jekyll-readme-index
+  - jekyll-sitemap
+  - jekyll-optional-front-matter
+  - jekyll-titles-from-headings
+  - jekyll-seo-tag
+optional_front_matter:
+  remove_originals: true
+relative_links:
+  enabled: true
+  collections: false
+titles_from_headings:
+  enabled: true
+  strip_title: false
+exclude:
+  - .github
+  - package.json
+  - package-lock.json
+  - node_modules

@@ -1,0 +1,9 @@
+{
+  "name": "blueprints-a11y",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@axe-core/puppeteer": "^4.10.0",
+    "puppeteer": "^23.0.0"
+  }
+}

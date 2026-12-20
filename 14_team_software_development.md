@@ -6,14 +6,13 @@ At some point in your career (perhaps now), you will begin to work on projects t
 
 ## 14.1 Looking deeper into `git`
 
-Waaaay back in (p. ) I briefly introduced the `git` version control system. Hopefully you’ve been using it all along to do the simple process of “committing” code to your repo in individual snapshots. This is a habit you’ll want to continue to ingrain in your cerebral cortex. Commits are the building blocks of any version control system, including `git`; without them, you don’t have anything to work with.
+Waaaay back in [Chapter 1](01_getting_off_the_ground.md#introduceGit) I briefly introduced the `git` version control system. Hopefully you’ve been using it all along to do the simple process of “committing” code to your repo in individual snapshots. This is a habit you’ll want to continue to ingrain in your cerebral cortex. Commits are the building blocks of any version control system, including `git`; without them, you don’t have anything to work with.
 
 Now it’s time to learn a little more about `git`, and especially how it works in a team environment.
 
-Figure [14.1](#fig-filbertGit) shows the environment you’ve been using so far: a single developer, with a single **repo**. I use the term **workspace** to mean “the directory (and possibly subdirectories) in which the developer’s files actually exist.” In Figure [14.1](#fig-filbertGit), the developer is Filbert. His workspace is shown as a yellow oval, which matches the ovals from way back in Figure [1.1](#fig-tree) (p. ) that represented ordinary Linux directories. This yellow oval contains the “bleeding edge” of what Filbert is working on: as soon as he saves any file from `vim`, the file in that directory is instantly updated based on what he just typed, warts and all.
+Figure [14.1](#fig-filbertGit) shows the environment you’ve been using so far: a single developer, with a single **repo**. I use the term **workspace** to mean “the directory (and possibly subdirectories) in which the developer’s files actually exist.” In Figure [14.1](#fig-filbertGit), the developer is Filbert. His workspace is shown as a yellow oval, which matches the ovals from way back in Figure [1.1](01_getting_off_the_ground.md#fig-tree) that represented ordinary Linux directories. This yellow oval contains the “bleeding edge” of what Filbert is working on: as soon as he saves any file from `vim`, the file in that directory is instantly updated based on what he just typed, warts and all.
 
 <figure id="fig-filbertGit">
-  <a id="fig-filbertGit" name="fig-filbertGit"></a>
   <p><img src="https://github.com/jzeitz/blueprints/raw/main/filbertGit.svg" alt="A single developer’s repo and workspace." width="320" /></p>
   <figcaption><strong>Figure 14.1: </strong>A single developer’s repo and workspace.</figcaption>
 </figure>
@@ -27,21 +26,12 @@ Also shown is a purple diamond called the **staging area**. Normally you don’t
 
 Anyway, just to repeat the basic instructions for reproducing Figure [14.1](#fig-filbertGit):
 
-<div class="compactenum">
-
-The command “`mkdir someDirName`” creates the workspace, under whatever directory you’re currently in (which can be seen via “`pwd`”).
-
-The command “`cd someDirectoryName`” actually goes into that directory (remember that `mkdir` alone does *not* change your current directory).
-
-The command “`git init .`” creates the green box and the purple diamond.
-
-You use “`vim`” to create files like `Hairball.java` and `Cat.java` directly in your workspace (blue rectangles).
-
-When you want to snapshot the current version of one of your files, in anticipation of doing a commit, you type “`git add nameOfFile`”. This adds the current contents to the purple diamond. You can now proceed editing further, or go straight to the commit.
-
-To actually commit, type “`git commit -m "My message"`”.[^46]
-
-</div>
+1. The command “`mkdir someDirName`” creates the workspace, under whatever directory you’re currently in (which can be seen via “`pwd`”).
+2. The command “`cd someDirectoryName`” actually goes into that directory (remember that `mkdir` alone does *not* change your current directory).
+3. The command “`git init .`” creates the green box and the purple diamond.
+4. You use “`vim`” to create files like `Hairball.java` and `Cat.java` directly in your workspace (blue rectangles).
+5. When you want to snapshot the current version of one of your files, in anticipation of doing a commit, you type “`git add nameOfFile`”. This adds the current contents to the purple diamond. You can now proceed editing further, or go straight to the commit.
+6. To actually commit, type “`git commit -m "My message"`”.[^46]
 
 <a id="understanding-git-status" name="understanding-git-status"></a>
 
@@ -84,11 +74,9 @@ Several things of interest here:
 
   The answer to that question is “both.” When a file shows up in both lists, it means there have been several *different* changes to it, only *some* of which were present the last time a “`git add`” was performed, and which are therefore in the purple diamond. Other changes to this same file were made *after* the “`git add`”, and so they are in the yellow oval only. In a moment, I’ll teach you how to find out which changes are in which category. For now, just grasp the fact that the same file can be in both sections of the “`git status`” output.
 
-- The “untracked” files are the files in your workspace that `git` doesn’t yet know about. Looking at this list is a good way to avoid making the “oops I did a `git commit -a` but forgot to add my new files” problem I mentioned earlier (p. ). In this case, `Hairball.java` is potentially such a file, and this message reminds us that we may want to “`git add`” it. If we don’t, our next commit will *only* have the (first set of) `Cat` changes, not the `Hairball` changes.
+- The “untracked” files are the files in your workspace that `git` doesn’t yet know about. Looking at this list is a good way to avoid making the “oops I did a `git commit -a` but forgot to add my new files” problem I mentioned [earlier](#commitPitfall). In this case, `Hairball.java` is potentially such a file, and this message reminds us that we may want to “`git add`” it. If we don’t, our next commit will *only* have the (first set of) `Cat` changes, not the `Hairball` changes.
 
 - The other entries under “untracked” are compiled `.class` files, not `.java` source files. **Normally, we *want* those to be untracked**, and so it’s actually good that they’re not set up as part of the commit. Some developers, however (myself included) find this message annoying. The way to fix it is to create a (hidden) file in your project directory called “`.gitignore`”. *All files whose names match something in the “`.gitignore`” file will be ignored entirely by `git`*, and hence not be mentioned in a cries-wolf warning message.
-
-  <div class="samepage">
 
   Here’s an example `.gitignore` file, which you can edit like any other file in `vim`:
 
@@ -96,8 +84,6 @@ Several things of interest here:
   .gitignore
   *.class
   ```
-
-  </div>
 
   There are two lines. The first is a bit of a mind-blower: it’s the name of the `.gitignore` file itself! By including the line “`.gitignore`” in our `.gitignore`, we’re telling `git` to not do version control on `.gitignore` itself. (Without that, we’ll feel like we’re stuck in a Monty Python skit where we create a `.gitignore` to avoid annoying warning messages, only for the `.gitignore` file itself to cause another annoying warning message.)
 
@@ -191,7 +177,6 @@ $ git config --global difftool.prompt false
 This tells `git` to use the “`vimdiff`” tool to do side-by-side comparisons. Then, “`git difftool`” is your principal way of bringing up a comparison. When you run it, you will get a somewhat strange-looking window that seems to be running *two* copies of `vim`: one on the left and one on the right. All your `vim` positioning commands – `h`, `j`, `k`, `l`, the arrow keys, `CTRL-U` and `CTRL-D`, even search with “`/`” – move the cursor around just as in normal `vim`. As you scroll up or down, both panes will scroll together. The changes from one version to another will appear in color so you can easily see what’s changed between them. (Note that if there are long sequences of lines that were unchanged, sometimes `vimdiff` “folds them up” so that it’s easier to skip over them.)
 
 <figure id="fig-catDiff">
-  <a id="fig-catDiff" name="fig-catDiff"></a>
   <p><img src="https://github.com/jzeitz/blueprints/raw/main/catDiff.png" alt="Using “git difftool” when configured with “vimdiff”." width="840" /></p>
   <figcaption><strong>Figure 14.2: </strong>Using “<code>git difftool</code>” when configured with
 “<code>vimdiff</code>”.</figcaption>
@@ -200,15 +185,9 @@ This tells `git` to use the “`vimdiff`” tool to do side-by-side comparisons.
 
 Figure [14.2](#fig-catDiff) shows what `vimdiff` looks like when you run it. Its vertically-split pane shows two versions of the same file, with the differences between the two in various colors. It is plain from the figure that the differences between the two `Cat.java` versions are:
 
-<div class="compactenum">
-
-The JavaDoc class comment (see Chapter [18](#ch-api)) has an extra phrase.
-
-A new “`breed`” inst var has been added.
-
-A bug has been fixed by changing the “`args[1]`” in the `for` loop to “`args[0]`”.
-
-</div>
+1. The JavaDoc class comment (see Chapter [18](18_documenting_an_api.md)) has an extra phrase.
+2. A new “`breed`” inst var has been added.
+3. A bug has been fixed by changing the “`args[1]`” in the `for` loop to “`args[0]`”.
 
 Super cool, and easy to see at a glance. Learn to use this often in your debugging and other code base investigations.
 
@@ -244,7 +223,7 @@ Finally, to compare *any two versions*, include the first few letters of the com
 $ git difftool bdb0fa3 7813b19
 ```
 
-will examine the changes Filbert made when he added multi-hairball support. (Refer to the commit hashes in the `git log` output, p. .) The first hash identifies the commit Filbert was working with when he began making changes (*i.e.*, the one he started with), and the second is the hash of the commit he himself made (the one he ended with). This process gives us fine-grained resolution in examining the past and identifying errors.
+will examine the changes Filbert made when he added multi-hairball support. (Refer to the commit hashes in the [`git log` output](#gitLogOutput).) The first hash identifies the commit Filbert was working with when he began making changes (*i.e.*, the one he started with), and the second is the hash of the commit he himself made (the one he ended with). This process gives us fine-grained resolution in examining the past and identifying errors.
 
 <a id="going-back-in-time" name="going-back-in-time"></a>
 
@@ -256,17 +235,13 @@ One of the big value-adds of using a sophisticated version-control system like `
 
 ### 14.5.1 Looking at old versions
 
-There are a couple of ways to do this, but let me show you just the most straightforward one. First, before you can look at a past version of your repo, *make sure your workspace is clean.* The easiest way to do that is simply to commit your current changes (although using the “`git stash`” command mentioned in the footnote on p.  is an alternative). If you want to go back in time right now, then first go commit your changes, and make sure that `git status` reports “`working tree clean`” before coming back here.
-
-<div class="center">
+There are a couple of ways to do this, but let me show you just the most straightforward one. First, before you can look at a past version of your repo, *make sure your workspace is clean.* The easiest way to do that is simply to commit your current changes (although using the “`git stash`” command mentioned [in a footnote earlier](#gitStash) is an alternative). If you want to go back in time right now, then first go commit your changes, and make sure that `git status` reports “`working tree clean`” before coming back here.
 
 *\*author waits while reader commits his/her changes\**
 
-</div>
-
 Okay, now that your workspace is clean, run a `git log`. Each entry shows a commit you’ve made in the past (with a helpful comment). Your job now is to figure out which version of your past you want to (temporarily) return to. Don’t worry, this process is non-destructive! You will absolutely be able to return to the present any time you want to.
 
-Once you’ve figured out which old version you want to explore, make a note of the first few characters of its commit hash. Then, type “`git checkout`” followed by those characters, and press Enter. For instance, if I wanted to revisit life as it existed when Betty Lou made her “`Make most setters private`” commit (see p. ), I would type:
+Once you’ve figured out which old version you want to explore, make a note of the first few characters of its commit hash. Then, type “`git checkout`” followed by those characters, and press Enter. For instance, if I wanted to revisit life as it existed when Betty Lou made her “`Make most setters private`” commit (see the [`git log` output](#gitLogOutput)), I would type:
 
 ```
 $ git checkout bdb0f
@@ -276,11 +251,7 @@ Typing four or five characters of the hash is almost always enough. (If it’s n
 
 All right: go for it.
 
-<div class="center">
-
 *\*reader time travels\**
-
-</div>
 
 Congratulations, you have now time-traveled to the past. As a bonus, you will encounter arguably the funniest command-line message I’ve ever seen:
 
@@ -310,11 +281,11 @@ Everybody makes mistakes. And sometimes you want to do more than just look at th
 
 The good news: `git` is made for this. The neutral news: there’s more than one way to do it, so you do have to think.
 
-No matter which way you do it, the first step is to clean your workspace – make sure all your current changes are committed. This may seem counterintuitive, since after all you’re abandoning your current efforts, right? Why commit them? Just trust me. This reverting operation is non-destructive, in the sense that if you change your mind again later, you can always come *back* to the future and resume the path you once abandoned. (If you’re really really sure that your current changes are forever garbage, then you can clean your workspace with `git restore` (see p. ) instead of `git commit`.)
+No matter which way you do it, the first step is to clean your workspace – make sure all your current changes are committed. This may seem counterintuitive, since after all you’re abandoning your current efforts, right? Why commit them? Just trust me. This reverting operation is non-destructive, in the sense that if you change your mind again later, you can always come *back* to the future and resume the path you once abandoned. (If you’re really really sure that your current changes are forever garbage, then you can clean your workspace with [`git restore`](#gitRestore) instead of `git commit`.)
 
 Okay, now the choices. I’ll give you a couple of the most common ones: `git reset` and `git revert`.
 
-- <u>Option \#1: `git reset`.</u> This tells git: “I want to teleport back in time and continue life from a previous version of myself.” (*Warning*: don’t use this option if you’ve already pushed some of the commits that you’re undoing to your team repo! (see next section.))
+- <u>Option #1: <code>git reset</code>.</u> This tells git: “I want to teleport back in time and continue life from a previous version of myself.” (*Warning*: don’t use this option if you’ve already pushed some of the commits that you’re undoing to your team repo! (see next section.))
 
   First, use the git log to locate **the version you want to go back to**, as described in the previous section. Make a note of the first few characters of the commit hash. (For example, `2fe3`.) Once you’ve done that, run this command:
 
@@ -330,7 +301,7 @@ Okay, now the choices. I’ll give you a couple of the most common ones: `git re
 
   and then do another “`git reset --hard`” with that future commit hash.
 
-- <u>Option \#2: `git revert`.</u> This tells git: “One of my (or our) previous commits was a mistake. Please undo those changes, but leave me here in the (revised) future.”
+- <u>Option #2: <code>git revert</code>.</u> This tells git: “One of my (or our) previous commits was a mistake. Please undo those changes, but leave me here in the (revised) future.”
 
   First, use the git log to locate **the offending commit you want to undo**. Make a note of the first few characters of the commit hash. (For example, `b6b7`.) Once you’ve done that, run this command:
 
@@ -351,7 +322,6 @@ There are other options too, which I encourage you to Google. The important poin
 In a team environment, the `git` tool works much the same way, but with an added level of complexity to “join” the developers together. Look at the revised picture in Figure [14.3](#fig-teamGit).
 
 <figure id="fig-teamGit">
-  <a id="fig-teamGit" name="fig-teamGit"></a>
   <p><img src="https://github.com/jzeitz/blueprints/raw/main/teamGit.svg" alt="A development team’s repos and workspaces." width="840" /></p>
   <figcaption><strong>Figure 14.3: </strong>A development team’s repos and workspaces.</figcaption>
 </figure>
@@ -408,7 +378,7 @@ There are also some new `git` verbs we need to learn about to make this picture 
 
   This situation is called a **conflict** and essentially means that you and your teammate were working in the same *part* of the file and made incompatible changes. Perhaps one of you changed line 57 in one way, and the other of you changed line 57 in a different way. Or perhaps one of you changed line 90, while the other completely deleted lines 85-95. In these cases, git can’t figure out what you want to do, so it throws it back to you and asks you to manually resolve it.
 
-  Resolving it is generally pretty easy. You open up the offending file(s) in `vim`, and look for the markers “$`<<<<<`$”, “$`=====`$”, and “$`>>>>>`$”. Here’s the kind of thing you’ll see:
+  Resolving it is generally pretty easy. You open up the offending file(s) in `vim`, and look for the markers “`<<<<<`”, “`=====`”, and “`>>>>>`”. Here’s the kind of thing you’ll see:
 
   ```
   ...
@@ -423,7 +393,7 @@ There are also some new `git` verbs we need to learn about to make this picture 
   ...
   ```
 
-  Here’s how to decipher that. The lines between the “$`<<<<<`$ `HEAD`” and the “$`=====`$” are what *you* had in your version of the file. In this example, you changed the `Cat` class JavaDoc entirely by rewriting it in a more feline-friendly way. Meanwhile, your teammate (whose code is marked between the “$`=====`$” and the “$`>>>>>`$ `c6812...`”) made a smaller change to that comment, changing “furry” to “fuzzy.” All that matters now is what you want to do about these changes. It’s your job as a developer to restore that part of the `Cat.java` file to be *what your team wants the code to look like moving forward.* Perhaps you keep your change, perhaps you keep your teammate’s, perhaps it’s a combination of both. But after fixing it up the way it should be (with maybe a phone call or chat session on Slack with your colleague to make sure you’re on the same page), you will have removed the “$`<<<<<`$” and “$`=====`$” and “$`>>>>>`$” markers and can “`git add`” and commit your changes. Finally, you can then push the combined changes to the team repo, and everything goes on hunky dory.
+  Here’s how to decipher that. The lines between the “`<<<<<` `HEAD`” and the “`=====`” are what *you* had in your version of the file. In this example, you changed the `Cat` class JavaDoc entirely by rewriting it in a more feline-friendly way. Meanwhile, your teammate (whose code is marked between the “`=====`” and the “`>>>>>` `c6812...`”) made a smaller change to that comment, changing “furry” to “fuzzy.” All that matters now is what you want to do about these changes. It’s your job as a developer to restore that part of the `Cat.java` file to be *what your team wants the code to look like moving forward.* Perhaps you keep your change, perhaps you keep your teammate’s, perhaps it’s a combination of both. But after fixing it up the way it should be (with maybe a phone call or chat session on Slack with your colleague to make sure you’re on the same page), you will have removed the “`<<<<<`” and “`=====`” and “`>>>>>`” markers and can “`git add`” and commit your changes. Finally, you can then push the combined changes to the team repo, and everything goes on hunky dory.
 
   Normally, the only time you end up in the 5% conflict case (instead of the 95% auto-merge case) is when you and your teammates aren’t communicating well (or enough). Two developers both editing the same lines of code and not realizing that the other person is doing it is usually a sign that you need to work more closely together or be more explicit about who’s working on what. A simple email or text often does the trick.
 
@@ -431,13 +401,8 @@ Bottom line: using the `git` verbs `add`, `commit`, `pull`, and `push` properly 
 
 Here are the most common pitfalls I see:
 
-<div class="compactitem">
-
-Forgetting to do a `pull` before trying a `push`. git won’t allow you to `push` into a repo if you’re out-of-date. You must first `pull` the recent changes so you’re all in sync, and *then* you can `push` your new changes to it.
-
-Forgetting to do a local `commit` before trying to `pull`. git won’t let you pull changes from another repo if you have car parts all over your own garage. Make sure you check everything in and have a clean local workspace before doing that.[^50]
-
-</div>
+- Forgetting to do a `pull` before trying a `push`. git won’t allow you to `push` into a repo if you’re out-of-date. You must first `pull` the recent changes so you’re all in sync, and *then* you can `push` your new changes to it.
+- Forgetting to do a local `commit` before trying to `pull`. git won’t let you pull changes from another repo if you have car parts all over your own garage. Make sure you check everything in and have a clean local workspace before doing that.[^50]
 
 <a id="design1" name="design1"></a>
 

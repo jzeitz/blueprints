@@ -1,0 +1,4 @@
+node_modules/
+_site/
+.jekyll-cache/
+.github/a11y/results.json
